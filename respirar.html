@@ -6,6 +6,8 @@
 <title>Pulsera de respiración | psico.monde</title>
 <meta name="description" content="Un minuto para bajar la ansiedad: respirá con la pulsera de psico.monde. Gratis, desde el celular.">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>h1,h2,h3,.brand{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:700}h1{letter-spacing:-.01em}.brand{font-size:24px}</style>
 <style>
 /* VOICE: invitación cálida, sin venta agresiva: primero te regalo un minuto de calma.
    IDEA: una pulsera de cuentas bajo el cielo de la noche; cada cuenta, una respiración.
@@ -90,7 +92,8 @@ function br(){$('#brace').querySelectorAll('.bead').forEach(b=>b.remove());for(l
  $('#bc').textContent=cur>=N?'Diez respiraciones. ¿Cómo te sentís?':cur===0?'Tocá la cuenta amarilla':'Inhalá 4 · soltá 6'}
 $('#brace').addEventListener('click',e=>{if(e.target.dataset.i==cur&&cur<N){cur++;br()}});
 $('#reset').onclick=()=>{cur=0;br()};br();
-const K=[['Kit para el embarazo','Para las últimas semanas: frasco de preocupaciones, plan de llegada a la clínica, red de apoyo, cartas para la pareja y manualidades.','el kit para el embarazo'],
+const K=[['Cuadernillo de Empoderamiento','Ejercicios de escritura terapéutica para desarmar mandatos, cuestionar la carga mental y poner límites sin culpa.','el Cuadernillo de Empoderamiento'],
+ ['Kit para el embarazo','Para las últimas semanas: frasco de preocupaciones, plan de llegada a la clínica, red de apoyo, cartas para la pareja y manualidades.','el kit para el embarazo'],
  ['Kit posparto','Para los primeros meses: check-in de un minuto, el círculo de las peleas, el reparto de tareas, teta y cuerpo, intimidad sin presión.','el kit posparto'],
  ['Mi cuerpo, mi voz','Para la imagen corporal y la autoestima: separar tu voz de las ajenas, poner límites sin desgastarte, sostenerte en la mesa familiar.','el kit Mi cuerpo, mi voz'],
  ['Cuadernillo de sexualidad','La Matrix, relajación guiada, jerarquías, cuerpo y erotismo, autorregistros y acuerdos de pareja.','el cuadernillo de sexualidad']];
