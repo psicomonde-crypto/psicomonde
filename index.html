@@ -5,11 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>psico.monde | Salud Mental Universal</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { theme: { extend: { colors: {
+        purple: {50:'#FBF8F3',100:'#F3EEE6',200:'#E8DFD2',300:'#D9C9B4',400:'#C9A27E',500:'#E4572E',600:'#D9481F',700:'#C23E1A',800:'#3A2E28',900:'#2B211C',950:'#1F1A17'},
+        fuchsia: {600:'#E4572E',700:'#C23E1A'}
+      } } } }
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
     <style>
         html { scroll-behavior: smooth; }
-        body { font-family: 'Quicksand', sans-serif; background: linear-gradient(180deg,#F3E8FF 0%,#FAE8FF 45%,#FCE7F3 100%); background-color:#F3E8FF; }
+        body { font-family: 'Quicksand', sans-serif; background:#F5F3EE; }
         h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif !important; text-transform: none !important; letter-spacing: -0.01em !important; font-weight: 700 !important; }
         h1 { font-size: clamp(2.8rem, 6vw, 4rem) !important; line-height: 1.02 !important; }
         h2 { font-size: clamp(2.1rem, 4.5vw, 2.8rem) !important; line-height: 1.05 !important; }
@@ -35,7 +41,7 @@
 
     <!-- NAVEGACIÓN -->
     <nav class="flex justify-between items-center p-6 bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-purple-100 shadow-sm">
-        <div class="serif-brand text-purple-900">psico<span class="text-fuchsia-600">.monde</span></div>
+        <div class="serif-brand text-purple-900">psico<span class="text-fuchsia-600 italic">.monde</span></div>
         <div class="hidden lg:flex gap-6 text-sm font-bold text-purple-800 uppercase tracking-widest text-[10px]">
             <a href="#quienes" class="hover:text-purple-500 transition-colors">Quién soy</a>
             <a href="#cuadernillo" class="hover:text-purple-500 transition-colors">Kits</a>
@@ -52,7 +58,7 @@
         <section id="quienes" class="space-y-12 text-center pt-4">
             <h1 class="text-5xl font-extrabold tracking-tighter text-purple-950 uppercase">Quiénes Somos</h1>
             
-            <div class="max-w-xl mx-auto bg-[#311067] text-white p-6 rounded-3xl shadow-xl border-4 border-purple-400/20 flex flex-col items-center justify-center space-y-2">
+            <div class="max-w-xl mx-auto bg-[#2B211C] text-white p-6 rounded-3xl shadow-xl border-4 border-purple-400/20 flex flex-col items-center justify-center space-y-2">
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-purple-200">HORARIOS DE ATENCIÓN NOCTURNA</p>
                 <div class="flex items-center gap-3">
                     <span class="text-3xl text-yellow-300">🌙</span>
@@ -102,7 +108,7 @@
                 <h2 class="text-3xl font-extrabold text-purple-950 uppercase tracking-tighter">Kits y cuadernillos</h2>
                 <p class="text-purple-800 max-w-2xl mx-auto">Herramientas interactivas para usar desde el celular, a tu ritmo, entre sesiones o por tu cuenta. Lo que escribís queda solo en tu teléfono.</p>
             </div>
-            <a href="respirar.html" class="block max-w-3xl mx-auto bg-[#311067] text-white p-6 md:p-8 rounded-[2rem] shadow-xl hover:scale-[1.01] transition-transform">
+            <a href="respirar.html" class="block max-w-3xl mx-auto bg-[#2B211C] text-white p-6 md:p-8 rounded-[2rem] shadow-xl hover:scale-[1.01] transition-transform">
                 <p class="text-xs font-bold uppercase tracking-[0.2em] text-purple-200">Gratis</p>
                 <p class="text-2xl font-extrabold mt-1">🌙 Probá la pulsera de respiración</p>
                 <p class="text-purple-100 text-sm mt-1">Un minuto para bajar la ansiedad, desde el celular.</p>

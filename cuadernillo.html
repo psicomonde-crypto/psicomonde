@@ -12,9 +12,9 @@
 /* VOICE: tierno, cercano, sin juicio; la voz de psico.monde.
    IDEA: un cuadernillo de bolsillo bajo un cielo nocturno: cada ficha es una página que se completa.
    PICTURE: la Matrix viva arriba; un círculo que respira; la luna como acento.
-   COLOUR and TYPE: lila #F3E8FF de fondo, violeta noche #311067, violeta #9333EA, luna #FDE047. Quicksand.
+   COLOUR and TYPE: lila #F5F3EE de fondo, violeta noche #2B211C, violeta #D9481F, luna #F2C14E. Quicksand.
    LAYOUT: banda nocturna con título + índice de fichas; páginas blancas redondeadas de 1100px; una columna en el teléfono. */
-:root{color-scheme:light dark;--bg:light-dark(#F3E8FF,#160a33);--ink:light-dark(#2e1065,#f3e8ff);--soft:light-dark(#6b21a8,#d8b4fe);--card:light-dark(#ffffff,#24124b);--line:light-dark(#e9d5ff,#3d2272);--night:#311067;--pur:light-dark(#9333ea,#c084fc);--moon:#fde047;--field:light-dark(#faf5ff,#1c0d3d)}
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EE,#1d1714);--ink:light-dark(#1F1A17,#f5f3ee);--soft:light-dark(#8a4b33,#f0c9b2);--card:light-dark(#ffffff,#2a211c);--line:light-dark(#E8DFD2,#4a3a31);--night:#2B211C;--pur:light-dark(#D9481F,#f08a63);--moon:#F2C14E;--field:light-dark(#FBF8F3,#231b17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
@@ -32,21 +32,21 @@ textarea{resize:vertical;min-height:88px}
 <body>
 
 <style>
-.sky{background:var(--night);color:#f3e8ff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
+.sky{background:var(--night);color:#f5f3ee;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
 .sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px;opacity:.35;pointer-events:none}
 .sky .in{position:relative;max-width:1100px;margin:0 auto}
-.brand{font-weight:700;letter-spacing:-.02em;font-size:20px}.brand span{color:#c084fc}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:20px}.brand span{color:#f08a63}
 .sky h1{font-size:clamp(32px,6vw,52px);margin:18px 0 10px;max-width:16ch}
-.sky p{color:#e9d5ff}
-.moon{position:absolute;right:max(4vw,10px);top:24px;width:clamp(56px,9vw,96px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 0 10px rgba(253,224,71,.12),0 0 60px rgba(253,224,71,.35)}
+.sky p{color:#efe6da}
+.moon{position:absolute;right:max(4vw,10px);top:24px;width:clamp(56px,9vw,96px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 0 10px rgba(242,193,78,.12),0 0 60px rgba(242,193,78,.35)}
 .moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--night);transform:translate(28%,-12%)}
 .toc{display:flex;gap:8px;overflow-x:auto;padding:22px 0 18px;scrollbar-width:thin}
-.toc a{flex:none;color:#f3e8ff;text-decoration:none;border:1.5px solid rgba(233,213,255,.35);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px;min-height:40px}
-.toc a:hover,.toc a:focus-visible{background:#f3e8ff;color:var(--night)}
+.toc a{flex:none;color:#f5f3ee;text-decoration:none;border:1.5px solid rgba(233,213,255,.35);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px;min-height:40px}
+.toc a:hover,.toc a:focus-visible{background:#f5f3ee;color:var(--night)}
 @media(min-width:900px){.toc{position:sticky;top:0}}
-.saved{font-size:13px;color:#d8b4fe;padding-bottom:14px}
+.saved{font-size:13px;color:#f0c9b2;padding-bottom:14px}
 .page{max-width:1100px;margin:28px auto;padding:0 max(4vw,12px)}
-.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(49,16,103,.45);position:relative}
+.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(43,33,28,.45);position:relative}
 .num{position:absolute;top:22px;right:28px;font-weight:700;color:var(--pur);font-size:14px}
 </style>
 <header class="sky">
@@ -105,12 +105,12 @@ textarea{resize:vertical;min-height:88px}
 .breath{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
 .circ{position:relative;width:min(300px,70vw);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
 .circ .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--line)}
-.circ .ball{width:40%;aspect-ratio:1;border-radius:50%;background:var(--pur);transition:transform 4s ease-in-out;box-shadow:0 0 0 14px rgba(147,51,234,.15)}
-.circ .lbl{position:absolute;font-weight:700;font-size:22px;color:#fff;text-shadow:0 1px 6px rgba(49,16,103,.6)}
+.circ .ball{width:40%;aspect-ratio:1;border-radius:50%;background:var(--pur);transition:transform 4s ease-in-out;box-shadow:0 0 0 14px rgba(217,72,31,.15)}
+.circ .lbl{position:absolute;font-weight:700;font-size:22px;color:#fff;text-shadow:0 1px 6px rgba(43,33,28,.6)}
 .big{font-size:clamp(30px,5vw,44px);font-weight:700;color:var(--pur);line-height:1}
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .steps li{padding:12px 14px;border-radius:16px;background:var(--field);border:1.5px solid var(--line)}
-.steps li.now{border-color:var(--pur);background:var(--card);box-shadow:0 0 0 3px rgba(147,51,234,.18)}
+.steps li.now{border-color:var(--pur);background:var(--card);box-shadow:0 0 0 3px rgba(217,72,31,.18)}
 .steps li.done{opacity:.55}
 .bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--pur);width:0;transition:width .3s}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
@@ -148,7 +148,7 @@ td.n{text-align:right;white-space:nowrap}
 
  <div class="pane" id="r3" hidden>
   <p>Con los ojos cerrados, repetí cada frase en silencio unas 6 veces, despacio, notando la sensación. Pasá a la siguiente cuando la sientas.</p>
-  <div class="sheet" style="background:var(--night);color:#f3e8ff;text-align:center;border:0;padding:clamp(28px,6vw,56px)"><div class="big" id="aphr" style="color:#f3e8ff">«Mis brazos y mis piernas pesan.»</div><p id="anum" style="margin:14px auto 0;color:#d8b4fe">1 de 6</p></div>
+  <div class="sheet" style="background:var(--night);color:#f5f3ee;text-align:center;border:0;padding:clamp(28px,6vw,56px)"><div class="big" id="aphr" style="color:#f5f3ee">«Mis brazos y mis piernas pesan.»</div><p id="anum" style="margin:14px auto 0;color:#f0c9b2">1 de 6</p></div>
   <div class="row" style="margin-top:12px"><button class="btn" id="aprev">Anterior</button><button class="btn fill" id="anext">Siguiente frase</button></div>
   <p class="note">Para salir: apretá los puños, estirá los brazos, respirá hondo y abrí los ojos.</p>
  </div>
@@ -287,10 +287,10 @@ td.n{text-align:right;white-space:nowrap}
 .rep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .seg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
 .seg button{min-height:40px;min-width:62px;border:0;background:transparent;font-weight:600;cursor:pointer;padding:0 10px}
-.seg button.s1{background:#16a34a;color:#fff}.seg button.s2{background:var(--moon);color:#311067}.seg button.s3{background:#b91c1c;color:#fff}
+.seg button.s1{background:#16a34a;color:#fff}.seg button.s2{background:var(--moon);color:#2B211C}.seg button.s3{background:#b91c1c;color:#fff}
 .sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .sem div{padding:14px;border-radius:18px;color:#fff;font-weight:600}
-.daily{padding:22px;border-radius:24px;background:var(--night);color:#f3e8ff;font-size:clamp(18px,2.4vw,22px);font-weight:600}
+.daily{padding:22px;border-radius:24px;background:var(--night);color:#f5f3ee;font-size:clamp(18px,2.4vw,22px);font-weight:600}
 </style>
 <section class="page" id="pareja"><div class="sheet"><span class="num">Ficha 7</span>
  <h2>Hablar y acordar</h2>
@@ -318,18 +318,18 @@ td.n{text-align:right;white-space:nowrap}
  <label class="f" style="margin-top:12px">Nuestra palabra o gesto de seguridad<input type="text" data-k="ac-palabra"></label>
 </div></section>
 
-<section class="page" id="ayuda"><div class="sheet" style="background:var(--night);color:#f3e8ff;border:0"><span class="num" style="color:var(--moon)">Ficha 8</span>
+<section class="page" id="ayuda"><div class="sheet" style="background:var(--night);color:#f5f3ee;border:0"><span class="num" style="color:var(--moon)">Ficha 8</span>
  <h2>Si necesitás ayuda</h2>
- <p style="color:#e9d5ff">Este cuadernillo acompaña un tratamiento, no lo reemplaza. Si algo de lo que aparece te desborda, hablalo con tu terapeuta.</p>
+ <p style="color:#efe6da">Este cuadernillo acompaña un tratamiento, no lo reemplaza. Si algo de lo que aparece te desborda, hablalo con tu terapeuta.</p>
  <div class="grid2">
   <div><b class="big" style="color:var(--moon)">102</b><p>Niñas, niños y adolescentes.</p></div>
   <div><b class="big" style="color:var(--moon)">137</b><p>Programa Las Víctimas contra las Violencias.</p></div>
   <div><b class="big" style="color:var(--moon)">144</b><p>Violencia contra las mujeres y diversidades.</p></div>
   <div><b class="big" style="color:var(--moon);font-size:26px">0800-222-1717</b><p>Abuso sexual infantil, grooming y explotación. Las 24 horas.</p></div>
  </div>
- <p style="color:#e9d5ff">Grupos de ayuda mutua por conducta sexual compulsiva: Adictos Sexuales Anónimos Argentina, <a href="https://asa-argentina.com/" style="color:var(--moon)">asa-argentina.com</a>.</p>
- <p class="note" style="color:#d8b4fe">Los cuestionarios de evaluación (FSFI, IIEF, Annon, SAST-R, CTQ-SF) los administra tu terapeuta en consulta.</p>
- <div class="row" style="margin-top:8px"><button class="btn" style="border-color:#f3e8ff;color:#f3e8ff" id="wipe">Borrar todo lo que escribí</button><span id="wipemsg"></span></div>
+ <p style="color:#efe6da">Grupos de ayuda mutua por conducta sexual compulsiva: Adictos Sexuales Anónimos Argentina, <a href="https://asa-argentina.com/" style="color:var(--moon)">asa-argentina.com</a>.</p>
+ <p class="note" style="color:#f0c9b2">Los cuestionarios de evaluación (FSFI, IIEF, Annon, SAST-R, CTQ-SF) los administra tu terapeuta en consulta.</p>
+ <div class="row" style="margin-top:8px"><button class="btn" style="border-color:#f5f3ee;color:#f5f3ee" id="wipe">Borrar todo lo que escribí</button><span id="wipemsg"></span></div>
 </div></section>
 <p style="text-align:center;font-size:13px;color:var(--soft);padding:0 16px 40px">psico.monde · Lic. Melina Viscovich</p>
 
@@ -417,7 +417,7 @@ $('#fsrow').addEventListener('change',e=>{const k=e.target.dataset.fs;S.fs=e.tar
 
 /* mapa erótico */
 const Z=['Cuero cabelludo','Cara','Labios','Orejas','Cuello','Nuca','Hombros','Brazos','Manos','Pechos','Pezones','Espalda','Panza','Ombligo','Caderas','Glúteos','Genitales','Ano','Muslos','Rodillas','Pies'];
-const ZL=['¿?','No me gusta','Neutral','Me gusta','Me encanta'],ZC=['var(--card)','#fecaca','var(--card)','#e9d5ff','#c084fc'];S.z=S.z||{};
+const ZL=['¿?','No me gusta','Neutral','Me gusta','Me encanta'],ZC=['var(--card)','#fecaca','var(--card)','#efe6da','#f08a63'];S.z=S.z||{};
 function zr(){$('#zones').innerHTML=Z.map((z,i)=>{const v=S.z[i]||0;return '<div class="zone"><span>'+z+'</span><button data-z="'+i+'" style="background:'+ZC[v]+';color:'+(v===4?'#fff':'inherit')+'">'+ZL[v]+'</button></div>'}).join('')}
 $('#zones').addEventListener('click',e=>{const i=e.target.dataset.z;if(i==null)return;S.z[i]=((S.z[i]||0)%4)+1;save();zr()});zr();
 

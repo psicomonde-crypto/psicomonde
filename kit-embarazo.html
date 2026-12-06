@@ -12,9 +12,9 @@
 /* VOICE: tierna, cercana, sin exigencia: rituales para hacer con las manos, no tareas.
    IDEA: una caja de manualidades bajo el cielo de la noche: frascos, cuentas, tarjetas y una carta.
    PICTURE: el frasco de preocupaciones vivo arriba; una pulsera de cuentas que respira.
-   COLOUR and TYPE: lila #F3E8FF, violeta noche #311067, violeta #9333EA, luna #FDE047; Quicksand.
+   COLOUR and TYPE: lila #F5F3EE, violeta noche #2B211C, violeta #D9481F, luna #F2C14E; Quicksand.
    LAYOUT: banda nocturna con índice; hojas blancas redondeadas; una columna en el teléfono. */
-:root{color-scheme:light dark;--bg:light-dark(#F3E8FF,#160a33);--ink:light-dark(#2e1065,#f3e8ff);--soft:light-dark(#6b21a8,#d8b4fe);--card:light-dark(#ffffff,#24124b);--line:light-dark(#e9d5ff,#3d2272);--night:#311067;--pur:light-dark(#9333ea,#c084fc);--moon:#fde047;--field:light-dark(#faf5ff,#1c0d3d)}
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EE,#1d1714);--ink:light-dark(#1F1A17,#f5f3ee);--soft:light-dark(#8a4b33,#f0c9b2);--card:light-dark(#ffffff,#2a211c);--line:light-dark(#E8DFD2,#4a3a31);--night:#2B211C;--pur:light-dark(#D9481F,#f08a63);--moon:#F2C14E;--field:light-dark(#FBF8F3,#231b17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
@@ -28,7 +28,7 @@ textarea{resize:vertical;min-height:90px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 .page{max-width:1100px;margin:28px auto;padding:0 max(4vw,12px)}
-.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(49,16,103,.45);position:relative}
+.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(43,33,28,.45);position:relative}
 .num{position:absolute;top:22px;right:28px;font-weight:700;color:var(--pur);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -36,16 +36,16 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 <body>
 
 <style>
-.sky{background:var(--night);color:#f3e8ff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
+.sky{background:var(--night);color:#f5f3ee;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
 .sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px;opacity:.35;pointer-events:none}
 .sky .in{position:relative;max-width:1100px;margin:0 auto}
-.brand{font-weight:700;font-size:20px}.brand span{color:#c084fc}
-.sky h1{font-size:clamp(32px,6vw,50px);margin:18px 0 10px;max-width:17ch}.sky p{color:#e9d5ff}
-.moon{position:absolute;right:max(4vw,10px);top:24px;width:clamp(56px,9vw,90px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 60px rgba(253,224,71,.35)}
+.brand{font-weight:700;font-size:20px}.brand span{color:#f08a63}
+.sky h1{font-size:clamp(32px,6vw,50px);margin:18px 0 10px;max-width:17ch}.sky p{color:#efe6da}
+.moon{position:absolute;right:max(4vw,10px);top:24px;width:clamp(56px,9vw,90px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 60px rgba(242,193,78,.35)}
 .moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--night);transform:translate(28%,-12%)}
 .toc{display:flex;gap:8px;overflow-x:auto;padding:22px 0}
-.toc a{flex:none;color:#f3e8ff;text-decoration:none;border:1.5px solid rgba(233,213,255,.35);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px}
-.toc a:hover,.toc a:focus-visible{background:#f3e8ff;color:var(--night)}
+.toc a{flex:none;color:#f5f3ee;text-decoration:none;border:1.5px solid rgba(233,213,255,.35);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px}
+.toc a:hover,.toc a:focus-visible{background:#f5f3ee;color:var(--night)}
 @media(min-width:900px){.toc{position:sticky;top:0}}
 </style>
 <header class="sky"><div class="moon" aria-hidden="true"></div><div class="in">
@@ -60,7 +60,7 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 .jar{border:3px solid var(--line);border-radius:24px 24px 40px 40px;padding:44px 14px 16px;position:relative;background:var(--field);min-height:200px}
 .jar::before{content:"";position:absolute;top:-12px;left:22%;right:22%;height:22px;border-radius:10px;background:var(--pur)}
 .jar h3{margin:0 0 4px;text-align:center}.jar>p{text-align:center;font-size:14px;color:var(--soft);margin:0 auto 10px}
-.paper{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;box-shadow:0 4px 10px -8px rgba(49,16,103,.5)}
+.paper{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;box-shadow:0 4px 10px -8px rgba(43,33,28,.5)}
 .paper:nth-child(odd){transform:rotate(-1deg)}.paper:nth-child(even){transform:rotate(1deg)}
 .paper .row{margin-top:6px}.paper button{min-height:36px;padding:4px 12px;font-size:14px}
 .paper input{margin-top:6px;font-size:15px;padding:8px 10px}
@@ -83,7 +83,7 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 <style>
 .bead-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
 .bracelet{position:relative;width:min(320px,78vw);aspect-ratio:1;margin:0 auto}
-.bead{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;border:0;background:var(--line);cursor:pointer;transform:translate(-50%,-50%);transition:background .4s,transform .4s;box-shadow:inset -4px -4px 0 rgba(49,16,103,.15)}
+.bead{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;border:0;background:var(--line);cursor:pointer;transform:translate(-50%,-50%);transition:background .4s,transform .4s;box-shadow:inset -4px -4px 0 rgba(43,33,28,.15)}
 .bead.done{background:var(--pur)}.bead.now{background:var(--moon);transform:translate(-50%,-50%) scale(1.25)}
 .bcenter{position:absolute;inset:30%;display:grid;place-items:center;text-align:center;font-weight:700;font-size:20px;color:var(--pur)}
 @media(max-width:700px){.bead-wrap{grid-template-columns:minmax(0,1fr)}}
@@ -162,7 +162,7 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 </div></section>
 
 <style>
-.qcard{padding:clamp(22px,4vw,36px);border-radius:28px;background:var(--night);color:#f3e8ff;font-size:clamp(19px,2.6vw,24px);font-weight:600;min-height:120px;display:grid;place-items:center;text-align:center}
+.qcard{padding:clamp(22px,4vw,36px);border-radius:28px;background:var(--night);color:#f5f3ee;font-size:clamp(19px,2.6vw,24px);font-weight:600;min-height:120px;display:grid;place-items:center;text-align:center}
 </style>
 <section class="page" id="pareja"><div class="sheet"><span class="num">6</span>
  <h2>Nosotros dos</h2>
@@ -194,10 +194,10 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
  <div class="craft" id="crafts"></div>
 </div></section>
 
-<section class="page"><div class="sheet" style="background:var(--night);color:#f3e8ff;border:0">
+<section class="page"><div class="sheet" style="background:var(--night);color:#f5f3ee;border:0">
  <h2>Si algo te desborda</h2>
- <p style="color:#e9d5ff">Este kit acompaña tu espacio de terapia, no lo reemplaza. Ante cualquier duda sobre tu salud o la de tu bebé, consultá a tu equipo médico o andá a la guardia. Si la angustia es muy fuerte, avisale a tu psicóloga.</p>
- <div class="row"><button class="btn" style="border-color:#f3e8ff;color:#f3e8ff" id="wipe">Borrar todo lo que escribí</button></div>
+ <p style="color:#efe6da">Este kit acompaña tu espacio de terapia, no lo reemplaza. Ante cualquier duda sobre tu salud o la de tu bebé, consultá a tu equipo médico o andá a la guardia. Si la angustia es muy fuerte, avisale a tu psicóloga.</p>
+ <div class="row"><button class="btn" style="border-color:#f5f3ee;color:#f5f3ee" id="wipe">Borrar todo lo que escribí</button></div>
 </div></section>
 <p style="text-align:center;font-size:13px;color:var(--soft);padding:0 16px 40px">psico.monde · Lic. Melina Viscovich</p>
 

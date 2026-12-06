@@ -12,9 +12,9 @@
 /* VOICE: tierna, sin exigencia, para alguien que duerme poco: cada herramienta en un minuto y con una mano.
    IDEA: una libreta de la madrugada: la luz baja de la noche, la luna que acompaña las tomas.
    PICTURE: el check-in del día con cuatro barras grandes arriba; el círculo de la pelea dibujado.
-   COLOUR and TYPE: lila #F3E8FF, violeta noche #311067, violeta #9333EA, luna #FDE047; Quicksand.
+   COLOUR and TYPE: lila #F5F3EE, violeta noche #2B211C, violeta #D9481F, luna #F2C14E; Quicksand.
    LAYOUT: banda nocturna con índice; hojas blancas redondeadas; una columna en el teléfono. */
-:root{color-scheme:light dark;--bg:light-dark(#F3E8FF,#160a33);--ink:light-dark(#2e1065,#f3e8ff);--soft:light-dark(#6b21a8,#d8b4fe);--card:light-dark(#ffffff,#24124b);--line:light-dark(#e9d5ff,#3d2272);--night:#311067;--pur:light-dark(#9333ea,#c084fc);--moon:#fde047;--field:light-dark(#faf5ff,#1c0d3d)}
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EE,#1d1714);--ink:light-dark(#1F1A17,#f5f3ee);--soft:light-dark(#8a4b33,#f0c9b2);--card:light-dark(#ffffff,#2a211c);--line:light-dark(#E8DFD2,#4a3a31);--night:#2B211C;--pur:light-dark(#D9481F,#f08a63);--moon:#F2C14E;--field:light-dark(#FBF8F3,#231b17)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
@@ -28,7 +28,7 @@ textarea{resize:vertical;min-height:80px}input[type=range]{width:100%;accent-col
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 .page{max-width:1100px;margin:28px auto;padding:0 max(4vw,12px)}
-.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(49,16,103,.45);position:relative}
+.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(43,33,28,.45);position:relative}
 .num{position:absolute;top:22px;right:28px;font-weight:700;color:var(--pur);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -36,16 +36,16 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 <body>
 
 <style>
-.sky{background:var(--night);color:#f3e8ff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
+.sky{background:var(--night);color:#f5f3ee;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
 .sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px;opacity:.35;pointer-events:none}
 .sky .in{position:relative;max-width:1100px;margin:0 auto}
-.brand{font-weight:700;font-size:20px}.brand span{color:#c084fc}
-.sky h1{font-size:clamp(32px,6vw,50px);margin:18px 0 10px;max-width:16ch}.sky p{color:#e9d5ff}
-.moon{position:absolute;right:max(4vw,10px);top:24px;width:clamp(56px,9vw,90px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 60px rgba(253,224,71,.35)}
+.brand{font-weight:700;font-size:20px}.brand span{color:#f08a63}
+.sky h1{font-size:clamp(32px,6vw,50px);margin:18px 0 10px;max-width:16ch}.sky p{color:#efe6da}
+.moon{position:absolute;right:max(4vw,10px);top:24px;width:clamp(56px,9vw,90px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 60px rgba(242,193,78,.35)}
 .moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--night);transform:translate(28%,-12%)}
 .toc{display:flex;gap:8px;overflow-x:auto;padding:22px 0}
-.toc a{flex:none;color:#f3e8ff;text-decoration:none;border:1.5px solid rgba(233,213,255,.35);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px}
-.toc a:hover,.toc a:focus-visible{background:#f3e8ff;color:var(--night)}
+.toc a{flex:none;color:#f5f3ee;text-decoration:none;border:1.5px solid rgba(233,213,255,.35);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px}
+.toc a:hover,.toc a:focus-visible{background:#f5f3ee;color:var(--night)}
 @media(min-width:900px){.toc{position:sticky;top:0}}
 </style>
 <header class="sky"><div class="moon" aria-hidden="true"></div><div class="in">
@@ -84,7 +84,7 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 .step b{color:var(--pur)}.step textarea{min-height:70px;margin-top:6px;background:var(--card)}
 .step::after{position:absolute;font-size:26px;color:var(--pur);font-weight:700}
 .step:nth-child(1)::after{content:"→";right:-22px;top:42%}.step:nth-child(2)::after{content:"↓";bottom:-28px;left:46%}.step:nth-child(4)::after{content:"↑";top:-30px;left:46%}.step:nth-child(3)::after{content:"←";left:-22px;top:42%}
-.loop .mid{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;background:var(--night);color:#f3e8ff;display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px;padding:10px;pointer-events:none}
+.loop .mid{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;background:var(--night);color:#f5f3ee;display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px;padding:10px;pointer-events:none}
 @media(max-width:640px){.loop{grid-template-columns:minmax(0,1fr)}.step::after{display:none}.loop .mid{position:static;margin:0 auto;order:5}}
 </style>
 <section class="page" id="circulo"><div class="sheet"><span class="num">2</span>
@@ -103,7 +103,7 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 </div></section>
 
 <style>
-.say{margin-top:14px;padding:clamp(18px,3vw,28px);border-radius:26px;background:var(--night);color:#f3e8ff;font-size:clamp(18px,2.4vw,22px);font-weight:600;min-height:90px}
+.say{margin-top:14px;padding:clamp(18px,3vw,28px);border-radius:26px;background:var(--night);color:#f5f3ee;font-size:clamp(18px,2.4vw,22px);font-weight:600;min-height:90px}
 </style>
 <section class="page" id="pedido"><div class="sheet"><span class="num">3</span>
  <h2>El pedido claro</h2>
@@ -184,7 +184,7 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
 
 <style>
 .circ{position:relative;width:min(240px,64vw);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
-.circ .ball{width:42%;aspect-ratio:1;border-radius:50%;background:var(--pur);transition:transform 4s ease-in-out;box-shadow:0 0 0 14px rgba(147,51,234,.15)}
+.circ .ball{width:42%;aspect-ratio:1;border-radius:50%;background:var(--pur);transition:transform 4s ease-in-out;box-shadow:0 0 0 14px rgba(217,72,31,.15)}
 .circ .lbl{position:absolute;font-weight:700;font-size:20px;color:#fff}
 .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
 @media(max-width:700px){.br{grid-template-columns:minmax(0,1fr)}}
@@ -201,13 +201,13 @@ label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
  </div>
 </div></section>
 
-<section class="page" id="ayuda"><div class="sheet" style="background:var(--night);color:#f3e8ff;border:0"><span class="num" style="color:var(--moon)">8</span>
+<section class="page" id="ayuda"><div class="sheet" style="background:var(--night);color:#f5f3ee;border:0"><span class="num" style="color:var(--moon)">8</span>
  <h2>Cuándo pedir ayuda</h2>
- <p style="color:#e9d5ff">Estar cansada y llorar a veces es parte de estos meses. Avisale a tu psicóloga pronto si en las últimas dos semanas:</p>
- <ul style="color:#f3e8ff"><li>Estás triste o vacía casi todo el día, casi todos los días.</li><li>Nada te da ganas ni te alegra, ni siquiera tu hija.</li><li>No podés dormir aunque ella duerma.</li><li>Sentís mucha culpa o que no servís como madre.</li><li>Tenés miedos que no te dejan en paz.</li></ul>
- <p style="color:#f3e8ff;font-weight:700">Si aparecen pensamientos de hacerte daño o de hacerle daño a tu hija, no esperes a la sesión: llamá a tu psicóloga o andá a una guardia. Pedir ayuda es cuidarla.</p>
- <p style="color:#e9d5ff">Si en casa hay violencia, podés llamar a la <b style="color:var(--moon)">Línea 144</b>, las 24 horas.</p>
- <div class="row"><button class="btn" style="border-color:#f3e8ff;color:#f3e8ff" id="wipe">Borrar todo lo que escribí</button></div>
+ <p style="color:#efe6da">Estar cansada y llorar a veces es parte de estos meses. Avisale a tu psicóloga pronto si en las últimas dos semanas:</p>
+ <ul style="color:#f5f3ee"><li>Estás triste o vacía casi todo el día, casi todos los días.</li><li>Nada te da ganas ni te alegra, ni siquiera tu hija.</li><li>No podés dormir aunque ella duerma.</li><li>Sentís mucha culpa o que no servís como madre.</li><li>Tenés miedos que no te dejan en paz.</li></ul>
+ <p style="color:#f5f3ee;font-weight:700">Si aparecen pensamientos de hacerte daño o de hacerle daño a tu hija, no esperes a la sesión: llamá a tu psicóloga o andá a una guardia. Pedir ayuda es cuidarla.</p>
+ <p style="color:#efe6da">Si en casa hay violencia, podés llamar a la <b style="color:var(--moon)">Línea 144</b>, las 24 horas.</p>
+ <div class="row"><button class="btn" style="border-color:#f5f3ee;color:#f5f3ee" id="wipe">Borrar todo lo que escribí</button></div>
 </div></section>
 <p style="text-align:center;font-size:13px;color:var(--soft);padding:0 16px 40px">psico.monde · Lic. Melina Viscovich</p>
 
@@ -236,10 +236,10 @@ $('#pcopy').onclick=e=>{const b=e.target,o=b.textContent;navigator.clipboard.wri
 
 /* reparto */
 const T=['Tomas de la noche','Cambiar pañales','Bañarla','Dormirla','Llevarla al pediatra','Cocinar','Lavar la ropa','Limpiar','Hacer las compras','Acordarse de turnos y vacunas','Atender visitas','Cuidarme a mí mientras doy la teta'];
-const W=['Yo','Él','Los dos','Otra persona'],WC=['#9333ea','#311067','#c084fc','#fde047'];
+const W=['Yo','Él','Los dos','Otra persona'],WC=['#D9481F','#2B211C','#f08a63','#F2C14E'];
 function tr(){const all=T.concat(S.x);$('#tasks').innerHTML=all.map((t,i)=>'<div class="task"><span>'+esc(t)+'</span><div class="seg" role="group" aria-label="'+esc(t)+'">'+W.map((w,j)=>'<button data-t="'+i+'" data-w="'+j+'" class="'+(S.t[i]===j?'on':'')+'" aria-pressed="'+(S.t[i]===j)+'">'+w+'</button>').join('')+'</div></div>').join('');
  const c=[0,0,0,0];Object.values(S.t).forEach(v=>c[v]++);const n=c.reduce((a,b)=>a+b,0);
- $('#bal').innerHTML=n?c.map((x,j)=>x?'<i style="width:'+x/n*100+'%;background:'+WC[j]+';color:'+(j===3?'#311067':'#fff')+'">'+W[j]+' '+x+'</i>':'').join(''):'';
+ $('#bal').innerHTML=n?c.map((x,j)=>x?'<i style="width:'+x/n*100+'%;background:'+WC[j]+';color:'+(j===3?'#2B211C':'#fff')+'">'+W[j]+' '+x+'</i>':'').join(''):'';
  $('#balt').textContent=n?(c[0]>c[1]+c[2]?'Hoy la mayoría está de tu lado. ¿Qué tarea podrías pasarle esta semana?':'Así está repartido hoy.'):'Tocá quién hace cada cosa para ver la barra.'}
 $('#tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.t,w=+b.dataset.w;if(S.t[i]===w)delete S.t[i];else S.t[i]=w;save();tr()});
 $('#tf').onsubmit=e=>{e.preventDefault();const t=$('#ti').value.trim();if(!t)return;S.x.push(t);$('#ti').value='';save();tr()};tr();

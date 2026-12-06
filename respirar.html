@@ -12,9 +12,9 @@
 /* VOICE: invitación cálida, sin venta agresiva: primero te regalo un minuto de calma.
    IDEA: una pulsera de cuentas bajo el cielo de la noche; cada cuenta, una respiración.
    PICTURE: la pulsera interactiva ocupa la primera pantalla.
-   COLOUR and TYPE: lila #F3E8FF, violeta noche #311067, violeta #9333EA, luna #FDE047; Quicksand.
+   COLOUR and TYPE: lila #F5F3EE, violeta noche #2B211C, violeta #D9481F, luna #F2C14E; Quicksand.
    LAYOUT: banda nocturna con la pulsera; debajo, los kits completos y cómo pedirlos. */
-:root{color-scheme:light dark;--bg:light-dark(#F3E8FF,#160a33);--ink:light-dark(#2e1065,#f3e8ff);--soft:light-dark(#6b21a8,#d8b4fe);--card:light-dark(#ffffff,#24124b);--line:light-dark(#e9d5ff,#3d2272);--night:#311067;--pur:light-dark(#9333ea,#c084fc);--moon:#fde047}
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EE,#1d1714);--ink:light-dark(#1F1A17,#f5f3ee);--soft:light-dark(#8a4b33,#f0c9b2);--card:light-dark(#ffffff,#2a211c);--line:light-dark(#E8DFD2,#4a3a31);--night:#2B211C;--pur:light-dark(#D9481F,#f08a63);--moon:#F2C14E}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
@@ -28,17 +28,17 @@ p{margin:.3em 0 .8em;max-width:62ch}
 <body>
 
 <style>
-.sky{background:var(--night);color:#f3e8ff;position:relative;overflow:hidden;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(32px,5vw,64px)}
+.sky{background:var(--night);color:#f5f3ee;position:relative;overflow:hidden;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(32px,5vw,64px)}
 .sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px;opacity:.35;pointer-events:none}
 .in{position:relative;max-width:1100px;margin:0 auto}
-.brand{font-weight:700;font-size:20px;color:#f3e8ff;text-decoration:none}.brand span{color:#c084fc}
+.brand{font-weight:700;font-size:20px;color:#f5f3ee;text-decoration:none}.brand span{color:#f08a63}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:20px}
-.hero h1{font-size:clamp(32px,6vw,52px)}.hero p{color:#e9d5ff}
+.hero h1{font-size:clamp(32px,6vw,52px)}.hero p{color:#efe6da}
 .bracelet{position:relative;width:min(380px,82vw);aspect-ratio:1;margin:0 auto}
-.bead{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;border:0;background:#4c2b8a;cursor:pointer;transform:translate(-50%,-50%);transition:background .4s,transform .4s;box-shadow:inset -4px -4px 0 rgba(0,0,0,.2)}
-.bead.done{background:#c084fc}.bead.now{background:var(--moon);transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 24px rgba(253,224,71,.6)}
-.bc{position:absolute;inset:28%;display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(17px,2.4vw,21px);color:#f3e8ff}
-.steps{color:#e9d5ff;padding-left:1.2em}
+.bead{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;border:0;background:#5a463b;cursor:pointer;transform:translate(-50%,-50%);transition:background .4s,transform .4s;box-shadow:inset -4px -4px 0 rgba(0,0,0,.2)}
+.bead.done{background:#f08a63}.bead.now{background:var(--moon);transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 24px rgba(242,193,78,.6)}
+.bc{position:absolute;inset:28%;display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(17px,2.4vw,21px);color:#f5f3ee}
+.steps{color:#efe6da;padding-left:1.2em}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.bracelet{order:-1}}
 </style>
 <header class="sky"><div class="in">
@@ -48,7 +48,7 @@ p{margin:.3em 0 .8em;max-width:62ch}
    <h1>Un minuto para volver a vos</h1>
    <p>Cuando la ansiedad sube, la respiración es lo primero que se acelera y lo primero que podés usar para bajar. Cada cuenta de la pulsera es una respiración.</p>
    <ol class="steps"><li>Inhalá por la nariz contando hasta 4.</li><li>Soltá por la boca contando hasta 6, más lento.</li><li>Tocá la cuenta amarilla y seguí con la próxima.</li></ol>
-   <button class="btn" style="border-color:#f3e8ff;color:#f3e8ff" id="reset">Empezar de nuevo</button>
+   <button class="btn" style="border-color:#f5f3ee;color:#f5f3ee" id="reset">Empezar de nuevo</button>
   </div>
   <div class="bracelet" id="brace"><div class="bc" id="bc">Tocá la cuenta amarilla</div></div>
  </div>
@@ -56,12 +56,12 @@ p{margin:.3em 0 .8em;max-width:62ch}
 
 <style>
 .page{max-width:1100px;margin:32px auto;padding:0 max(4vw,12px)}
-.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(49,16,103,.45)}
+.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(43,33,28,.45)}
 .kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
-.kit{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:28px;background:light-dark(#faf5ff,#1c0d3d);border:1.5px solid var(--line)}
+.kit{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:28px;background:light-dark(#FBF8F3,#231b17);border:1.5px solid var(--line)}
 .kit h3{font-size:20px;margin:0}.tag{align-self:flex-start;font-size:13px;font-weight:700;color:#14532d;background:#dcfce7;border-radius:999px;padding:4px 12px}.kit p{font-size:15px;flex:1}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:10px}
-.how div{padding:16px;border-radius:22px;background:light-dark(#faf5ff,#1c0d3d)}
+.how div{padding:16px;border-radius:22px;background:light-dark(#FBF8F3,#231b17)}
 .how b{display:block;font-size:28px;color:var(--pur)}
 </style>
 <section class="page"><div class="sheet">
@@ -77,9 +77,9 @@ p{margin:.3em 0 .8em;max-width:62ch}
  <p style="margin-top:18px">También armo kits a medida para pacientes, según lo que estemos trabajando en sesión.</p>
 </div></section>
 
-<section class="page"><div class="sheet" style="background:var(--night);color:#f3e8ff;border:0">
+<section class="page"><div class="sheet" style="background:var(--night);color:#f5f3ee;border:0">
  <h2>Si la ansiedad no baja</h2>
- <p style="color:#e9d5ff">Una herramienta ayuda, pero no reemplaza un espacio de terapia. Si lo que sentís te desborda, escribime y lo charlamos.</p>
+ <p style="color:#efe6da">Una herramienta ayuda, pero no reemplaza un espacio de terapia. Si lo que sentís te desborda, escribime y lo charlamos.</p>
  <a class="btn fill" href="https://wa.me/5491164492603?text=Hola!%20Vi%20la%20pulsera%20de%20respiraci%C3%B3n%20y%20quiero%20consultar%20por%20una%20sesi%C3%B3n" target="_blank" rel="noopener">Quiero una sesión</a>
 </div></section>
 <p style="text-align:center;font-size:13px;color:var(--soft);padding:0 16px 40px"><a href="index.html" style="color:inherit">psico.monde</a> · Lic. Melina Viscovich</p>
