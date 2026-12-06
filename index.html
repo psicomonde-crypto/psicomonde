@@ -4,11 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>psico.monde | Salud Mental Universal</title>
+    <meta name="description" content="psico.monde: terapia con Lic. Meli Viscovich, atención nocturna de 20 a 23 hs, cuadernillos y herramientas para la ansiedad. Capital Federal, Buenos Aires.">
+    <meta name="theme-color" content="#311067">
+    <meta property="og:title" content="psico.monde | Salud Mental Universal">
+    <meta property="og:description" content="Terapia, cuadernillos y herramientas para la ansiedad. Atención nocturna de 20 a 23 hs.">
+    <meta property="og:image" content="https://psicomonde.ar/mia.jpeg">
+    <meta property="og:url" content="https://psicomonde.ar/">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23311067'/%3E%3Cpath d='M40 14a18 18 0 1 0 10 32A20 20 0 0 1 40 14z' fill='%23FDE047'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         html { scroll-behavior: smooth; }
         body { font-family: 'Quicksand', sans-serif; background-color: #F3E8FF; }
+        h1, h2, h3, .font-display { font-family: 'Cormorant Garamond', Georgia, serif !important; text-transform: none !important; letter-spacing: -0.01em !important; font-weight: 700 !important; }
         .stars-bg {
             background-image: radial-gradient(white, rgba(255,255,255,.2) 1px, transparent 1px);
             background-size: 50px 50px;
@@ -28,8 +37,17 @@
     </a>
 
     <!-- NAVEGACIÓN -->
-    <nav class="flex justify-between items-center p-6 bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-purple-100 shadow-sm">
-        <div class="text-2xl font-black tracking-tighter text-purple-900 uppercase">psico<span class="text-purple-600">.monde</span></div>
+    <nav class="flex flex-wrap justify-between items-center gap-y-3 px-6 py-4 lg:p-6 bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-purple-100 shadow-sm">
+        <a href="#quienes" class="font-display text-3xl text-purple-900">psico<span class="text-purple-600 italic">.monde</span></a>
+        <!-- Menú para celular: los mismos links, en una fila que se desliza -->
+        <div class="lg:hidden w-full flex gap-2 overflow-x-auto pb-1 text-xs font-bold text-purple-800 uppercase tracking-wider whitespace-nowrap">
+            <a href="#quienes" class="px-3 py-2 rounded-full bg-purple-100">Quién soy</a>
+            <a href="#cuadernillo" class="px-3 py-2 rounded-full bg-purple-100">Cuadernillo</a>
+            <a href="#comunidad" class="px-3 py-2 rounded-full bg-purple-100">Reflexiones</a>
+            <a href="#podcast" class="px-3 py-2 rounded-full bg-purple-100">Podcast</a>
+            <a href="#pagos" class="px-3 py-2 rounded-full bg-purple-100">Apoyo</a>
+            <a href="#sesion" class="px-3 py-2 rounded-full bg-purple-600 text-white">Evolucionar</a>
+        </div>
         <div class="hidden lg:flex gap-6 text-sm font-bold text-purple-800 uppercase tracking-widest text-[10px]">
             <a href="#quienes" class="hover:text-purple-500 transition-colors">Quién soy</a>
             <a href="#cuadernillo" class="hover:text-purple-500 transition-colors">Cuadernillo</a>
@@ -86,8 +104,17 @@
             <div class="bg-white p-8 md:p-12 rounded-[3rem] shadow-xl border border-purple-100 flex flex-col md:flex-row items-center gap-10">
                 <!-- Columna de la Portada -->
                 <div class="w-full md:w-1/2 flex justify-center">
-                    <div class="rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-purple-100 max-w-sm w-full">
-                        <img src="watermarked_img_3543613571521521928.jpg" alt="Portada Cuadernillo de Empoderamiento" class="w-full h-auto object-cover">
+                    <!-- Portada hecha con CSS (la imagen anterior no estaba subida al sitio y se veía rota) -->
+                    <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-purple-100 max-w-sm w-full aspect-[4/5] bg-[#311067] text-white p-8 flex flex-col justify-between" role="img" aria-label="Portada del Cuadernillo de Empoderamiento">
+                        <div class="stars-bg absolute inset-0 opacity-40" aria-hidden="true"></div>
+                        <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-yellow-300" aria-hidden="true"></div>
+                        <div class="absolute -left-20 -bottom-20 w-56 h-56 rounded-full bg-purple-600" aria-hidden="true"></div>
+                        <span class="relative text-xs font-bold uppercase tracking-[0.2em] text-purple-200">psico.monde</span>
+                        <div class="relative space-y-2">
+                            <p class="font-display text-5xl leading-none">Cuadernillo</p>
+                            <p class="font-display italic text-4xl leading-none text-yellow-300">de Empoderamiento</p>
+                        </div>
+                        <span class="relative self-start bg-yellow-300 text-[#311067] text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full">Para trabajar con vos</span>
                     </div>
                 </div>
 
