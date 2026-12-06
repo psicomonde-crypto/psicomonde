@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit posparto psico.monde</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierna, sin exigencia, para alguien que duerme poco: cada herramienta en un minuto y con una mano.
+   IDEA: una libreta de la madrugada: la luz baja de la noche, la luna que acompaña las tomas.
+   PICTURE: el check-in del día con cuatro barras grandes arriba; el círculo de la pelea dibujado.
+   COLOUR and TYPE: lila #F3E8FF, violeta noche #311067, violeta #9333EA, luna #FDE047; Quicksand.
+   LAYOUT: banda nocturna con índice; hojas blancas redondeadas; una columna en el teléfono. */
+:root{color-scheme:light dark;--bg:light-dark(#F3E8FF,#160a33);--ink:light-dark(#2e1065,#f3e8ff);--soft:light-dark(#6b21a8,#d8b4fe);--card:light-dark(#ffffff,#24124b);--line:light-dark(#e9d5ff,#3d2272);--night:#311067;--pur:light-dark(#9333ea,#c084fc);--moon:#fde047;--field:light-dark(#faf5ff,#1c0d3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px;margin-top:1.2em}
+p{margin:.3em 0 .8em;max-width:70ch}.note{font-size:14px;color:var(--soft);font-style:italic}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--pur);background:transparent;color:var(--pur);font-weight:700;cursor:pointer}
+.btn.fill{background:var(--pur);color:#fff}.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+textarea,input[type=text],select{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--field)}
+textarea{resize:vertical;min-height:80px}input[type=range]{width:100%;accent-color:var(--pur)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.page{max-width:1100px;margin:28px auto;padding:0 max(4vw,12px)}
+.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(49,16,103,.45);position:relative}
+.num{position:absolute;top:22px;right:28px;font-weight:700;color:var(--pur);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{background:var(--night);color:#f3e8ff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
+.sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px;opacity:.35;pointer-events:none}
+.sky .in{position:relative;max-width:1100px;margin:0 auto}
+.brand{font-weight:700;font-size:20px}.brand span{color:#c084fc}
+.sky h1{font-size:clamp(32px,6vw,50px);margin:18px 0 10px;max-width:16ch}.sky p{color:#e9d5ff}
+.moon{position:absolute;right:max(4vw,10px);top:24px;width:clamp(56px,9vw,90px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 60px rgba(253,224,71,.35)}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--night);transform:translate(28%,-12%)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:22px 0}
+.toc a{flex:none;color:#f3e8ff;text-decoration:none;border:1.5px solid rgba(233,213,255,.35);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px}
+.toc a:hover,.toc a:focus-visible{background:#f3e8ff;color:var(--night)}
+@media(min-width:900px){.toc{position:sticky;top:0}}
+</style>
+<header class="sky"><div class="moon" aria-hidden="true"></div><div class="in">
+ <div class="brand">psico<span>.monde</span></div>
+ <h1>Mi kit para estos primeros meses</h1>
+ <p>Herramientas de un minuto, para usar con una mano y tu hija en la otra. No hay nada que completar: usá lo que te sirva el día que te sirva. Lo que escribís queda solo en este dispositivo.</p>
+ <nav class="toc" aria-label="Secciones"><a href="#hoy">Cómo estoy hoy</a><a href="#circulo">Nuestro círculo</a><a href="#pedido">El pedido claro</a><a href="#reparto">El reparto</a><a href="#cuerpo">Teta y cuerpo</a><a href="#intimidad">Intimidad sin presión</a><a href="#respirar">Un minuto para mí</a><a href="#ayuda">Pedir ayuda</a></nav>
+</div></header>
+
+<style>
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:10px}
+.meter{padding:16px;border-radius:22px;background:var(--field);border:1.5px solid var(--line)}
+.meter b{display:flex;justify-content:space-between}.meter span.v{color:var(--pur);font-size:22px}
+.hist{display:grid;gap:6px;margin-top:14px}
+.hrow{display:grid;grid-template-columns:5.5em repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-size:13px}
+.hbar{height:12px;border-radius:8px;background:var(--line);overflow:hidden}.hbar i{display:block;height:100%;background:var(--pur)}
+.hhead{color:var(--soft);font-weight:600}
+</style>
+<section class="page" id="hoy"><div class="sheet"><span class="num">1</span>
+ <h2>Cómo estoy hoy</h2>
+ <p>Treinta segundos. Mové las barras y guardá. Con los días vas a ver tus patrones, y lo traemos a sesión.</p>
+ <div class="meters">
+  <div class="meter"><b>Cuánto dormí <span class="v" id="v0">5</span></b><input type="range" min="0" max="10" value="5" data-m="0" aria-label="Cuánto dormí"><small class="note">0 nada · 10 descansé</small></div>
+  <div class="meter"><b>Cuánto me duele el cuerpo <span class="v" id="v1">5</span></b><input type="range" min="0" max="10" value="5" data-m="1" aria-label="Dolor"><small class="note">0 nada · 10 mucho</small></div>
+  <div class="meter"><b>Cómo está mi ánimo <span class="v" id="v2">5</span></b><input type="range" min="0" max="10" value="5" data-m="2" aria-label="Ánimo"><small class="note">0 muy mal · 10 muy bien</small></div>
+  <div class="meter"><b>Cómo estamos con él <span class="v" id="v3">5</span></b><input type="range" min="0" max="10" value="5" data-m="3" aria-label="Pareja"><small class="note">0 muy lejos · 10 cerca</small></div>
+ </div>
+ <label class="f" style="margin-top:12px">Una palabra para hoy<input type="text" id="hw" placeholder="Ej.: cansada, tierna, harta…"></label>
+ <div class="row" style="margin-top:12px"><button class="btn fill" id="hsave">Guardar el día</button><span id="hmsg" class="note"></span></div>
+ <div class="hist" id="hist"></div>
+</div></section>
+
+<style>
+.loop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative;margin-top:14px}
+.step{padding:16px;border-radius:24px;background:var(--field);border:2px solid var(--line);position:relative}
+.step b{color:var(--pur)}.step textarea{min-height:70px;margin-top:6px;background:var(--card)}
+.step::after{position:absolute;font-size:26px;color:var(--pur);font-weight:700}
+.step:nth-child(1)::after{content:"→";right:-22px;top:42%}.step:nth-child(2)::after{content:"↓";bottom:-28px;left:46%}.step:nth-child(4)::after{content:"↑";top:-30px;left:46%}.step:nth-child(3)::after{content:"←";left:-22px;top:42%}
+.loop .mid{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;background:var(--night);color:#f3e8ff;display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px;padding:10px;pointer-events:none}
+@media(max-width:640px){.loop{grid-template-columns:minmax(0,1fr)}.step::after{display:none}.loop .mid{position:static;margin:0 auto;order:5}}
+</style>
+<section class="page" id="circulo"><div class="sheet"><span class="num">2</span>
+ <h2>Nuestro círculo</h2>
+ <p>Muchas peleas se repiten como un baile: lo que hace unx dispara lo que hace lx otrx. El problema no es él ni sos vos: es el círculo. Pensá en la última pelea y completalo en orden. Si él quiere, que haga el suyo.</p>
+ <div class="loop">
+  <div class="step"><b>1 · Lo que pasó</b><textarea data-k="c1" placeholder="Ej.: llegó tarde y yo llevaba horas con la bebé"></textarea></div>
+  <div class="step"><b>2 · Lo que sentí por dentro</b><textarea data-k="c2" placeholder="Ej.: sola, invisible, agotada"></textarea></div>
+  <div class="step"><b>4 · Lo que él hizo, y eso me volvió a…</b><textarea data-k="c4" placeholder="Ej.: se defendió, se encerró en el celular"></textarea></div>
+  <div class="step"><b>3 · Lo que hice o dije</b><textarea data-k="c3" placeholder="Ej.: le reproché, levanté la voz"></textarea></div>
+  <div class="mid">Nuestro círculo</div>
+ </div>
+ <label class="f" style="margin-top:16px">¿Qué habrá sentido él por dentro? (adiviná, después se lo preguntás)<input type="text" data-k="c5"></label>
+ <label class="f" style="margin-top:10px">Nuestra señal para frenar el círculo<input type="text" data-k="c6" placeholder="Ej.: «pausa», y retomamos en 20 minutos"></label>
+ <p class="note">La pausa no es irse de la pelea: es acordar volver cuando los dos estén más tranquilos, a una hora concreta.</p>
+</div></section>
+
+<style>
+.say{margin-top:14px;padding:clamp(18px,3vw,28px);border-radius:26px;background:var(--night);color:#f3e8ff;font-size:clamp(18px,2.4vw,22px);font-weight:600;min-height:90px}
+</style>
+<section class="page" id="pedido"><div class="sheet"><span class="num">3</span>
+ <h2>El pedido claro</h2>
+ <p>Un reproche dice qué hizo mal el otro; un pedido dice qué necesitás. Completá y te arma el mensaje. Si es más fácil, mandáselo por WhatsApp.</p>
+ <div class="grid2">
+  <label class="f">Cuando…<input type="text" id="p1" placeholder="me quedo sola con la bebé toda la tarde"></label>
+  <label class="f">Me siento…<input type="text" id="p2" placeholder="agotada y sola"></label>
+  <label class="f">Necesito…<input type="text" id="p3" placeholder="un rato para bañarme tranquila"></label>
+  <label class="f">¿Podrías…?<input type="text" id="p4" placeholder="quedarte con ella de 19 a 20 cuando llegás"></label>
+ </div>
+ <div class="say" id="say" aria-live="polite">Tu mensaje aparece acá.</div>
+ <div class="row" style="margin-top:12px"><button class="btn fill" id="pcopy">Copiar mensaje</button></div>
+ <p class="note">Truco: pedí algo concreto, con hora, que se pueda hacer. «Ayudame más» no se puede cumplir; «bañala vos los martes» sí.</p>
+</div></section>
+
+<style>
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;flex-wrap:wrap}
+.seg button{min-height:40px;min-width:58px;border:0;background:transparent;font-weight:600;cursor:pointer;padding:0 10px;font-size:14px}
+.seg button.on{background:var(--pur);color:#fff}
+.bal{display:flex;height:34px;border-radius:999px;overflow:hidden;margin:14px 0 6px;background:var(--line)}
+.bal i{display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:13px;transition:width .3s}
+@media(max-width:600px){.task{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="reparto"><div class="sheet"><span class="num">4</span>
+ <h2>El reparto</h2>
+ <p>Muchas peleas son por tiempo: quién hace qué, quién descansa cuándo. Marcá quién se ocupa hoy de cada cosa. La barra muestra cómo está repartido. Hacelo con él: sirve para ver, no para culpar.</p>
+ <div class="bal" id="bal"></div>
+ <p class="note" id="balt"></p>
+ <div id="tasks"></div>
+ <form id="tf" class="row" style="margin-top:10px"><input type="text" id="ti" placeholder="Otra tarea…" aria-label="Otra tarea" style="flex:1 1 240px"><button class="btn" type="submit">Agregar</button></form>
+ <h3>Las noches</h3>
+ <div class="grid2">
+  <label class="f">Turno de él (ej.: de 22 a 2, la busca y me la trae para la teta)<input type="text" data-k="n1"></label>
+  <label class="f">Mi turno<input type="text" data-k="n2"></label>
+  <label class="f">Un bloque de sueño sin interrupciones para mí (aunque sea de 4 horas)<input type="text" data-k="n3"></label>
+  <label class="f">Quién más nos puede dar una mano esta semana<input type="text" data-k="n4"></label>
+ </div>
+</div></section>
+
+<style>
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.zone{padding:12px 14px;border-radius:18px;background:var(--field);border:1.5px solid var(--line)}
+.zone b{display:flex;justify-content:space-between}
+.myth{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.myth div{padding:16px;border-radius:20px;background:var(--field)}
+.myth s{color:var(--soft)}
+</style>
+<section class="page" id="cuerpo"><div class="sheet"><span class="num">5</span>
+ <h2>Teta y cuerpo</h2>
+ <p>Tu cuerpo hizo algo enorme y todavía se está recuperando. El dolor no es algo que tengas que aguantar en silencio: marcá dónde te duele hoy y llevalo a quien te puede ayudar.</p>
+ <div class="zones" id="zones"></div>
+ <h3>A quién consultar</h3>
+ <div class="grid2">
+  <label class="f">Puericultora o asesora de lactancia<input type="text" data-k="q1"></label>
+  <label class="f">Obstetra o ginecóloga<input type="text" data-k="q2"></label>
+  <label class="f">Pediatra de mi hija<input type="text" data-k="q3"></label>
+  <label class="f">Kinesióloga de piso pélvico<input type="text" data-k="q4"></label>
+ </div>
+ <h3>Cosas que se dicen, y lo que también es cierto</h3>
+ <div class="myth">
+  <div><s>«Si duele, lo estás haciendo mal.»</s><br>El dolor en la teta es frecuente y casi siempre tiene solución con ayuda: agarre, posición, una consulta.</div>
+  <div><s>«Una buena madre da la teta sí o sí.»</s><br>Cómo alimentar a tu hija es una decisión tuya, con información de tu equipo. Ninguna opción te hace mejor o peor madre.</div>
+  <div><s>«Él no puede hacer nada con la teta.»</s><br>Puede traerte agua, sacarle el provecho, cambiarla, dormirla, cuidarte a vos mientras das la teta.</div>
+ </div>
+ <label class="f" style="margin-top:14px">Lo que siento con la lactancia, sin filtro<textarea data-k="teta"></textarea></label>
+</div></section>
+
+<section class="page" id="intimidad"><div class="sheet"><span class="num">6</span>
+ <h2>Intimidad sin presión</h2>
+ <p>Que el deseo baje en estos meses es esperable: el cansancio, el cuerpo que cambia, el dolor y las hormonas de la lactancia, que también pueden secar la vagina y hacer que la penetración moleste. No estás rota ni lo estás rechazando.</p>
+ <div class="grid2">
+  <div><h3 style="margin-top:0">Lo que puede ayudar</h3><ul><li>Hablarlo fuera de la cama, sin reproche.</li><li>Volver al contacto sin meta: abrazos, masajes, dormir pegados.</li><li>Si hay penetración, sin apuro y con lubricante a base de agua.</li><li>Si duele, parar y consultarlo con tu ginecóloga: el dolor tiene solución.</li></ul></div>
+  <div><h3 style="margin-top:0">Caricias por turnos</h3><p>Diez minutos: unx acaricia y lx otrx recibe, sin genitales ni pechos y sin que tenga que llevar a nada. El objetivo es sentir, no excitarse. Después cambian.</p></div>
+ </div>
+ <label class="f" style="margin-top:12px">Una forma de estar cerca que hoy sí me dan ganas<input type="text" data-k="cerca"></label>
+</div></section>
+
+<style>
+.circ{position:relative;width:min(240px,64vw);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.circ .ball{width:42%;aspect-ratio:1;border-radius:50%;background:var(--pur);transition:transform 4s ease-in-out;box-shadow:0 0 0 14px rgba(147,51,234,.15)}
+.circ .lbl{position:absolute;font-weight:700;font-size:20px;color:#fff}
+.br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
+@media(max-width:700px){.br{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="respirar"><div class="sheet"><span class="num">7</span>
+ <h2>Un minuto para mí</h2>
+ <div class="br">
+  <div class="circ"><div class="ball" id="ball"></div><div class="lbl" id="blbl">1 min</div></div>
+  <div>
+   <p>Se puede hacer con tu hija en brazos o mientras toma la teta. Inhalá contando 4, soltá contando 6, más lento. Seis respiraciones, un minuto. Si está despierta, a veces se calma con tu ritmo.</p>
+   <div class="row"><button class="btn fill" id="bgo">Empezar</button></div>
+   <label class="f" style="margin-top:14px">Algo chiquito solo para mí hoy (5 minutos)<input type="text" data-k="yo" placeholder="Ej.: un café caliente, una ducha sin apuro, salir a la vereda"></label>
+  </div>
+ </div>
+</div></section>
+
+<section class="page" id="ayuda"><div class="sheet" style="background:var(--night);color:#f3e8ff;border:0"><span class="num" style="color:var(--moon)">8</span>
+ <h2>Cuándo pedir ayuda</h2>
+ <p style="color:#e9d5ff">Estar cansada y llorar a veces es parte de estos meses. Avisale a tu psicóloga pronto si en las últimas dos semanas:</p>
+ <ul style="color:#f3e8ff"><li>Estás triste o vacía casi todo el día, casi todos los días.</li><li>Nada te da ganas ni te alegra, ni siquiera tu hija.</li><li>No podés dormir aunque ella duerma.</li><li>Sentís mucha culpa o que no servís como madre.</li><li>Tenés miedos que no te dejan en paz.</li></ul>
+ <p style="color:#f3e8ff;font-weight:700">Si aparecen pensamientos de hacerte daño o de hacerle daño a tu hija, no esperes a la sesión: llamá a tu psicóloga o andá a una guardia. Pedir ayuda es cuidarla.</p>
+ <p style="color:#e9d5ff">Si en casa hay violencia, podés llamar a la <b style="color:var(--moon)">Línea 144</b>, las 24 horas.</p>
+ <div class="row"><button class="btn" style="border-color:#f3e8ff;color:#f3e8ff" id="wipe">Borrar todo lo que escribí</button></div>
+</div></section>
+<p style="text-align:center;font-size:13px;color:var(--soft);padding:0 16px 40px">psico.monde · Lic. Melina Viscovich</p>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={};try{S=JSON.parse(localStorage.getItem('pm-posparto')||'{}')}catch(e){S={}}
+S.f=S.f||{};S.d=S.d||[];S.t=S.t||{};S.x=S.x||[];S.z=S.z||{};
+const save=()=>{try{localStorage.setItem('pm-posparto',JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')};
+
+/* check-in */
+$$('[data-m]').forEach(r=>r.oninput=()=>$('#v'+r.dataset.m).textContent=r.value);
+function hr(){const L=S.d.slice(0,10);$('#hist').innerHTML=L.length?'<div class="hrow hhead"><span>Día</span><span>Sueño</span><span>Dolor</span><span>Ánimo</span><span>Pareja</span></div>'+L.map(d=>'<div class="hrow"><span>'+esc(d.day)+'</span>'+d.v.map(v=>'<div class="hbar" title="'+v+'"><i style="width:'+v*10+'%"></i></div>').join('')+'</div>').join(''):''}
+$('#hsave').onclick=()=>{const v=$$('[data-m]').map(r=>+r.value),day=today();S.d=S.d.filter(d=>d.day!==day);S.d.unshift({day,v,w:$('#hw').value});save();hr();$('#hmsg').textContent='Guardado. Gracias por mirarte un minuto.'};hr();
+
+/* campos */
+$$('[data-k]').forEach(el=>{if(S.f[el.dataset.k]!=null)el.value=S.f[el.dataset.k];el.addEventListener('input',()=>{S.f[el.dataset.k]=el.value;save()})});
+
+/* pedido */
+function pr(){const v=['p1','p2','p3','p4'].map(k=>$('#'+k).value.trim());if(!v.some(Boolean)){$('#say').textContent='Tu mensaje aparece acá.';return}
+ $('#say').textContent=(v[0]?'Cuando '+v[0]+', ':'')+(v[1]?'me siento '+v[1]+'. ':'')+(v[2]?'Necesito '+v[2]+'. ':'')+(v[3]?'¿Podrías '+v[3].replace(/\?$/,'')+'?':'')}
+['p1','p2','p3','p4'].forEach(k=>{const el=$('#'+k);if(S.f[k])el.value=S.f[k];el.addEventListener('input',()=>{S.f[k]=el.value;save();pr()})});pr();
+$('#pcopy').onclick=e=>{const b=e.target,o=b.textContent;navigator.clipboard.writeText($('#say').textContent).then(()=>b.textContent='¡Copiado!',()=>b.textContent='No se pudo copiar').finally(()=>setTimeout(()=>b.textContent=o,1600))};
+
+/* reparto */
+const T=['Tomas de la noche','Cambiar pañales','Bañarla','Dormirla','Llevarla al pediatra','Cocinar','Lavar la ropa','Limpiar','Hacer las compras','Acordarse de turnos y vacunas','Atender visitas','Cuidarme a mí mientras doy la teta'];
+const W=['Yo','Él','Los dos','Otra persona'],WC=['#9333ea','#311067','#c084fc','#fde047'];
+function tr(){const all=T.concat(S.x);$('#tasks').innerHTML=all.map((t,i)=>'<div class="task"><span>'+esc(t)+'</span><div class="seg" role="group" aria-label="'+esc(t)+'">'+W.map((w,j)=>'<button data-t="'+i+'" data-w="'+j+'" class="'+(S.t[i]===j?'on':'')+'" aria-pressed="'+(S.t[i]===j)+'">'+w+'</button>').join('')+'</div></div>').join('');
+ const c=[0,0,0,0];Object.values(S.t).forEach(v=>c[v]++);const n=c.reduce((a,b)=>a+b,0);
+ $('#bal').innerHTML=n?c.map((x,j)=>x?'<i style="width:'+x/n*100+'%;background:'+WC[j]+';color:'+(j===3?'#311067':'#fff')+'">'+W[j]+' '+x+'</i>':'').join(''):'';
+ $('#balt').textContent=n?(c[0]>c[1]+c[2]?'Hoy la mayoría está de tu lado. ¿Qué tarea podrías pasarle esta semana?':'Así está repartido hoy.'):'Tocá quién hace cada cosa para ver la barra.'}
+$('#tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.t,w=+b.dataset.w;if(S.t[i]===w)delete S.t[i];else S.t[i]=w;save();tr()});
+$('#tf').onsubmit=e=>{e.preventDefault();const t=$('#ti').value.trim();if(!t)return;S.x.push(t);$('#ti').value='';save();tr()};tr();
+
+/* zonas de dolor */
+const Z=['Pechos o pezones','Puntos o cicatriz','Espalda','Cuello y hombros','Muñecas y manos','Cabeza','Panza','Al tener relaciones'];
+function zr(){$('#zones').innerHTML=Z.map((z,i)=>{const v=S.z[i]||0;return '<div class="zone"><b>'+z+' <span style="color:var(--pur)">'+(v?v:'—')+'</span></b><input type="range" min="0" max="10" value="'+v+'" data-z="'+i+'" aria-label="Dolor en '+z+'"></div>'}).join('')}
+$('#zones').addEventListener('input',e=>{const i=e.target.dataset.z;if(i!=null){S.z[i]=+e.target.value;save();e.target.previousElementSibling.lastElementChild.textContent=e.target.value>0?e.target.value:'—'}});zr();
+
+/* respiración */
+let bt=null,bc=0;const ball=$('#ball'),bl=$('#blbl');
+function stop(){clearTimeout(bt);bt=null;ball.style.transform='scale(1)';$('#bgo').textContent='Empezar'}
+function cyc(){ball.style.transitionDuration='4s';ball.style.transform='scale(2)';bl.textContent='Inhalá';bt=setTimeout(()=>{ball.style.transitionDuration='6s';ball.style.transform='scale(1)';bl.textContent='Soltá';bt=setTimeout(()=>{bc++;if(bc>=6){stop();bl.textContent='Bien';return}cyc()},6000)},4000)}
+$('#bgo').onclick=()=>{if(bt){stop();bl.textContent='1 min';return}bc=0;$('#bgo').textContent='Pausar';cyc()};
+
+$('#wipe').onclick=e=>{const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='¿Segura? Tocá de nuevo';setTimeout(()=>{delete b.dataset.arm;b.textContent='Borrar todo lo que escribí'},3000);return}try{localStorage.removeItem('pm-posparto')}catch(x){}location.reload()};
+}
+</script>
+</body>
+</html>

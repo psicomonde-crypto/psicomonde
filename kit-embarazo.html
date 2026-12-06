@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit de calma psico.monde</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierna, cercana, sin exigencia: rituales para hacer con las manos, no tareas.
+   IDEA: una caja de manualidades bajo el cielo de la noche: frascos, cuentas, tarjetas y una carta.
+   PICTURE: el frasco de preocupaciones vivo arriba; una pulsera de cuentas que respira.
+   COLOUR and TYPE: lila #F3E8FF, violeta noche #311067, violeta #9333EA, luna #FDE047; Quicksand.
+   LAYOUT: banda nocturna con índice; hojas blancas redondeadas; una columna en el teléfono. */
+:root{color-scheme:light dark;--bg:light-dark(#F3E8FF,#160a33);--ink:light-dark(#2e1065,#f3e8ff);--soft:light-dark(#6b21a8,#d8b4fe);--card:light-dark(#ffffff,#24124b);--line:light-dark(#e9d5ff,#3d2272);--night:#311067;--pur:light-dark(#9333ea,#c084fc);--moon:#fde047;--field:light-dark(#faf5ff,#1c0d3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px;margin-top:1.2em}
+p{margin:.3em 0 .8em;max-width:70ch}.note{font-size:14px;color:var(--soft);font-style:italic}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--pur);background:transparent;color:var(--pur);font-weight:700;cursor:pointer}
+.btn.fill{background:var(--pur);color:#fff}.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+textarea,input[type=text]{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--field)}
+textarea{resize:vertical;min-height:90px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.page{max-width:1100px;margin:28px auto;padding:0 max(4vw,12px)}
+.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(49,16,103,.45);position:relative}
+.num{position:absolute;top:22px;right:28px;font-weight:700;color:var(--pur);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{background:var(--night);color:#f3e8ff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
+.sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px;opacity:.35;pointer-events:none}
+.sky .in{position:relative;max-width:1100px;margin:0 auto}
+.brand{font-weight:700;font-size:20px}.brand span{color:#c084fc}
+.sky h1{font-size:clamp(32px,6vw,50px);margin:18px 0 10px;max-width:17ch}.sky p{color:#e9d5ff}
+.moon{position:absolute;right:max(4vw,10px);top:24px;width:clamp(56px,9vw,90px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 60px rgba(253,224,71,.35)}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--night);transform:translate(28%,-12%)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:22px 0}
+.toc a{flex:none;color:#f3e8ff;text-decoration:none;border:1.5px solid rgba(233,213,255,.35);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px}
+.toc a:hover,.toc a:focus-visible{background:#f3e8ff;color:var(--night)}
+@media(min-width:900px){.toc{position:sticky;top:0}}
+</style>
+<header class="sky"><div class="moon" aria-hidden="true"></div><div class="in">
+ <div class="brand">psico<span>.monde</span></div>
+ <h1>Mi kit de calma para estas últimas semanas</h1>
+ <p>No son tareas: son pequeños rituales para hacer con las manos, a tu ritmo, cuando tengas ganas. Lo que escribís queda guardado solo en este dispositivo.</p>
+ <nav class="toc" aria-label="Secciones"><a href="#frasco">Frasco de preocupaciones</a><a href="#pulsera">Pulsera de respiración</a><a href="#llegada">Mi plan de llegada</a><a href="#equipo">Mi equipo de cuidado</a><a href="#nido">Nuestra red</a><a href="#pareja">Nosotros dos</a><a href="#carta">Carta a febrero</a><a href="#manos">Manualidades</a></nav>
+</div></header>
+
+<style>
+.jars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.jar{border:3px solid var(--line);border-radius:24px 24px 40px 40px;padding:44px 14px 16px;position:relative;background:var(--field);min-height:200px}
+.jar::before{content:"";position:absolute;top:-12px;left:22%;right:22%;height:22px;border-radius:10px;background:var(--pur)}
+.jar h3{margin:0 0 4px;text-align:center}.jar>p{text-align:center;font-size:14px;color:var(--soft);margin:0 auto 10px}
+.paper{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;box-shadow:0 4px 10px -8px rgba(49,16,103,.5)}
+.paper:nth-child(odd){transform:rotate(-1deg)}.paper:nth-child(even){transform:rotate(1deg)}
+.paper .row{margin-top:6px}.paper button{min-height:36px;padding:4px 12px;font-size:14px}
+.paper input{margin-top:6px;font-size:15px;padding:8px 10px}
+.loose{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.loose .paper{flex:1 1 240px;margin:0}
+@media(max-width:640px){.jars{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="frasco"><div class="sheet"><span class="num">1</span>
+ <h2>El frasco de preocupaciones</h2>
+ <p>Escribí cada preocupación en un papelito. Después decidí en qué frasco va: lo que puedo hacer algo, o lo que no depende de mí. A los del primer frasco ponele un paso chiquito. A los del segundo, dejalos descansar ahí.</p>
+ <form id="wf" class="row"><input type="text" id="wi" placeholder="Me preocupa que…" aria-label="Preocupación" style="flex:1 1 260px"><button class="btn fill" type="submit">Escribir papelito</button></form>
+ <div class="loose" id="loose"></div>
+ <div class="jars">
+  <div class="jar"><h3>Puedo hacer algo</h3><p>Le pongo un paso chiquito.</p><div id="j1"></div></div>
+  <div class="jar"><h3>No depende de mí</h3><p>Lo dejo acá y vuelvo al presente.</p><div id="j2"></div></div>
+ </div>
+ <p class="note" style="margin-top:14px">Un momento de preocupación por día: elegí 15 minutos (por ejemplo, después de merendar) para abrir el frasco. Si una preocupación aparece en otro momento, anotala y guardala para ese rato.</p>
+ <p class="note">Ejemplos para empezar, si te sirven: «terminar necesitando insulina», «no llegar a tiempo a la clínica», «el curso de preparto», «cómo va a ser la vida después», «cómo vamos a estar como pareja».</p>
+</div></section>
+
+<style>
+.bead-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.bracelet{position:relative;width:min(320px,78vw);aspect-ratio:1;margin:0 auto}
+.bead{position:absolute;width:13%;aspect-ratio:1;border-radius:50%;border:0;background:var(--line);cursor:pointer;transform:translate(-50%,-50%);transition:background .4s,transform .4s;box-shadow:inset -4px -4px 0 rgba(49,16,103,.15)}
+.bead.done{background:var(--pur)}.bead.now{background:var(--moon);transform:translate(-50%,-50%) scale(1.25)}
+.bcenter{position:absolute;inset:30%;display:grid;place-items:center;text-align:center;font-weight:700;font-size:20px;color:var(--pur)}
+@media(max-width:700px){.bead-wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="pulsera"><div class="sheet"><span class="num">2</span>
+ <h2>La pulsera de respiración</h2>
+ <div class="bead-wrap">
+  <div class="bracelet" id="brace"><div class="bcenter" id="bc">Tocá la cuenta amarilla</div></div>
+  <div>
+   <p>Cada cuenta es una respiración: inhalás por la nariz contando 4 y soltás por la boca contando 6, despacio. Tocá la cuenta amarilla cuando termines de exhalar. Diez cuentas son unos dos minutos.</p>
+   <p>Después podés armar la pulsera de verdad (está en Manualidades) y llevarla puesta: en la sala de espera, en el curso o en el trabajo de parto, pasás las cuentas con los dedos sin que nadie lo note.</p>
+   <div class="row"><button class="btn" id="breset">Empezar de nuevo</button><span id="bdays"></span></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.check label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border-radius:14px;background:var(--field);border:1.5px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--pur);flex:none}
+.prog{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--pur);width:0;transition:width .3s}
+</style>
+<section class="page" id="llegada"><div class="sheet"><span class="num">3</span>
+ <h2>Mi plan de llegada a la clínica</h2>
+ <p>El miedo a no llegar baja cuando el camino ya está pensado. Completalo con calma, con tu pareja, y ensayen el viaje una vez.</p>
+ <div class="grid2">
+  <label class="f">Clínica y dirección<input type="text" data-k="cl"></label>
+  <label class="f">Teléfono de la guardia<input type="text" data-k="cltel"></label>
+  <label class="f">Cuánto tardamos (de día y de noche)<input type="text" data-k="tiempo"></label>
+  <label class="f">Quién maneja / plan B (remis, taxi, otra persona)<input type="text" data-k="maneja"></label>
+  <label class="f">Camino alternativo si hay tránsito<input type="text" data-k="alt"></label>
+  <label class="f">Señales para salir hacia la clínica (según mi obstetra)<input type="text" data-k="senales" placeholder="Pedíselas a tu equipo y anotalas acá"></label>
+ </div>
+ <h3>Antes del viaje</h3>
+ <div class="prog"><i id="pl"></i></div><p class="note" id="plt"></p>
+ <ul class="check" data-list="plan"></ul>
+ <h3>El bolso</h3>
+ <div class="prog"><i id="pb"></i></div><p class="note" id="pbt"></p>
+ <ul class="check" data-list="bolso"></ul>
+ <p class="note">Confirmá con tu clínica qué piden llevar: cada una tiene su lista.</p>
+</div></section>
+
+<section class="page" id="equipo"><div class="sheet"><span class="num">4</span>
+ <h2>Mi equipo de cuidado</h2>
+ <p>Tus controles y tus registros de comidas y horarios son información para tu diabetóloga, no una nota sobre vos. Si alguna vez hiciera falta otro tratamiento, lo decide tu equipo con vos: no sería un fracaso tuyo, sería una herramienta más para cuidarte a vos y a tu bebé.</p>
+ <div class="grid2">
+  <label class="f">Mi obstetra y su teléfono<input type="text" data-k="obs"></label>
+  <label class="f">Mi diabetóloga y su teléfono<input type="text" data-k="dbt"></label>
+  <label class="f">Lo que me pidió mi diabetóloga (controles, registros, horarios)<textarea data-k="planins" placeholder="Anotalo con sus palabras"></textarea></label>
+  <label class="f">Lo que ya estoy haciendo bien<textarea data-k="siglu" placeholder="Ej.: llevo mis registros, voy a todos los controles…"></textarea></label>
+  <label class="f" style="grid-column:1/-1">Cuando aparece el pensamiento «voy a terminar con insulina», me digo…<input type="text" data-k="pensins" placeholder="Ej.: estoy teniendo el pensamiento de que… y hoy estoy haciendo lo que me toca"></label>
+ </div>
+ <h3>Preguntas para llevar a la próxima consulta</h3>
+ <p>Tocá para marcar las que querés hacer y agregá las tuyas.</p>
+ <ul class="check" data-list="preg"></ul>
+ <form id="qf" class="row" style="margin-top:10px"><input type="text" id="qi" placeholder="Otra pregunta…" aria-label="Otra pregunta" style="flex:1 1 260px"><button class="btn" type="submit">Agregar</button></form>
+</div></section>
+
+<style>
+.net{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.netc{padding:16px;border-radius:22px;background:var(--field);border:1.5px solid var(--line)}
+.netc b{display:block;margin-bottom:6px;color:var(--pur)}
+</style>
+<section class="page" id="nido"><div class="sheet"><span class="num">5</span>
+ <h2>Nuestra red para después</h2>
+ <p>La vida después da menos miedo cuando sabés quién te sostiene en qué. Escribí nombres, aunque sea uno por casilla.</p>
+ <div class="net" id="net"></div>
+ <h3>Mis acuerdos para las primeras semanas</h3>
+ <div class="grid2">
+  <label class="f">Visitas: cuándo, cuántas, quién avisa<input type="text" data-k="visitas"></label>
+  <label class="f">Turnos de descanso<input type="text" data-k="turnos"></label>
+  <label class="f">Algo que voy a hacer solo para mí cada día<input type="text" data-k="paramí"></label>
+  <label class="f">Si me siento muy triste o desbordada, le aviso a…<input type="text" data-k="aviso"></label>
+ </div>
+ <p class="note">Sentirse sensible los primeros días es frecuente. Si la tristeza o la angustia duran más de dos semanas, o aparecen pensamientos que asustan, hablalo enseguida con tu psicóloga o con tu equipo.</p>
+</div></section>
+
+<style>
+.qcard{padding:clamp(22px,4vw,36px);border-radius:28px;background:var(--night);color:#f3e8ff;font-size:clamp(19px,2.6vw,24px);font-weight:600;min-height:120px;display:grid;place-items:center;text-align:center}
+</style>
+<section class="page" id="pareja"><div class="sheet"><span class="num">6</span>
+ <h2>Nosotros dos</h2>
+ <p>Una carta por noche, diez minutos, con mate o té. Unx pregunta, lx otrx escucha sin corregir. Después cambian.</p>
+ <div class="qcard" id="qc"></div>
+ <div class="row" style="margin-top:10px"><button class="btn fill" id="qn">Sacar otra carta</button></div>
+ <h3>Lo que necesito de vos estas semanas</h3>
+ <div class="grid2"><label class="f">Yo necesito…<textarea data-k="nec-ella"></textarea></label><label class="f">Él necesita…<textarea data-k="nec-el"></textarea></label></div>
+ <h3>Cómo nos repartimos</h3>
+ <div class="grid2"><label class="f">Antes del parto<textarea data-k="rep-antes"></textarea></label><label class="f">Las primeras semanas en casa<textarea data-k="rep-despues"></textarea></label></div>
+</div></section>
+
+<section class="page" id="carta"><div class="sheet"><span class="num">7</span>
+ <h2>Carta a mí en febrero</h2>
+ <p>Escribile a la persona que vas a ser dentro de un mes. ¿Qué te gustaría recordarle? ¿Qué te gustaría que no se olvide de esta espera? Podés copiarla a mano en un papel lindo y guardarla en un sobre para abrir en febrero.</p>
+ <textarea data-k="carta" style="min-height:220px" placeholder="Querida yo de febrero…"></textarea>
+ <div class="row" style="margin-top:10px"><button class="btn" id="cc">Copiar la carta</button></div>
+</div></section>
+
+<style>
+.craft{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cc{padding:20px;border-radius:26px;background:var(--field);border:1.5px solid var(--line)}
+.cc h3{margin-top:0}.cc ol{padding-left:1.2em;margin:.4em 0}.cc .mat{font-size:14px;color:var(--soft)}
+.cc .done{margin-top:8px}
+</style>
+<section class="page" id="manos"><div class="sheet"><span class="num">8</span>
+ <h2>Manualidades</h2>
+ <p>Cada una se conecta con algo de este kit. Elegí la que tengas ganas, cuando tengas ganas.</p>
+ <div class="craft" id="crafts"></div>
+</div></section>
+
+<section class="page"><div class="sheet" style="background:var(--night);color:#f3e8ff;border:0">
+ <h2>Si algo te desborda</h2>
+ <p style="color:#e9d5ff">Este kit acompaña tu espacio de terapia, no lo reemplaza. Ante cualquier duda sobre tu salud o la de tu bebé, consultá a tu equipo médico o andá a la guardia. Si la angustia es muy fuerte, avisale a tu psicóloga.</p>
+ <div class="row"><button class="btn" style="border-color:#f3e8ff;color:#f3e8ff" id="wipe">Borrar todo lo que escribí</button></div>
+</div></section>
+<p style="text-align:center;font-size:13px;color:var(--soft);padding:0 16px 40px">psico.monde · Lic. Melina Viscovich</p>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={};try{S=JSON.parse(localStorage.getItem('pm-kit')||'{}')}catch(e){S={}}
+S.f=S.f||{};S.w=S.w||[];S.c=S.c||{};S.extra=S.extra||[];S.b=S.b||{};S.cr=S.cr||{};
+const save=()=>{try{localStorage.setItem('pm-kit',JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function copy(t,b){const o=b.textContent;navigator.clipboard.writeText(t).then(()=>b.textContent='¡Copiado!',()=>b.textContent='No se pudo copiar').finally(()=>setTimeout(()=>b.textContent=o,1600))}
+
+/* campos */
+function bindFields(){$$('[data-k]').forEach(el=>{if(el.dataset.b)return;el.dataset.b=1;if(S.f[el.dataset.k]!=null)el.value=S.f[el.dataset.k];el.addEventListener('input',()=>{S.f[el.dataset.k]=el.value;save()})})}
+
+/* frasco */
+function wr(){const p=(w,i)=>'<div class="paper"><div>'+esc(w.t)+'</div>'+(w.j===1?'<input type="text" data-wstep="'+i+'" value="'+esc(w.s||'')+'" placeholder="Mi paso chiquito:" aria-label="Paso chiquito">':'')+'<div class="row">'+(w.j?'<button class="btn" data-wm="'+i+'" data-to="0">Sacar</button>':'<button class="btn" data-wm="'+i+'" data-to="1">Puedo hacer algo</button><button class="btn" data-wm="'+i+'" data-to="2">No depende de mí</button>')+'<button class="btn" data-wd="'+i+'">Romper</button></div></div>';
+ $('#loose').innerHTML=S.w.map((w,i)=>w.j?'':p(w,i)).join('');$('#j1').innerHTML=S.w.map((w,i)=>w.j===1?p(w,i):'').join('');$('#j2').innerHTML=S.w.map((w,i)=>w.j===2?p(w,i):'').join('')}
+$('#wf').onsubmit=e=>{e.preventDefault();const t=$('#wi').value.trim();if(!t)return;S.w.push({t,j:0});$('#wi').value='';save();wr()};
+$('#frasco').addEventListener('click',e=>{const m=e.target.dataset.wm,d=e.target.dataset.wd;if(m!=null){S.w[m].j=+e.target.dataset.to;save();wr()}if(d!=null){S.w.splice(+d,1);save();wr()}});
+$('#frasco').addEventListener('input',e=>{const i=e.target.dataset.wstep;if(i!=null){S.w[i].s=e.target.value;save()}});
+
+/* pulsera */
+const N=10;let cur=0;
+function br(){$('#brace').querySelectorAll('.bead').forEach(b=>b.remove());for(let i=0;i<N;i++){const a=i/N*2*Math.PI-Math.PI/2,b=document.createElement('button');b.className='bead'+(i<cur?' done':i===cur?' now':'');b.style.left=(50+40*Math.cos(a))+'%';b.style.top=(50+40*Math.sin(a))+'%';b.setAttribute('aria-label','Respiración '+(i+1));b.dataset.i=i;$('#brace').appendChild(b)}
+ $('#bc').textContent=cur>=N?'Diez respiraciones. Bien ahí.':cur===0?'Tocá la cuenta amarilla':'Inhalá 4 · exhalá 6';const n=Object.keys(S.b).length;$('#bdays').textContent=n?'Días que la usaste: '+n:''}
+$('#brace').addEventListener('click',e=>{if(e.target.dataset.i==cur&&cur<N){cur++;if(cur>=N){S.b[today()]=1;save()}br()}});
+$('#breset').onclick=()=>{cur=0;br()};br();
+
+/* listas */
+const L={plan:['Ensayamos el viaje una vez','Nafta cargada o plata para el remis','Documentos y carnet de la obra social a mano','Teléfono de la guardia guardado en los dos celulares','Alguien que se queda con las mascotas o la casa','Plan B si él no está'],
+ bolso:['Documentos y estudios','Mis registros y lo que me indique mi diabetóloga','Ropa cómoda y abrigo','Artículos de higiene','Cargador del celular','Ropa para el bebé','Pañales','Mi pulsera de respiración'],
+ preg:['¿Cómo vienen mis valores? ¿Qué me dicen mis registros?','¿Qué haría falta para que me indiquen insulina? ¿Estoy cerca de eso?','¿Hay que controlar la glucosa durante el trabajo de parto?','¿Qué señales me indican que tengo que ir a la clínica?','¿Qué controles le hacen al bebé después de nacer?','¿Qué pasa con los controles después del parto?','¿Puedo tener a alguien conmigo todo el tiempo?']};
+function lr(){$$('[data-list]').forEach(ul=>{const k=ul.dataset.list,items=L[k].concat(k==='preg'?S.extra:[]);ul.innerHTML=items.map((t,i)=>'<li><label><input type="checkbox" data-c="'+k+i+'"'+(S.c[k+i]?' checked':'')+'> '+esc(t)+'</label></li>').join('')});
+ [['plan','pl','plt'],['bolso','pb','pbt']].forEach(([k,bar,t])=>{const n=L[k].length,d=L[k].filter((_,i)=>S.c[k+i]).length;$('#'+bar).style.width=(d/n*100)+'%';$('#'+t).textContent=d+' de '+n+(d===n?' · listo':'')})}
+document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c){S.c[c]=e.target.checked;save();lr()}});
+$('#qf').onsubmit=e=>{e.preventDefault();const t=$('#qi').value.trim();if(!t)return;S.extra.push(t);$('#qi').value='';save();lr()};lr();
+
+/* red */
+const R=['Me acompaña a los controles','Cocina o trae comida','Se queda con el bebé para que duerma','Me escucha cuando estoy mal','Ayuda con la casa','Sabe de bebés y me orienta'];
+$('#net').innerHTML=R.map((r,i)=>'<div class="netc"><b>'+r+'</b><input type="text" data-k="red'+i+'" aria-label="'+r+'"></div>').join('');
+
+/* cartas pareja */
+const Q=['¿Qué te emociona de conocer a nuestro bebé?','¿Qué te da miedo y todavía no me dijiste?','¿Qué momento de este embarazo querés recordar siempre?','¿Cómo te puedo cuidar cuando estés cansadx?','¿Qué de nosotros dos no queremos perder cuando seamos tres?','¿Cómo era tu familia cuando eras chicx? ¿Qué querés repetir y qué no?','¿Qué necesitás que te diga en el parto?','¿Cómo nos vamos a avisar si unx de los dos está desbordadx?','¿Qué plan de pareja hacemos en febrero, aunque sea de media hora?','Contame algo de mí que te enamoró.'];
+let qi=new Date().getDate()%Q.length;const qr=()=>$('#qc').textContent=Q[qi];$('#qn').onclick=()=>{qi=(qi+1)%Q.length;qr()};qr();
+
+/* manualidades */
+const C=[['La pulsera de respiración','Para la respiración y el día del parto.','Hilo elástico, 10 cuentas de un color y una de otro color como cierre.',['Elegí 10 cuentas que te gusten al tacto.','Mientras pasás cada una por el hilo, hacé una respiración: 4 inhalando, 6 exhalando.','Cerrá con la cuenta distinta: es tu punto de partida.','Usala cada vez que la ansiedad suba: pasá una cuenta por respiración.']],
+ ['El frasco de la calma','Para cuando la cabeza no para.','Un frasco con tapa, agua tibia, plasticola con brillantina o brillantina suelta, unas gotas de colorante.',['Llená el frasco con agua tibia y una cucharada de plasticola con brillantina.','Mezclá, cerralo bien y sellá la tapa con cinta.','Cuando la ansiedad suba, agitalo y respirá lento mirando cómo baja la brillantina.','Cuando el agua quede quieta, vos también un poco más.']],
+ ['El frasco de preocupaciones de verdad','Para el ritual de los 15 minutos.','Dos frascos o cajitas, papeles de colores, una birome.',['Decorá los dos frascos: uno «puedo hacer algo», otro «no depende de mí».','Cada preocupación va a un papelito, doblado, en su frasco.','En el rato de preocupación abrís el primero y elegís un paso chiquito.','El segundo no se abre: queda ahí.']],
+ ['Tarjetas para el parto','Frases que te sostengan cuando lo necesites.','Cartulina, fibras o acuarelas, perforadora y un aro o cinta.',['Recortá 6 a 8 tarjetas del tamaño de una mano.','Escribí frases que te calmen, tuyas o de tu pareja (por ejemplo: «una contracción a la vez»).','Decoralas como quieras y unilas con el aro.','Llevalas en el bolso.']],
+ ['La caja de la espera','Para guardar este momento.','Una caja de zapatos, papeles, fotos, pegamento.',['Forrá la caja como más te guste.','Guardá adentro la ecografía, la carta a febrero, un mensaje de tu pareja.','Agregá algo cada semana que falta.','Abrila con tu bebé en brazos.']],
+ ['Móvil de la noche','Para el cuarto, y para hacer con tu pareja.','Una rama o aro de bordar, hilo, estrellas y lunas de cartulina o fieltro.',['Recorten juntos estrellas y una luna.','En cada estrella, cada unx escribe un deseo para la familia.','Cuélguenlas a distintas alturas.','Si quieren, sumen una estrella por cada visita que venga.']]];
+$('#crafts').innerHTML=C.map((c,i)=>'<div class="cc"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><p class="mat"><b>Necesitás:</b> '+c[2]+'</p><ol>'+c[3].map(s=>'<li>'+s+'</li>').join('')+'</ol><label class="chk done" style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-cr="'+i+'" style="width:22px;height:22px;accent-color:var(--pur)"'+(S.cr[i]?' checked':'')+'> ¡La hice!</label></div>').join('');
+$('#crafts').addEventListener('change',e=>{const i=e.target.dataset.cr;if(i!=null){S.cr[i]=e.target.checked;save()}});
+
+bindFields();wr();
+$('#cc').onclick=e=>copy(S.f.carta||'',e.target);
+$('#wipe').onclick=e=>{const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='¿Segura? Tocá de nuevo';setTimeout(()=>{delete b.dataset.arm;b.textContent='Borrar todo lo que escribí'},3000);return}try{localStorage.removeItem('pm-kit')}catch(x){}location.reload()};
+}
+</script>
+</body>
+</html>

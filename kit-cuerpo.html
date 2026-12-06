@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi cuerpo, mi voz</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directa y cálida, que respeta su inteligencia: menos consejo, más herramientas para pensar.
+   IDEA: un cuaderno de debate propio: ella elige qué discutir, con quién y cuándo.
+   PICTURE: el separador de voces arriba: la frase de mamá a un lado, la voz propia al otro.
+   COLOUR and TYPE: lila #F3E8FF, violeta noche #311067, violeta #9333EA, luna #FDE047; Quicksand.
+   LAYOUT: banda nocturna con índice; hojas blancas redondeadas; una columna en el teléfono. */
+:root{color-scheme:light dark;--bg:light-dark(#F3E8FF,#160a33);--ink:light-dark(#2e1065,#f3e8ff);--soft:light-dark(#6b21a8,#d8b4fe);--card:light-dark(#ffffff,#24124b);--line:light-dark(#e9d5ff,#3d2272);--night:#311067;--pur:light-dark(#9333ea,#c084fc);--moon:#fde047;--field:light-dark(#faf5ff,#1c0d3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px;margin-top:1.2em}
+p{margin:.3em 0 .8em;max-width:70ch}.note{font-size:14px;color:var(--soft);font-style:italic}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--pur);background:transparent;color:var(--pur);font-weight:700;cursor:pointer}
+.btn.fill,.btn.on{background:var(--pur);color:#fff}.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+textarea,input[type=text]{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--field)}
+textarea{resize:vertical;min-height:80px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.page{max-width:1100px;margin:28px auto;padding:0 max(4vw,12px)}
+.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(49,16,103,.45);position:relative}
+.num{position:absolute;top:22px;right:28px;font-weight:700;color:var(--pur);font-size:14px}
+.say{padding:clamp(18px,3vw,26px);border-radius:24px;background:var(--night);color:#f3e8ff;font-size:clamp(17px,2.2vw,21px);font-weight:600;min-height:70px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);padding:6px 14px;font-weight:600;cursor:pointer}
+.chips button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{background:var(--night);color:#f3e8ff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
+.sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px;opacity:.35;pointer-events:none}
+.sky .in{position:relative;max-width:1100px;margin:0 auto}
+.brand{font-weight:700;font-size:20px}.brand span{color:#c084fc}
+.sky h1{font-size:clamp(32px,6vw,50px);margin:18px 0 10px;max-width:15ch}.sky p{color:#e9d5ff}
+.moon{position:absolute;right:max(4vw,10px);top:24px;width:clamp(56px,9vw,90px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 60px rgba(253,224,71,.35)}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--night);transform:translate(28%,-12%)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:22px 0}
+.toc a{flex:none;color:#f3e8ff;text-decoration:none;border:1.5px solid rgba(233,213,255,.35);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px}
+.toc a:hover,.toc a:focus-visible{background:#f3e8ff;color:var(--night)}
+@media(min-width:900px){.toc{position:sticky;top:0}}
+</style>
+<header class="sky"><div class="moon" aria-hidden="true"></div><div class="in">
+ <div class="brand">psico<span>.monde</span></div>
+ <h1>Mi cuerpo, mi voz</h1>
+ <p>Herramientas para separar tu voz de las que escuchaste toda la vida, elegir qué discusiones dar y tratarte con la misma inteligencia con la que pensás todo lo demás. Lo que escribís queda solo en este dispositivo.</p>
+ <nav class="toc" aria-label="Secciones"><a href="#voces">Dos voces</a><a href="#rebatir">¿Vale la pena rebatir?</a><a href="#limite">Mi límite</a><a href="#mesa">Los fines de semana</a><a href="#emocion">Antes de la comida</a><a href="#cuerpo">Lo que mi cuerpo hace</a><a href="#moverme">Moverme por placer</a><a href="#yo">Quién soy</a></nav>
+</div></header>
+
+<style>
+.voices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px}
+.vbox{padding:18px;border-radius:26px;border:2px solid var(--line)}
+.vbox.m{background:var(--field)}.vbox.y{background:var(--night);color:#f3e8ff;border-color:var(--night)}
+.vbox b{display:block;margin-bottom:6px}.vbox.y textarea{background:#24124b;color:#f3e8ff;border-color:#4c2b8a}
+@media(max-width:640px){.voices{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="voces"><div class="sheet"><span class="num">1</span>
+ <h2>Dos voces</h2>
+ <p>Hay frases que escuchamos tantas veces que terminan sonando como propias. Escribí una que te diga tu mamá, y después respondé desde tu voz: no la que quiere ganar la discusión, la que te cuida.</p>
+ <div class="voices">
+  <div class="vbox m"><b>La voz de mamá</b><textarea data-k="v-mama" placeholder="Ej.: «No comas eso», «cuidate», «podrías hacerlo mejor»"></textarea></div>
+  <div class="vbox y"><b>Mi voz</b><textarea data-k="v-yo" placeholder="Ej.: «Estoy haciendo lo mejor que puedo, y eso alcanza hoy»"></textarea></div>
+ </div>
+ <div class="say" id="vout" style="margin-top:14px" aria-live="polite">Escribí la frase y aparece acá, puesta en su lugar.</div>
+ <p class="note">La frase de tu mamá habla de sus miedos y de su historia con el cuerpo. No es un dato sobre vos.</p>
+</div></section>
+
+<style>
+.qz{display:grid;gap:10px;margin-top:10px}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{min-height:40px;min-width:60px;border:0;background:transparent;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--pur);color:#fff}
+@media(max-width:560px){.qrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="rebatir"><div class="sheet"><span class="num">2</span>
+ <h2>¿Vale la pena rebatir?</h2>
+ <p>Tu inteligencia y tu capacidad de argumentar son fortalezas. Pero no toda discusión merece tu energía. Pensá en la situación de ahora y respondé rápido.</p>
+ <div class="qz" id="qz"></div>
+ <div class="say" id="qout" style="margin-top:14px" aria-live="polite">Respondé las cuatro preguntas.</div>
+ <h3>Dos herramientas para no entrar en la discusión</h3>
+ <div class="grid2">
+  <div><b>Banco de niebla</b><p>Le das la razón en lo que pueda tener de cierto, sin cambiar lo que hacés. «Puede ser que te preocupe lo que como. Igual hoy voy a comer esto.» No hay nada que rebatir, y la discusión no arranca.</p></div>
+  <div><b>Disco rayado</b><p>Repetís tu frase con calma, sin agregar argumentos nuevos. «Prefiero que no hablemos de mi comida.» Una, dos, tres veces. Cuantos menos argumentos das, menos hay para discutir.</p></div>
+ </div>
+</div></section>
+
+<section class="page" id="limite"><div class="sheet"><span class="num">3</span>
+ <h2>Mi límite, en una frase</h2>
+ <p>Un límite no es ganar la discusión: es decir qué te pasa y qué necesitás. Completá y te arma la frase para decírsela a tu mamá, en un momento tranquilo y no en medio de la mesa.</p>
+ <div class="grid2">
+  <label class="f">Cuando me decís…<input type="text" id="l1" placeholder="que no coma o que me cuide"></label>
+  <label class="f">Yo siento…<input type="text" id="l2" placeholder="angustia y que nunca alcanza"></label>
+  <label class="f">Lo que necesito es…<input type="text" id="l3" placeholder="que no comentes lo que como ni mi cuerpo"></label>
+  <label class="f">Lo que sí me ayudaría…<input type="text" id="l4" placeholder="que hablemos de otras cosas, que me preguntes cómo estoy"></label>
+ </div>
+ <div class="say" id="lout" style="margin-top:14px" aria-live="polite">Tu frase aparece acá.</div>
+ <div class="row" style="margin-top:12px"><button class="btn fill" id="lcopy">Copiar la frase</button></div>
+</div></section>
+
+<section class="page" id="mesa"><div class="sheet"><span class="num">4</span>
+ <h2>Los fines de semana en casa</h2>
+ <p>No se trata de qué comer: se trata de cómo querés estar en esa mesa. Prepará el fin de semana como prepararías una exposición.</p>
+ <div class="grid2">
+  <label class="f">Cómo quiero estar en la mesa<input type="text" data-k="m1" placeholder="Ej.: tranquila, charlando, disfrutando"></label>
+  <label class="f">De qué me gustaría hablar<input type="text" data-k="m2" placeholder="Ej.: una serie, un viaje, algo de la facu"></label>
+  <label class="f">Si comentan lo que como, voy a decir…<input type="text" data-k="m3" placeholder="Ej.: «Prefiero que no hablemos de mi plato»"></label>
+  <label class="f">Si me angustio, puedo…<input type="text" data-k="m4" placeholder="Ej.: ir un momento al baño y respirar, mandarle un mensaje a una amiga"></label>
+  <label class="f">Alguien de la familia que me puede hacer de aliada<input type="text" data-k="m5"></label>
+  <label class="f">Algo lindo para hacer después<input type="text" data-k="m6"></label>
+ </div>
+</div></section>
+
+<section class="page" id="emocion"><div class="sheet"><span class="num">5</span>
+ <h2>Antes de la comida: ¿qué estoy sintiendo?</h2>
+ <p>No es para controlar lo que comés. Es para conocer qué te pasa en ese momento, sin juzgarlo. Tocá lo que sentís ahora.</p>
+ <div class="chips" id="emos"></div>
+ <label class="f" style="margin-top:14px">Lo que necesito de verdad en este momento<input type="text" id="enec" placeholder="Ej.: descansar, que alguien me escuche, distraerme, comer algo rico"></label>
+ <div class="row" style="margin-top:12px"><button class="btn fill" id="esave">Guardar</button><span class="note" id="emsg"></span></div>
+ <div id="elog" style="margin-top:10px"></div>
+ <h3>Comer con atención</h3>
+ <p>Cuando comas algo que te gusta (el pan, por ejemplo), probá comerlo sentada, sin pantalla, notando el olor, la textura, la temperatura. Comer con permiso y con atención suele calmar más que comer con culpa.</p>
+</div></section>
+
+<section class="page" id="cuerpo"><div class="sheet"><span class="num">6</span>
+ <h2>Lo que mi cuerpo hace por mí</h2>
+ <p>Tu cuerpo es mucho más que cómo se ve. Tocá lo que hoy tu cuerpo te permitió hacer, y sumá lo tuyo.</p>
+ <div class="chips" id="body"></div>
+ <form id="bf" class="row" style="margin-top:12px"><input type="text" id="bi" placeholder="Hoy mi cuerpo me permitió…" aria-label="Algo que mi cuerpo hizo" style="flex:1 1 240px"><button class="btn" type="submit">Sumar</button></form>
+ <p id="bcount" style="font-weight:600;margin-top:10px"></p>
+ <p class="note">Tu cuerpo se está recuperando de una cirugía: seguí las indicaciones de tu cirujano y escuchá lo que te pide.</p>
+</div></section>
+
+<section class="page" id="moverme"><div class="sheet"><span class="num">7</span>
+ <h2>Moverme por placer</h2>
+ <p>No te tiene que gustar el deporte. Moverse puede ser otra cosa: algo que disfrutás, no algo que hacés para cambiar tu cuerpo. Marcá lo que te tienta probar cuando tu médico te habilite.</p>
+ <div class="chips" id="mov"></div>
+ <label class="f" style="margin-top:14px">Con quién me gustaría hacerlo<input type="text" data-k="movcon"></label>
+</div></section>
+
+<style>
+.str{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.str label{display:grid;gap:6px;padding:14px;border-radius:20px;background:var(--field);border:1.5px solid var(--line);font-weight:600}
+</style>
+<section class="page" id="yo"><div class="sheet"><span class="num">8</span>
+ <h2>Quién soy, además de mi cuerpo</h2>
+ <p>Ya sabés que tu inteligencia es una virtud. Sumale evidencia: una fortaleza por casilla, con un ejemplo concreto de cuándo la mostraste.</p>
+ <div class="str">
+  <label>Mi inteligencia, por ejemplo cuando…<input type="text" data-k="s1"></label>
+  <label>Una forma en que cuido a otrxs<input type="text" data-k="s2"></label>
+  <label>Algo que me sale bien y disfruto<input type="text" data-k="s3"></label>
+  <label>Algo difícil que ya superé<input type="text" data-k="s4"></label>
+  <label>Lo que valoran de mí mis amistades<input type="text" data-k="s5"></label>
+  <label>Lo que me gustaría que se diga de mí, que no tenga que ver con mi cuerpo<input type="text" data-k="s6"></label>
+ </div>
+ <h3>Carta a mí misma</h3>
+ <p>Escribite como le escribirías a una amiga que está pasando lo mismo que vos: con la misma inteligencia, y con más ternura.</p>
+ <textarea data-k="carta" style="min-height:180px"></textarea>
+</div></section>
+
+<section class="page"><div class="sheet" style="background:var(--night);color:#f3e8ff;border:0">
+ <h2>Para hablar con tu psicóloga</h2>
+ <p style="color:#e9d5ff">Contale si notás que la comida o tu peso ocupan casi todo el día en tu cabeza, si comés mucho de golpe y sentís que no podés parar, o si después de comer sentís que tenés que compensar. No es para juzgarte: es para cuidarte a tiempo.</p>
+ <div class="row"><button class="btn" style="border-color:#f3e8ff;color:#f3e8ff" id="wipe">Borrar todo lo que escribí</button></div>
+</div></section>
+<p style="text-align:center;font-size:13px;color:var(--soft);padding:0 16px 40px">psico.monde · Lic. Melina Viscovich</p>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={};try{S=JSON.parse(localStorage.getItem('pm-cuerpo')||'{}')}catch(e){S={}}
+S.f=S.f||{};S.q=S.q||{};S.e=S.e||[];S.b=S.b||[];S.bx=S.bx||[];S.m=S.m||[];
+const save=()=>{try{localStorage.setItem('pm-cuerpo',JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function copy(t,b){const o=b.textContent;navigator.clipboard.writeText(t).then(()=>b.textContent='¡Copiado!',()=>b.textContent='No se pudo copiar').finally(()=>setTimeout(()=>b.textContent=o,1600))}
+
+/* voces */
+function vr(){const m=(S.f['v-mama']||'').trim().replace(/^[«"]|[»"]$/g,''),y=(S.f['v-yo']||'').trim().replace(/^[«"]|[»"]$/g,'');
+ $('#vout').innerHTML=m?'Ahí está la voz de mamá diciendo «'+esc(m)+'». La escucho, y no tengo que obedecerla.'+(y?'<br><br>Mi voz dice: «'+esc(y)+'».':''):'Escribí la frase y aparece acá, puesta en su lugar.'}
+$$('[data-k]').forEach(el=>{if(S.f[el.dataset.k]!=null)el.value=S.f[el.dataset.k];el.addEventListener('input',()=>{S.f[el.dataset.k]=el.value;save();if(el.dataset.k.startsWith('v-'))vr()})});vr();
+
+/* rebatir */
+const Q=['¿Lo que está en juego me importa de verdad?','¿Hay alguna posibilidad real de que me escuche ahora?','¿Estoy tranquila como para decirlo sin herir ni herirme?','¿Discutir me acerca a cómo quiero estar hoy?'];
+function qr(){$('#qz').innerHTML=Q.map((q,i)=>'<div class="qrow"><span>'+q+'</span><div class="seg">'+['Sí','No'].map((o,j)=>'<button data-q="'+i+'" data-v="'+j+'" class="'+(S.q[i]===j?'on':'')+'" aria-pressed="'+(S.q[i]===j)+'">'+o+'</button>').join('')+'</div></div>').join('');
+ const a=Q.map((_,i)=>S.q[i]);if(a.some(v=>v===undefined)){$('#qout').textContent='Respondé las cuatro preguntas.';return}
+ const si=a.filter(v=>v===0).length;$('#qout').textContent=si===4?'Vale la pena: decilo con calma, una vez, y sin necesidad de ganar.':si>=2?'Puede esperar: anotalo y elegí otro momento, más tranquilo, para hablarlo.':'Hoy no es la batalla. Probá el banco de niebla o el disco rayado, y cuidá tu energía.'}
+$('#qz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.q[b.dataset.q]=+b.dataset.v;save();qr()});qr();
+
+/* límite */
+const LK=['l1','l2','l3','l4'];
+function lr(){const v=LK.map(k=>(S.f[k]||'').trim());if(!v.some(Boolean)){$('#lout').textContent='Tu frase aparece acá.';return}
+ $('#lout').textContent=(v[0]?'Mamá, cuando me decís '+v[0]+', ':'Mamá, ')+(v[1]?'yo siento '+v[1]+'. ':'')+(v[2]?'Lo que necesito es '+v[2]+'. ':'')+(v[3]?'Lo que sí me ayudaría es '+v[3]+'.':'')}
+LK.forEach(k=>{const el=$('#'+k);if(S.f[k])el.value=S.f[k];el.addEventListener('input',()=>{S.f[k]=el.value;save();lr()})});lr();
+$('#lcopy').onclick=e=>copy($('#lout').textContent,e.target);
+
+/* emociones */
+const E=['Hambre','Cansancio','Aburrimiento','Ansiedad','Tristeza','Enojo','Angustia','Soledad','Alegría','Calma','Culpa','Ganas de algo rico'];let sel=[];
+const er=()=>{$('#emos').innerHTML=E.map(x=>'<button class="'+(sel.includes(x)?'on':'')+'" aria-pressed="'+sel.includes(x)+'">'+x+'</button>').join('');
+ $('#elog').innerHTML=S.e.slice(0,6).map(r=>'<p style="margin:.2em 0"><b>'+esc(r.d)+'</b> · '+esc(r.s.join(', '))+(r.n?' · necesitaba: '+esc(r.n):'')+'</p>').join('')};
+$('#emos').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const x=t.textContent;sel=sel.includes(x)?sel.filter(y=>y!==x):[...sel,x];er()});
+$('#esave').onclick=()=>{if(!sel.length){$('#emsg').textContent='Tocá al menos una emoción.';return}const d=new Date();S.e.unshift({d:d.getDate()+'/'+(d.getMonth()+1)+' '+d.toTimeString().slice(0,5),s:sel,n:$('#enec').value});sel=[];$('#enec').value='';save();er();$('#emsg').textContent='Guardado. Mirarte ya es cuidarte.'};er();
+
+/* cuerpo */
+const B=['Caminar','Abrazar a alguien','Pensar y estudiar','Reírme','Descansar','Bailar una canción','Sentir el sol','Saborear algo rico','Recuperarme de la cirugía','Hablar y defender lo que pienso'];
+function br(){const all=B.concat(S.bx);$('#body').innerHTML=all.map(x=>'<button class="'+(S.b.includes(x)?'on':'')+'" aria-pressed="'+S.b.includes(x)+'">'+esc(x)+'</button>').join('');$('#bcount').textContent=S.b.length?'Hoy tu cuerpo te permitió '+S.b.length+' cosas.':''}
+$('#body').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const x=t.textContent;S.b=S.b.includes(x)?S.b.filter(y=>y!==x):[...S.b,x];save();br()});
+$('#bf').onsubmit=e=>{e.preventDefault();const t=$('#bi').value.trim();if(!t)return;S.bx.push(t);S.b.push(t);$('#bi').value='';save();br()};br();
+
+/* movimiento */
+const M=['Bailar en casa','Caminar con una amiga','Pasear al perro','Yoga suave','Nadar o estar en el agua','Andar en bici por el barrio','Patinar','Una clase de baile','Estirarme con música','Caminar escuchando un podcast'];
+const mr=()=>$('#mov').innerHTML=M.map(x=>'<button class="'+(S.m.includes(x)?'on':'')+'" aria-pressed="'+S.m.includes(x)+'">'+x+'</button>').join('');
+$('#mov').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const x=t.textContent;S.m=S.m.includes(x)?S.m.filter(y=>y!==x):[...S.m,x];save();mr()});mr();
+
+$('#wipe').onclick=e=>{const b=e.target;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='¿Segura? Tocá de nuevo';setTimeout(()=>{delete b.dataset.arm;b.textContent='Borrar todo lo que escribí'},3000);return}try{localStorage.removeItem('pm-cuerpo')}catch(x){}location.reload()};
+}
+</script>
+</body>
+</html>

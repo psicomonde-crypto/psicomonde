@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuadernillo psico.monde</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno, cercano, sin juicio; la voz de psico.monde.
+   IDEA: un cuadernillo de bolsillo bajo un cielo nocturno: cada ficha es una página que se completa.
+   PICTURE: la Matrix viva arriba; un círculo que respira; la luna como acento.
+   COLOUR and TYPE: lila #F3E8FF de fondo, violeta noche #311067, violeta #9333EA, luna #FDE047. Quicksand.
+   LAYOUT: banda nocturna con título + índice de fichas; páginas blancas redondeadas de 1100px; una columna en el teléfono. */
+:root{color-scheme:light dark;--bg:light-dark(#F3E8FF,#160a33);--ink:light-dark(#2e1065,#f3e8ff);--soft:light-dark(#6b21a8,#d8b4fe);--card:light-dark(#ffffff,#24124b);--line:light-dark(#e9d5ff,#3d2272);--night:#311067;--pur:light-dark(#9333ea,#c084fc);--moon:#fde047;--field:light-dark(#faf5ff,#1c0d3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(26px,4vw,36px);font-weight:700}h3{font-size:19px;font-weight:700;margin-top:1.2em}
+p{margin:.3em 0 .8em;max-width:70ch}.note{font-size:14px;color:var(--soft);font-style:italic}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--pur);background:transparent;color:var(--pur);font-weight:700;cursor:pointer}
+.btn.on,.btn.fill{background:var(--pur);color:#fff}.btn:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+textarea,input[type=text],input[type=date],input[type=number],select{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--field)}
+textarea{resize:vertical;min-height:88px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{background:var(--night);color:#f3e8ff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
+.sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px;opacity:.35;pointer-events:none}
+.sky .in{position:relative;max-width:1100px;margin:0 auto}
+.brand{font-weight:700;letter-spacing:-.02em;font-size:20px}.brand span{color:#c084fc}
+.sky h1{font-size:clamp(32px,6vw,52px);margin:18px 0 10px;max-width:16ch}
+.sky p{color:#e9d5ff}
+.moon{position:absolute;right:max(4vw,10px);top:24px;width:clamp(56px,9vw,96px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 0 10px rgba(253,224,71,.12),0 0 60px rgba(253,224,71,.35)}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--night);transform:translate(28%,-12%)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:22px 0 18px;scrollbar-width:thin}
+.toc a{flex:none;color:#f3e8ff;text-decoration:none;border:1.5px solid rgba(233,213,255,.35);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px;min-height:40px}
+.toc a:hover,.toc a:focus-visible{background:#f3e8ff;color:var(--night)}
+@media(min-width:900px){.toc{position:sticky;top:0}}
+.saved{font-size:13px;color:#d8b4fe;padding-bottom:14px}
+.page{max-width:1100px;margin:28px auto;padding:0 max(4vw,12px)}
+.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(49,16,103,.45);position:relative}
+.num{position:absolute;top:22px;right:28px;font-weight:700;color:var(--pur);font-size:14px}
+</style>
+<header class="sky">
+ <div class="moon" aria-hidden="true"></div>
+ <div class="in">
+  <div class="brand">psico<span>.monde</span></div>
+  <h1>Cuadernillo de herramientas para tu sexualidad</h1>
+  <p>Fichas para completar a tu ritmo, en sesión o entre sesiones. Lo que escribís queda guardado solo en este navegador.</p>
+  <nav class="toc" aria-label="Fichas">
+   <a href="#matrix">1 · La Matrix</a><a href="#relax">2 · Relajación</a><a href="#act">3 · Mente y valores</a><a href="#jerarquia">4 · Paso a paso</a><a href="#cuerpo">5 · Cuerpo y erotismo</a><a href="#registro">6 · Autorregistro</a><a href="#pareja">7 · Hablar y acordar</a><a href="#ayuda">8 · Ayuda</a>
+  </nav>
+  <div class="saved" id="saved">Tus respuestas se guardan solas.</div>
+ </div>
+</header>
+
+<style>
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:28px;overflow:hidden;border:2px solid var(--line);position:relative;margin-top:14px}
+.q{padding:18px;background:var(--field);display:flex;flex-direction:column;gap:8px}
+.q:nth-child(1){border-right:2px solid var(--pur);border-bottom:2px solid var(--pur)}.q:nth-child(2){border-bottom:2px solid var(--pur)}.q:nth-child(3){border-right:2px solid var(--pur)}
+.q b{font-size:15px;letter-spacing:.02em;color:var(--pur)}.q small{color:var(--soft);font-size:13px}
+.q textarea{min-height:140px;background:var(--card)}
+.axis{display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:var(--soft);margin-top:10px;gap:8px;flex-wrap:wrap}
+.center{max-width:620px;margin:16px auto 0}
+.ex{margin-top:16px;padding:18px;border-radius:22px;background:var(--field);border:1.5px dashed var(--line)}
+.ex ul{margin:.2em 0 .6em;padding-left:1.2em}.exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+@media(max-width:600px){.mx{grid-template-columns:minmax(0,1fr)}.q{border:0!important;border-bottom:2px solid var(--pur)!important}.q:last-child{border-bottom:0!important}}
+</style>
+<section class="page" id="matrix"><div class="sheet"><span class="num">Ficha 1</span>
+ <h2>La Matrix</h2>
+ <p>Una hoja para ver qué te aleja y qué te acerca a lo que te importa. No busca que el malestar desaparezca: busca que puedas elegir qué hacer aunque esté. Empezá abajo a la derecha (lo que valorás) y terminá arriba a la derecha (lo que vas a hacer).</p>
+ <div class="axis" aria-hidden="true"><span>← Me alejo</span><span>Me acerco →</span></div>
+ <div class="mx">
+  <div class="q"><b>LUCHA</b><small>Lo que hago para escapar, evitar o sacarme de encima lo que siento.</small><textarea data-k="mx-lucha" aria-label="Lucha" placeholder="Ej.: evitar el encuentro, no hablar, controlar todo…"></textarea></div>
+  <div class="q"><b>ACCIÓN COMPROMETIDA</b><small>Lo que puedo hacer, aunque sea chiquito, para acercarme.</small><textarea data-k="mx-accion" aria-label="Acción comprometida" placeholder="Esta semana voy a…"></textarea></div>
+  <div class="q"><b>MALESTAR</b><small>Pensamientos, emociones y sensaciones que aparecen y no quiero sentir.</small><textarea data-k="mx-malestar" aria-label="Malestar" placeholder="Ej.: miedo, vergüenza, «y si no puedo»…"></textarea></div>
+  <div class="q"><b>VALORES</b><small>Quién y qué es importante para mí. Cómo quiero ser.</small><textarea data-k="mx-valores" aria-label="Valores" placeholder="Ej.: confianza, disfrute, cuidado…"></textarea></div>
+ </div>
+ <div class="axis" aria-hidden="true"><span>Arriba: lo que se ve (conducta)</span><span>Abajo: lo que pasa adentro</span></div>
+ <div class="center"><b>En el centro estás vos.</b> ¿Qué notás al mirar las cuatro partes juntas? Lo de la izquierda, ¿te acerca o te aleja de lo que está abajo a la derecha?
+  <textarea data-k="mx-centro" aria-label="Lo que noto"></textarea></div>
+ <div class="row" style="margin-top:14px"><button class="btn" id="exBtn" aria-expanded="false">Ver un ejemplo</button><button class="btn" data-copy="matrix">Copiar mi matriz</button><button class="btn" data-clear="mx-">Borrar la matriz</button></div>
+ <div class="ex" id="ex" hidden>
+  <p class="note">Ejemplo trabajado en clase, sobre la comunicación en la pareja.</p>
+  <div class="exg">
+   <div><b>Lucha</b><ul><li>Estar a medias</li><li>Cerrarnos, no hablar, alejarnos</li><li>«Tiene que ser como yo digo»</li><li>No decir lo que me gusta</li></ul></div>
+   <div><b>Acción comprometida</b><ul><li>Diálogo diario</li><li>Decir lo que me gusta y lo que no</li><li>Escuchar qué le gusta al otro</li><li>Caricias piel con piel, escuchar su respiración</li><li>No criticar, ni con gestos; mostrar interés</li></ul></div>
+   <div><b>Malestar</b><ul><li>Enojo</li><li>«Si ya sabés, ¿por qué insistís?»</li><li>«No voy a poder comprender»</li></ul></div>
+   <div><b>Valores</b><ul><li>Mi pareja</li><li>Confianza, respeto, cuidado, disfrute, risa y humor</li><li>Un espacio seguro, sin juicio</li></ul></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.pane[hidden]{display:none}
+.breath{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center}
+.circ{position:relative;width:min(300px,70vw);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.circ .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--line)}
+.circ .ball{width:40%;aspect-ratio:1;border-radius:50%;background:var(--pur);transition:transform 4s ease-in-out;box-shadow:0 0 0 14px rgba(147,51,234,.15)}
+.circ .lbl{position:absolute;font-weight:700;font-size:22px;color:#fff;text-shadow:0 1px 6px rgba(49,16,103,.6)}
+.big{font-size:clamp(30px,5vw,44px);font-weight:700;color:var(--pur);line-height:1}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{padding:12px 14px;border-radius:16px;background:var(--field);border:1.5px solid var(--line)}
+.steps li.now{border-color:var(--pur);background:var(--card);box-shadow:0 0 0 3px rgba(147,51,234,.18)}
+.steps li.done{opacity:.55}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--pur);width:0;transition:width .3s}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:var(--pur)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-size:13px}
+td.n{text-align:right;white-space:nowrap}
+.empty{color:var(--soft);font-style:italic;padding:12px 0}
+@media(max-width:700px){.breath{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<section class="page" id="relax"><div class="sheet"><span class="num">Ficha 2</span>
+ <h2>Técnicas de relajación</h2>
+ <p>Un cuerpo en alerta no puede abandonarse al placer. La relajación se entrena: practicala primero en momentos tranquilos y después en los difíciles. Si una técnica te pone más ansiosx, pará y probá otra.</p>
+ <div class="tabs" role="tablist" id="rtabs">
+  <button class="btn on" data-p="r1">Respiración</button><button class="btn" data-p="r2">Músculos (Jacobson)</button><button class="btn" data-p="r3">Autógena</button><button class="btn" data-p="r4">Lugar seguro</button><button class="btn" data-p="r5">Escaneo corporal</button><button class="btn" data-p="r6">5 sentidos</button>
+ </div>
+
+ <div class="pane" id="r1"><div class="breath">
+  <div class="circ"><div class="ring"></div><div class="ball" id="ball"></div><div class="lbl" id="blbl">Listx</div></div>
+  <div>
+   <h3 style="margin-top:0">Respiración diafragmática</h3>
+   <p>Una mano en el pecho y otra en la panza. Inhalá por la nariz inflando la panza; exhalá por la boca, más lento de lo que inhalaste. Seguí el círculo.</p>
+   <div class="row"><label class="f" style="flex:1">Inhalar (s)<input type="number" id="bin" min="2" max="8" value="4"></label><label class="f" style="flex:1">Exhalar (s)<input type="number" id="bex" min="3" max="10" value="6"></label></div>
+   <div class="row" style="margin-top:12px"><button class="btn fill" id="bgo">Empezar</button><span>Ciclos: <b class="big" id="bcount">0</b> / 10</span></div>
+   <p class="note">Útil antes de un encuentro, en la parada y arranque y en la penetración sin movimiento.</p>
+  </div></div></div>
+
+ <div class="pane" id="r2" hidden>
+  <p>Para cada zona: tensá 5 segundos sin llegar al dolor, soltá de golpe y quedate 20 segundos notando la diferencia. Incluye el piso pélvico, para reconocer contraer y aflojar.</p>
+  <div class="row" style="margin-bottom:12px"><button class="btn fill" id="jgo">Empezar guía</button><button class="btn" id="jskip">Siguiente zona</button><span id="jtxt" class="big" style="font-size:24px"></span></div>
+  <div class="bar" style="margin-bottom:12px"><i id="jbar"></i></div>
+  <ol class="steps" id="jlist"></ol>
+ </div>
+
+ <div class="pane" id="r3" hidden>
+  <p>Con los ojos cerrados, repetí cada frase en silencio unas 6 veces, despacio, notando la sensación. Pasá a la siguiente cuando la sientas.</p>
+  <div class="sheet" style="background:var(--night);color:#f3e8ff;text-align:center;border:0;padding:clamp(28px,6vw,56px)"><div class="big" id="aphr" style="color:#f3e8ff">«Mis brazos y mis piernas pesan.»</div><p id="anum" style="margin:14px auto 0;color:#d8b4fe">1 de 6</p></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="aprev">Anterior</button><button class="btn fill" id="anext">Siguiente frase</button></div>
+  <p class="note">Para salir: apretá los puños, estirá los brazos, respirá hondo y abrí los ojos.</p>
+ </div>
+
+ <div class="pane" id="r4" hidden>
+  <p>Después de unas respiraciones, imaginá un lugar, real o inventado, donde te sientas a salvo. Recorrelo con todos los sentidos y escribilo para volver ahí cuando lo necesites.</p>
+  <div class="grid2">
+   <label class="f">¿Dónde estoy?<input type="text" data-k="ls-lugar"></label><label class="f">¿Qué veo?<input type="text" data-k="ls-veo"></label>
+   <label class="f">¿Qué escucho?<input type="text" data-k="ls-oigo"></label><label class="f">¿Qué huelo?<input type="text" data-k="ls-huelo"></label>
+   <label class="f">¿Qué siente mi piel?<input type="text" data-k="ls-piel"></label><label class="f">Mi palabra ancla<input type="text" data-k="ls-ancla" placeholder="Ej.: mar"></label>
+  </div>
+  <p class="note">Practicalo varias veces: después, decir la palabra ancla ayuda a volver a esa calma. Sirve como respuesta tranquila en la desensibilización en imaginación.</p>
+ </div>
+
+ <div class="pane" id="r5" hidden>
+  <p>Acostadx, llevá la atención por cada zona y solo observá: calor, frío, presión, cosquilleo o nada. Si la mente se va («¿y si no funciona?»), notá adónde fue y volvé con amabilidad. Es el antídoto del «rol del espectador».</p>
+  <div class="row" style="margin-bottom:12px"><button class="btn fill" id="sgo">Empezar recorrido</button><span id="stxt"></span></div>
+  <ol class="steps" id="slist"></ol>
+ </div>
+
+ <div class="pane" id="r6" hidden>
+  <p>Para cuando la ansiedad sube, también en medio de un encuentro: volvés de la cabeza al cuerpo sin cortar el contacto. Marcá a medida que nombrás cada cosa en silencio.</p>
+  <div id="g5" class="grid2"></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="g5r">Empezar de nuevo</button><b id="g5m"></b></div>
+ </div>
+
+ <h3>Registro de práctica</h3>
+ <p>Puntuá tu tensión de 0 (nada) a 10 (máxima) antes y después.</p>
+ <form id="rform" class="grid2">
+  <label class="f">Técnica<select id="rt"><option>Respiración</option><option>Músculos (Jacobson)</option><option>Autógena</option><option>Lugar seguro</option><option>Escaneo corporal</option><option>5 sentidos</option></select></label>
+  <label class="f">Minutos<input type="number" id="rm" min="1" max="120" value="10"></label>
+  <label class="f">Tensión antes: <span id="rav">7</span><input type="range" id="ra" min="0" max="10" value="7"></label>
+  <label class="f">Tensión después: <span id="rdv">3</span><input type="range" id="rd" min="0" max="10" value="3"></label>
+  <label class="f" style="grid-column:1/-1">¿Qué noté?<input type="text" id="rn"></label>
+  <div class="row"><button class="btn fill" type="submit">Guardar práctica</button></div>
+ </form>
+ <p id="rsum" style="margin-top:12px"></p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Técnica</th><th>Min</th><th>Antes</th><th>Después</th><th>Qué noté</th><th></th></tr></thead><tbody id="rlog"></tbody></table></div>
+</div></section>
+
+<style>
+.thought{padding:14px 16px;border-radius:18px;background:var(--field);border-left:5px solid var(--pur);margin:8px 0;font-weight:600}
+.val{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.val input{accent-color:var(--pur);width:100%}
+.gap{font-size:13px;color:var(--soft)}
+@media(max-width:600px){.val{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="act"><div class="sheet"><span class="num">Ficha 3</span>
+ <h2>Mente y valores</h2>
+ <h3 style="margin-top:0">Tomar distancia de un pensamiento</h3>
+ <p>Escribí un pensamiento que te frena (por ejemplo «a mi edad el sexo ya fue» o «y si no se me para»). No se trata de discutirlo: se trata de verlo como un pensamiento y no como una orden.</p>
+ <input type="text" id="th" data-k="act-th" placeholder="Escribí el pensamiento…" aria-label="Pensamiento">
+ <div id="thout" aria-live="polite"></div>
+ <p class="note">Probá también decirlo en voz muy lenta, o cantarlo con una melodía de cumpleaños: el contenido es el mismo, pero pierde fuerza.</p>
+
+ <h3>Hacerle lugar al malestar</h3>
+ <div class="grid2">
+  <label class="f">¿Qué emoción o sensación aparece?<input type="text" data-k="act-em"></label>
+  <label class="f">¿Dónde la siento en el cuerpo?<input type="text" data-k="act-donde"></label>
+  <label class="f">Si tuviera forma, color o temperatura…<input type="text" data-k="act-forma"></label>
+  <label class="f">¿Puedo dejarla estar, como a un invitado que no elegí?<input type="text" data-k="act-inv"></label>
+ </div>
+
+ <h3>Mis valores</h3>
+ <p>Para cada área: ¿cuánto te importa? (izquierda) y ¿cuánto vivís hoy de acuerdo a eso? (derecha). Donde hay más distancia, hay un lugar para actuar.</p>
+ <div id="vals"></div>
+ <p id="vtop" style="margin-top:10px;font-weight:600"></p>
+
+ <h3>Mi plan de acción comprometida</h3>
+ <div class="grid2">
+  <label class="f">Valor que elijo<input type="text" data-k="plan-valor"></label>
+  <label class="f">Qué voy a hacer (concreto y chiquito)<input type="text" data-k="plan-que"></label>
+  <label class="f">Cuándo<input type="text" data-k="plan-cuando"></label>
+  <label class="f">Qué obstáculo puede aparecer<input type="text" data-k="plan-obst"></label>
+  <label class="f" style="grid-column:1/-1">Si aparece, voy a…<input type="text" data-k="plan-si"></label>
+ </div>
+</div></section>
+
+<section class="page" id="jerarquia"><div class="sheet"><span class="num">Ficha 4</span>
+ <h2>Paso a paso: mi jerarquía</h2>
+ <p>Para acercarte de a poco a lo que da miedo o asco (desensibilización sistemática). Anotá situaciones y cuánta ansiedad te generan de 0 a 100. La lista se ordena sola, de la más fácil a la más difícil. Se avanza a la siguiente solo cuando la actual baja a casi 0, siempre después de relajarte.</p>
+ <form id="hform" class="row">
+  <input type="text" id="hs" placeholder="Situación…" aria-label="Situación" style="flex:3 1 220px">
+  <label class="f" style="flex:1 1 160px">Ansiedad: <span id="hvv">50</span><input type="range" id="hv" min="0" max="100" step="5" value="50"></label>
+  <button class="btn fill" type="submit">Agregar</button>
+ </form>
+ <ol class="steps" id="hlist" style="margin-top:14px"></ol>
+ <div class="row" style="margin-top:12px"><button class="btn" id="hex">Cargar un ejemplo</button><button class="btn" data-copy="jer">Copiar la lista</button></div>
+ <p class="note">El ejemplo es una jerarquía genérica de aversión al contacto sexual, para mostrar cómo se gradúa. Reemplazala con la tuya.</p>
+</div></section>
+
+<style>
+.timer{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:18px;border-radius:24px;background:var(--field)}
+.dot{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--soft);transition:transform .4s,background .4s;flex:none}
+.dot.c{background:var(--pur);transform:scale(.8)}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.zone{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:16px;background:var(--field);border:1.5px solid var(--line)}
+.zone button{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:6px 12px;font-weight:600;cursor:pointer}
+</style>
+<section class="page" id="cuerpo"><div class="sheet"><span class="num">Ficha 5</span>
+ <h2>Cuerpo y erotismo</h2>
+ <h3 style="margin-top:0">Ejercicios de Kegel</h3>
+ <p>Contraé los músculos del piso pélvico (los que usás para cortar el pis) durante 10 segundos y relajalos 10 segundos. 10 repeticiones, 3 veces por día. Sirven para tomar conciencia de contraer y aflojar.</p>
+ <div class="timer"><div class="dot" id="kdot">Listx</div><div><div class="big" id="ksec">10</div><div id="krep">Repetición 0 de 10</div><div class="row" style="margin-top:8px"><button class="btn fill" id="kgo">Empezar serie</button></div></div><div style="margin-left:auto"><b>Series de hoy</b><div class="row" id="kday" style="margin-top:6px"></div></div></div>
+
+ <h3>Focalización sensorial</h3>
+ <div class="grid2">
+  <div><b>Etapa I · sin genitales</b><p>Por turnos, unx acaricia y lx otrx recibe, sin tocar genitales ni pechos. El objetivo no es excitarse sino sentir. El coito está suspendido. Al menos 7 veces antes de pasar de etapa.</p></div>
+  <div><b>Etapa II · con genitales</b><p>Se suman las caricias genitales, sin buscar erección, lubricación ni orgasmo. Quien recibe guía con su mano. Si aparece la autoobservación, volver a la sensación del punto que se toca.</p></div>
+ </div>
+ <p><b>Sesiones hechas:</b></p><div class="row" id="fsrow"></div>
+
+ <h3>Mi mapa erótico</h3>
+ <p>Tocá cada zona para marcar cómo la vivís hoy. Puede cambiar con el tiempo: la piel entera es un órgano de placer.</p>
+ <div class="zones" id="zones"></div>
+</div></section>
+
+<section class="page" id="registro"><div class="sheet"><span class="num">Ficha 6</span>
+ <h2>Autorregistro</h2>
+ <p>Anotá lo que pasa entre sesiones: sirve para ver patrones y para traer a consulta. Elegí el tipo de registro que te indicó tu terapeuta.</p>
+ <form id="aform" class="grid2">
+  <label class="f">Tipo<select id="at"><option>Conducta sexual</option><option>Dolor</option><option>Tarea indicada</option><option>Situación de asco o rechazo</option></select></label>
+  <label class="f">Fecha<input type="date" id="ad"></label>
+  <label class="f">Qué pasó (conducta, tarea, situación)<input type="text" id="aw"></label>
+  <label class="f">Duración<input type="text" id="adur" placeholder="Ej.: 20 min"></label>
+  <label class="f">Problemas o dónde dolió<input type="text" id="ap"></label>
+  <label class="f">Pensamientos antes, durante y después<input type="text" id="apn"></label>
+  <label class="f">Ansiedad o dolor: <span id="aav">5</span><input type="range" id="aa" min="1" max="10" value="5"></label>
+  <label class="f">Placer: <span id="apv">5</span><input type="range" id="apl" min="1" max="10" value="5"></label>
+  <div class="row"><button class="btn fill" type="submit">Guardar registro</button><button class="btn" type="button" data-copy="reg">Copiar todo</button></div>
+ </form>
+ <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Fecha</th><th>Tipo</th><th>Qué pasó</th><th>Duración</th><th>Problemas</th><th>Pensamientos</th><th>Ansiedad</th><th>Placer</th><th></th></tr></thead><tbody id="alog"></tbody></table></div>
+</div></section>
+
+<style>
+.rep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{min-height:40px;min-width:62px;border:0;background:transparent;font-weight:600;cursor:pointer;padding:0 10px}
+.seg button.s1{background:#16a34a;color:#fff}.seg button.s2{background:var(--moon);color:#311067}.seg button.s3{background:#b91c1c;color:#fff}
+.sem{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.sem div{padding:14px;border-radius:18px;color:#fff;font-weight:600}
+.daily{padding:22px;border-radius:24px;background:var(--night);color:#f3e8ff;font-size:clamp(18px,2.4vw,22px);font-weight:600}
+</style>
+<section class="page" id="pareja"><div class="sheet"><span class="num">Ficha 7</span>
+ <h2>Hablar y acordar</h2>
+ <h3 style="margin-top:0">Pregunta del día</h3>
+ <p>Diez minutos por día para hablar de sexo sin que sea una discusión. Unx pregunta, lx otrx escucha sin criticar, ni con gestos. Después cambian.</p>
+ <div class="daily" id="daily" aria-live="polite"></div>
+ <div class="row" style="margin-top:10px"><button class="btn fill" id="dnext">Otra pregunta</button></div>
+
+ <h3>Mi repertorio</h3>
+ <p>Cada persona lo completa por su cuenta y después lo comparten. Sí = me gusta o quiero probar; Quizás = con charla previa; No = no, por ahora.</p>
+ <div id="rep"></div>
+ <p id="repsum" style="margin-top:10px;font-weight:600"></p>
+ <div class="row"><button class="btn" data-copy="rep">Copiar mi repertorio</button></div>
+
+ <h3>Nuestros acuerdos</h3>
+ <p>El consentimiento es libre, específico, informado y se puede retirar en cualquier momento, incluso en medio de un encuentro. No se presume: se habla.</p>
+ <div class="grid2">
+  <label class="f">Lo que sí queremos<textarea data-k="ac-si"></textarea></label>
+  <label class="f">Nuestros límites (lo que no)<textarea data-k="ac-no"></textarea></label>
+  <label class="f">Cómo nos cuidamos (protección, salud)<textarea data-k="ac-cuidado"></textarea></label>
+  <label class="f">Cuidado posterior: qué necesitamos después<textarea data-k="ac-after"></textarea></label>
+ </div>
+ <p><b>Señales de seguridad</b> (las del semáforo; si no acordaron ninguna, «no» es no y «pará» es pará):</p>
+ <div class="sem"><div style="background:#16a34a">Verde · seguimos, todo bien</div><div style="background:#ca8a04">Amarillo · bajar la intensidad</div><div style="background:#b91c1c">Rojo · cortamos ya</div></div>
+ <label class="f" style="margin-top:12px">Nuestra palabra o gesto de seguridad<input type="text" data-k="ac-palabra"></label>
+</div></section>
+
+<section class="page" id="ayuda"><div class="sheet" style="background:var(--night);color:#f3e8ff;border:0"><span class="num" style="color:var(--moon)">Ficha 8</span>
+ <h2>Si necesitás ayuda</h2>
+ <p style="color:#e9d5ff">Este cuadernillo acompaña un tratamiento, no lo reemplaza. Si algo de lo que aparece te desborda, hablalo con tu terapeuta.</p>
+ <div class="grid2">
+  <div><b class="big" style="color:var(--moon)">102</b><p>Niñas, niños y adolescentes.</p></div>
+  <div><b class="big" style="color:var(--moon)">137</b><p>Programa Las Víctimas contra las Violencias.</p></div>
+  <div><b class="big" style="color:var(--moon)">144</b><p>Violencia contra las mujeres y diversidades.</p></div>
+  <div><b class="big" style="color:var(--moon);font-size:26px">0800-222-1717</b><p>Abuso sexual infantil, grooming y explotación. Las 24 horas.</p></div>
+ </div>
+ <p style="color:#e9d5ff">Grupos de ayuda mutua por conducta sexual compulsiva: Adictos Sexuales Anónimos Argentina, <a href="https://asa-argentina.com/" style="color:var(--moon)">asa-argentina.com</a>.</p>
+ <p class="note" style="color:#d8b4fe">Los cuestionarios de evaluación (FSFI, IIEF, Annon, SAST-R, CTQ-SF) los administra tu terapeuta en consulta.</p>
+ <div class="row" style="margin-top:8px"><button class="btn" style="border-color:#f3e8ff;color:#f3e8ff" id="wipe">Borrar todo lo que escribí</button><span id="wipemsg"></span></div>
+</div></section>
+<p style="text-align:center;font-size:13px;color:var(--soft);padding:0 16px 40px">psico.monde · Lic. Melina Viscovich</p>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={};try{S=JSON.parse(localStorage.getItem('pm-cuad')||'{}')}catch(e){S={}}
+const save=()=>{try{localStorage.setItem('pm-cuad',JSON.stringify(S));$('#saved').textContent='Guardado '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}catch(e){$('#saved').textContent='Este navegador no permite guardar: copiá lo que escribas.'}};
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+S.f=S.f||{};
+$$('[data-k]').forEach(el=>{if(S.f[el.dataset.k]!=null)el.value=S.f[el.dataset.k];el.addEventListener('input',()=>{S.f[el.dataset.k]=el.value;save();if(el.id==='th')thr()})});
+function copy(txt,btn){const o=btn.textContent;navigator.clipboard.writeText(txt).then(()=>{btn.textContent='¡Copiado!'},()=>{btn.textContent='No se pudo copiar'}).finally(()=>setTimeout(()=>btn.textContent=o,1600))}
+function confirmBtn(btn,fn){if(btn.dataset.arm){fn();delete btn.dataset.arm;btn.textContent=btn.dataset.o;return}btn.dataset.o=btn.textContent;btn.dataset.arm=1;btn.textContent='¿Segurx? Tocá de nuevo';setTimeout(()=>{if(btn.dataset.arm){delete btn.dataset.arm;btn.textContent=btn.dataset.o}},3000)}
+
+/* Matrix */
+$('#exBtn').onclick=e=>{const x=$('#ex');x.hidden=!x.hidden;e.target.setAttribute('aria-expanded',!x.hidden);e.target.textContent=x.hidden?'Ver un ejemplo':'Ocultar ejemplo'};
+$$('[data-clear]').forEach(b=>b.onclick=()=>confirmBtn(b,()=>{$$('[data-k^="'+b.dataset.clear+'"]').forEach(el=>{el.value='';delete S.f[el.dataset.k]});save()}));
+
+/* tabs */
+$$('#rtabs button').forEach(b=>b.onclick=()=>{$$('#rtabs button').forEach(x=>x.classList.toggle('on',x===b));$$('#relax .pane').forEach(p=>p.hidden=p.id!==b.dataset.p)});
+
+/* breathing */
+let bt=null,bc=0;const ball=$('#ball'),bl=$('#blbl');
+function bstop(){clearTimeout(bt);bt=null;ball.style.transform='scale(1)';bl.textContent='Listx';$('#bgo').textContent='Empezar'}
+function bcycle(){const i=+$('#bin').value||4,x=+$('#bex').value||6;ball.style.transitionDuration=i+'s';ball.style.transform='scale(2.2)';bl.textContent='Inhalá';bt=setTimeout(()=>{ball.style.transitionDuration=x+'s';ball.style.transform='scale(1)';bl.textContent='Exhalá';bt=setTimeout(()=>{bc++;$('#bcount').textContent=bc;if(bc>=10){bstop();bl.textContent='Muy bien';return}bcycle()},x*1000)},i*1000)}
+$('#bgo').onclick=()=>{if(bt){bstop();return}bc=0;$('#bcount').textContent=0;$('#bgo').textContent='Pausar';bcycle()};
+
+/* Jacobson */
+const J=[['Manos y brazos','Cerrá los puños y doblá los codos.'],['Frente y ojos','Levantá las cejas; después apretá los ojos.'],['Mandíbula y boca','Apretá los dientes y los labios.'],['Cuello y hombros','Subí los hombros hacia las orejas.'],['Pecho y espalda','Inspirá hondo, retené y llevá los hombros atrás.'],['Abdomen','Endurecé la panza.'],['Glúteos y piso pélvico','Apretá como para cortar el pis, y soltá.'],['Piernas y pies','Estirá las piernas y llevá las puntas de los pies hacia vos.']];
+$('#jlist').innerHTML=J.map(z=>'<li><b>'+z[0]+'</b> · '+z[1]+'</li>').join('');
+let jt=null,ji=-1,jph='',jleft=0;
+function jrender(){$$('#jlist li').forEach((li,i)=>{li.className=i===ji?'now':i<ji?'done':''});$('#jbar').style.width=(Math.max(ji,0)/J.length*100)+'%';$('#jtxt').textContent=ji<0?'':ji>=J.length?'Recorré el cuerpo y soltá lo que quede':(jph==='t'?'Tensá… ':'Soltá y notá… ')+jleft}
+function jtick(){jleft--;if(jleft<=0){if(jph==='t'){jph='r';jleft=20}else{ji++;jph='t';jleft=5}}if(ji>=J.length){clearInterval(jt);jt=null;$('#jgo').textContent='Empezar guía'}jrender()}
+$('#jgo').onclick=()=>{if(jt){clearInterval(jt);jt=null;$('#jgo').textContent='Seguir';return}if(ji<0||ji>=J.length){ji=0;jph='t';jleft=5}$('#jgo').textContent='Pausar';jrender();jt=setInterval(jtick,1000)};
+$('#jskip').onclick=()=>{if(ji<J.length-1){ji=Math.max(ji,-1)+1;jph='t';jleft=5;jrender()}};
+
+/* autógena */
+const A=['Mis brazos y mis piernas pesan.','Mis brazos y mis piernas están calientes.','Mi corazón late tranquilo.','Mi respiración es tranquila.','Mi panza está tibia.','Mi frente está fresca.'];let ai=0;
+const ar=()=>{$('#aphr').textContent='«'+A[ai]+'»';$('#anum').textContent=(ai+1)+' de '+A.length};
+$('#anext').onclick=()=>{ai=(ai+1)%A.length;ar()};$('#aprev').onclick=()=>{ai=(ai+A.length-1)%A.length;ar()};
+
+/* escaneo */
+const SC=['Pies','Piernas','Pelvis y genitales','Panza','Pecho','Espalda','Brazos y manos','Cuello y hombros','Cara'];
+$('#slist').innerHTML=SC.map(z=>'<li>'+z+'</li>').join('');let st=null,si=-1;
+function srender(){$$('#slist li').forEach((li,i)=>li.className=i===si?'now':i<si?'done':'');$('#stxt').textContent=si>=0&&si<SC.length?'Observá: '+SC[si]+' (40 s)':si>=SC.length?'Notá el cuerpo entero, de una vez.':''}
+$('#sgo').onclick=()=>{if(st){clearInterval(st);st=null;$('#sgo').textContent='Seguir';return}if(si<0||si>=SC.length)si=0;$('#sgo').textContent='Pausar';srender();st=setInterval(()=>{si++;srender();if(si>=SC.length){clearInterval(st);st=null;$('#sgo').textContent='Empezar recorrido'}},40000)};
+
+/* 5-4-3-2-1 */
+const G=[[5,'cosas que ves'],[4,'cosas que podés tocar'],[3,'sonidos que escuchás'],[2,'olores'],[1,'sabor o respiración lenta']];
+function g5(){$('#g5').innerHTML=G.map((g,i)=>'<div><b>'+g[0]+' '+g[1]+'</b><div class="row">'+Array.from({length:g[0]},(_,j)=>'<label class="chk"><input type="checkbox" data-g="'+i+'-'+j+'"></label>').join('')+'</div></div>').join('');$('#g5m').textContent=''}
+g5();$('#g5').addEventListener('change',()=>{if($$('#g5 input').every(c=>c.checked))$('#g5m').textContent='Acá estás. Volviste al cuerpo.'});$('#g5r').onclick=g5;
+
+/* registro relajación */
+S.rl=S.rl||[];['ra','rd'].forEach(k=>$('#'+k).oninput=e=>$('#'+k+'v').textContent=e.target.value);
+function rlr(){$('#rlog').innerHTML=S.rl.length?S.rl.map((r,i)=>'<tr><td>'+esc(r.d)+'</td><td>'+esc(r.t)+'</td><td class="n">'+esc(r.m)+'</td><td class="n">'+esc(r.a)+'</td><td class="n">'+esc(r.b)+'</td><td>'+esc(r.n)+'</td><td><button class="btn" data-del="rl" data-i="'+i+'">Quitar</button></td></tr>').join(''):'<tr><td colspan="7" class="empty">Todavía no hay prácticas guardadas.</td></tr>';
+ if(S.rl.length){const avg=S.rl.reduce((s,r)=>s+(r.a-r.b),0)/S.rl.length;$('#rsum').innerHTML='Llevás <b>'+S.rl.length+'</b> prácticas. En promedio tu tensión baja <b>'+avg.toFixed(1)+'</b> puntos.'}else $('#rsum').textContent=''}
+$('#rform').onsubmit=e=>{e.preventDefault();S.rl.unshift({d:today(),t:$('#rt').value,m:+$('#rm').value,a:+$('#ra').value,b:+$('#rd').value,n:$('#rn').value});$('#rn').value='';save();rlr()};
+
+/* defusión */
+function thr(){const t=$('#th').value.trim().replace(/^[«"]|[»"]$/g,'');$('#thout').innerHTML=t?['Estoy teniendo el pensamiento de que «'+esc(t)+'».','Estoy notando que mi mente me dice que «'+esc(t)+'».','Gracias, mente, por intentar cuidarme con «'+esc(t)+'». Igual elijo seguir.'].map(x=>'<div class="thought">'+x+'</div>').join(''):''}
+thr();
+
+/* valores */
+const V=['Pareja e intimidad','Mi propio placer','Salud y autocuidado','Familia','Amistades','Ocio y juego','Trabajo','Espiritualidad'];S.v=S.v||{};
+$('#vals').innerHTML='<div class="val gap"><span></span><span>Cuánto me importa</span><span>Cuánto lo vivo hoy</span></div>'+V.map((v,i)=>{const x=S.v[i]||[5,5];return '<div class="val"><b>'+v+'</b><input type="range" min="0" max="10" value="'+x[0]+'" data-v="'+i+'-0" aria-label="'+v+': importancia"><input type="range" min="0" max="10" value="'+x[1]+'" data-v="'+i+'-1" aria-label="'+v+': cuánto lo vivo"></div>'}).join('');
+function vtop(){let b=-1,bi=-1;V.forEach((v,i)=>{const x=S.v[i]||[5,5];if(x[0]-x[1]>b){b=x[0]-x[1];bi=i}});$('#vtop').textContent=b>0?'La mayor distancia está en «'+V[bi]+'» ('+b+' puntos). Puede ser un buen lugar para tu plan.':'Por ahora vivís cerca de lo que te importa.'}
+$('#vals').addEventListener('input',e=>{const [i,j]=e.target.dataset.v.split('-');S.v[i]=S.v[i]||[5,5];S.v[i][j]=+e.target.value;save();vtop()});vtop();
+
+/* jerarquía */
+S.h=S.h||[];$('#hv').oninput=e=>$('#hvv').textContent=e.target.value;
+function hr(){S.h.sort((a,b)=>a.v-b.v);$('#hlist').innerHTML=S.h.length?S.h.map((h,i)=>'<li class="'+(h.ok?'done':'')+'"><div class="row" style="justify-content:space-between"><span><b>'+h.v+'</b> · '+esc(h.s)+'</span><span class="row"><label class="chk"><input type="checkbox" data-hok="'+i+'"'+(h.ok?' checked':'')+'> Superado</label><button class="btn" data-del="h" data-i="'+i+'">Quitar</button></span></div></li>').join(''):'<li class="empty" style="border:0;background:none">Agregá tu primera situación, la más fácil.</li>'}
+$('#hform').onsubmit=e=>{e.preventDefault();const s=$('#hs').value.trim();if(!s)return;S.h.push({s,v:+$('#hv').value,ok:false});$('#hs').value='';save();hr()};
+$('#hlist').addEventListener('change',e=>{const i=e.target.dataset.hok;if(i!=null){S.h[i].ok=e.target.checked;save();hr()}});
+$('#hex').onclick=()=>{S.h=[['Tomarnos de la mano',10],['Mirar a mi pareja sin ropa',25],['Que mi pareja me mire sin ropa',35],['Beso en los labios',40],['Caricias en el pecho con ropa',50],['Caricias en el pecho sin ropa',60],['Caricias genitales con ropa interior',70],['Caricias genitales sin ropa',80],['Penetración',95]].map(x=>({s:x[0],v:x[1],ok:false}));save();hr()};
+
+/* Kegel */
+S.k=S.k||{};let kt=null,kr=0,kc=true,ks=10;
+function kday(){const n=S.k[today()]||0;$('#kday').innerHTML=[0,1,2].map(i=>'<span class="dot" style="width:36px;height:36px;font-size:13px;'+(i<n?'':'opacity:.3')+'">'+(i+1)+'</span>').join('')}
+$('#kgo').onclick=()=>{if(kt){clearInterval(kt);kt=null;$('#kgo').textContent='Seguir';return}if(kr>=10||kr===0){kr=0;kc=true;ks=10}$('#kgo').textContent='Pausar';kt=setInterval(()=>{ks--;if(ks<=0){if(kc){kc=false}else{kc=true;kr++}ks=10}if(kr>=10){clearInterval(kt);kt=null;$('#kgo').textContent='Empezar serie';$('#kdot').textContent='¡Listo!';$('#kdot').classList.remove('c');S.k[today()]=(S.k[today()]||0)+1;save();kday();return}$('#kdot').textContent=kc?'Contraé':'Relajá';$('#kdot').classList.toggle('c',kc);$('#ksec').textContent=ks;$('#krep').textContent='Repetición '+(kr+1)+' de 10'},1000)};kday();
+
+/* focalización */
+S.fs=S.fs||[];$('#fsrow').innerHTML=['I','II'].map(et=>'<span style="font-weight:700">'+et+'</span>'+Array.from({length:7},(_,j)=>'<label class="chk"><input type="checkbox" data-fs="'+et+j+'"'+(S.fs.includes(et+j)?' checked':'')+'></label>').join('')).join('<span style="width:16px"></span>');
+$('#fsrow').addEventListener('change',e=>{const k=e.target.dataset.fs;S.fs=e.target.checked?[...S.fs,k]:S.fs.filter(x=>x!==k);save()});
+
+/* mapa erótico */
+const Z=['Cuero cabelludo','Cara','Labios','Orejas','Cuello','Nuca','Hombros','Brazos','Manos','Pechos','Pezones','Espalda','Panza','Ombligo','Caderas','Glúteos','Genitales','Ano','Muslos','Rodillas','Pies'];
+const ZL=['¿?','No me gusta','Neutral','Me gusta','Me encanta'],ZC=['var(--card)','#fecaca','var(--card)','#e9d5ff','#c084fc'];S.z=S.z||{};
+function zr(){$('#zones').innerHTML=Z.map((z,i)=>{const v=S.z[i]||0;return '<div class="zone"><span>'+z+'</span><button data-z="'+i+'" style="background:'+ZC[v]+';color:'+(v===4?'#fff':'inherit')+'">'+ZL[v]+'</button></div>'}).join('')}
+$('#zones').addEventListener('click',e=>{const i=e.target.dataset.z;if(i==null)return;S.z[i]=((S.z[i]||0)%4)+1;save();zr()});zr();
+
+/* autorregistro */
+S.a=S.a||[];$('#ad').value=today();[['aa','aav'],['apl','apv']].forEach(k=>$('#'+k[0]).oninput=e=>$('#'+k[1]).textContent=e.target.value);
+const AK=['d','t','w','dur','p','pn','an','pl'];
+function ar2(){$('#alog').innerHTML=S.a.length?S.a.map((r,i)=>'<tr>'+AK.map(k=>'<td'+(k==='an'||k==='pl'?' class="n"':'')+'>'+esc(r[k])+'</td>').join('')+'<td><button class="btn" data-del="a" data-i="'+i+'">Quitar</button></td></tr>').join(''):'<tr><td colspan="9" class="empty">Todavía no hay registros.</td></tr>'}
+$('#aform').onsubmit=e=>{e.preventDefault();S.a.unshift({d:$('#ad').value||today(),t:$('#at').value,w:$('#aw').value,dur:$('#adur').value,p:$('#ap').value,pn:$('#apn').value,an:+$('#aa').value,pl:+$('#apl').value});['aw','adur','ap','apn'].forEach(k=>$('#'+k).value='');save();ar2()};
+
+/* pregunta del día */
+const Q=['¿Qué es algo que te hace sentir deseadx?','¿Qué caricia te gustaría recibir más seguido?','¿Hay algo que te gustaría probar y todavía no dijiste?','¿Qué te ayuda a relajarte antes de un encuentro?','¿Qué momento de intimidad recordás con cariño?','¿Hay algo que preferís que no hagamos? ¿Cómo te lo puedo preguntar?','¿Cómo te gusta que empiece un encuentro?','¿Qué te gustaría que te diga más seguido?','¿Qué necesitás después de un encuentro?','¿Qué te da vergüenza decir sobre sexo? Podés decirlo a medias.'];let qi=new Date().getDate()%Q.length;
+const qr=()=>$('#daily').textContent=Q[qi];$('#dnext').onclick=()=>{qi=(qi+1)%Q.length;qr()};qr();
+
+/* repertorio */
+const R=['Besos largos','Masajes','Caricias sin genitales','Bañarnos juntxs','Hablar o escuchar fantasías','Mirar material erótico juntxs','Masturbarme delante de mi pareja','Masturbación mutua','Sexo oral (dar)','Sexo oral (recibir)','Juguetes sexuales','Penetración vaginal','Penetración anal','Cambiar de posiciones','Juegos de rol','Ataduras o vendas suaves','Encuentros planificados','Encuentros espontáneos'];S.r=S.r||{};
+function rr(){$('#rep').innerHTML=R.map((r,i)=>'<div class="rep"><span>'+r+'</span><div class="seg" role="group" aria-label="'+r+'">'+['Sí','Quizás','No'].map((o,j)=>'<button data-r="'+i+'" data-o="'+(j+1)+'" class="'+(S.r[i]===j+1?'s'+(j+1):'')+'" aria-pressed="'+(S.r[i]===j+1)+'">'+o+'</button>').join('')+'</div></div>').join('');const c=[0,0,0];Object.values(S.r).forEach(v=>c[v-1]++);$('#repsum').textContent=c[0]+c[1]+c[2]?'Sí: '+c[0]+' · Quizás: '+c[1]+' · No: '+c[2]:''}
+$('#rep').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.r,o=+b.dataset.o;S.r[i]=S.r[i]===o?undefined:o;if(S.r[i]===undefined)delete S.r[i];save();rr()});rr();
+
+/* copiar */
+const T={matrix:()=>['LUCHA','mx-lucha','ACCIÓN COMPROMETIDA','mx-accion','MALESTAR','mx-malestar','VALORES','mx-valores','LO QUE NOTO','mx-centro'].reduce((a,x,i,arr)=>i%2?a:a+arr[i]+':\n'+(S.f[arr[i+1]]||'')+'\n\n',''),
+ jer:()=>S.h.map(h=>h.v+' · '+h.s+(h.ok?' (superado)':'')).join('\n'),
+ reg:()=>S.a.map(r=>[r.d,r.t,r.w,r.dur,r.p,r.pn,'ansiedad '+r.an,'placer '+r.pl].join(' | ')).join('\n'),
+ rep:()=>R.map((r,i)=>r+': '+(['—','Sí','Quizás','No'][S.r[i]||0])).join('\n')};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c){copy(T[c.dataset.copy](),c);return}
+ const d=e.target.closest('[data-del]');if(d){S[d.dataset.del].splice(+d.dataset.i,1);save();({rl:rlr,h:hr,a:ar2})[d.dataset.del]()}});
+$('#wipe').onclick=()=>confirmBtn($('#wipe'),()=>{S={f:{},rl:[],v:{},h:[],k:{},fs:[],z:{},a:[],r:{}};save();location.reload()});
+rlr();hr();ar2();jrender();
+}
+</script>
+</body>
+</html>
