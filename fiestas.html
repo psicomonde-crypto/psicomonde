@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiestas con calma | Cuadernillo psico.monde</title>
+<meta name="description" content="Cuadernillo interactivo de psico.monde para cuando la ansiedad aparece en las fiestas: respiración, 5-4-3-2-1, la Matrix y tu plan para la reunión.">
+<meta name="theme-color" content="#2B211C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232B211C'/%3E%3Cpath d='M40 14a18 18 0 1 0 10 32A20 20 0 0 1 40 14z' fill='%23F2C14E'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida y sin juicio, la voz de psico.monde. Continúa el carrusel "Me agarra la ansiedad justo en las fiestas".
+   IDEA: un cuadernillo de bolsillo para llevar a la reunión: herramientas para el momento y un plan para antes, durante y después.
+   COLOUR and TYPE: crema #F5F3EE, tinta #2B211C, coral #D9481F, luna #F2C14E. Títulos en Cormorant Garamond, texto en Quicksand.
+   LAYOUT: banda nocturna con índice; fichas blancas redondeadas de 1100px; una columna en el teléfono. */
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EE,#1d1714);--ink:light-dark(#1F1A17,#f5f3ee);--soft:light-dark(#8a4b33,#f0c9b2);--card:light-dark(#ffffff,#2a211c);--line:light-dark(#E8DFD2,#4a3a31);--night:#2B211C;--pur:light-dark(#D9481F,#f08a63);--moon:#F2C14E;--field:light-dark(#FBF8F3,#241c18)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.brand{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:-.01em}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(28px,4.2vw,40px)}h3{font-size:19px;margin-top:1.2em}
+p{margin:.3em 0 .8em;max-width:68ch}.note{font-size:14px;color:var(--soft);font-style:italic}
+button,input,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--pur);background:transparent;color:var(--pur);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.on,.btn.fill{background:var(--pur);color:#fff}
+.btn:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--moon);outline-offset:2px}
+textarea,input[type=text]{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--field)}
+textarea{resize:vertical;min-height:84px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.sky{background:var(--night);color:#F5F3EE;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) 0}
+.sky::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:46px 46px;opacity:.35;pointer-events:none}
+.sky .in{position:relative;max-width:1100px;margin:0 auto}
+.brand{font-size:24px;color:#F5F3EE;text-decoration:none}.brand span{color:#f08a63;font-style:italic}
+.sky h1{font-size:clamp(40px,7vw,68px);margin:18px 0 10px;max-width:14ch}.sky h1 i{color:var(--moon)}
+.sky p{color:#E8DFD2}
+.moon{position:absolute;right:max(4vw,10px);top:24px;width:clamp(56px,9vw,96px);aspect-ratio:1;border-radius:50%;background:var(--moon);box-shadow:0 0 0 10px rgba(242,193,78,.12),0 0 60px rgba(242,193,78,.35)}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--night);transform:translate(28%,-12%)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:22px 0 18px;scrollbar-width:thin}
+.toc a{flex:none;color:#F5F3EE;text-decoration:none;border:1.5px solid rgba(232,223,210,.35);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px;min-height:40px}
+.toc a:hover{background:#F5F3EE;color:var(--night)}
+.saved{font-size:13px;color:#f0c9b2;padding-bottom:14px}
+.page{max-width:1100px;margin:28px auto;padding:0 max(4vw,12px);scroll-margin-top:12px}
+.sheet{background:var(--card);border-radius:36px;padding:clamp(20px,4vw,44px);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(43,33,28,.4);position:relative}
+.num{position:absolute;top:22px;right:28px;font-weight:700;color:var(--pur);font-size:14px}
+.hl{background:var(--moon);color:#2B211C;padding:0 6px;border-radius:6px}
+/* respiración */
+.breath{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.circ{position:relative;width:min(300px,72vw);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.circ .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--line)}
+.circ .ball{width:40%;aspect-ratio:1;border-radius:50%;background:var(--pur);transition:transform 4s ease-in-out;box-shadow:0 0 0 14px rgba(217,72,31,.15)}
+.circ .lbl{position:absolute;font-weight:700;font-size:22px;color:#fff;text-shadow:0 1px 6px rgba(43,33,28,.6)}
+.big{font-size:clamp(30px,5vw,44px);font-weight:700;color:var(--pur);line-height:1}
+/* 5-4-3-2-1 */
+.g5{display:grid;gap:14px}
+.g5 .it{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:20px;background:var(--field);border:1.5px solid var(--line)}
+.g5 .it.ok{border-color:var(--pur)}
+.g5 .n{width:56px;height:56px;border-radius:50%;background:var(--night);color:var(--moon);display:grid;place-items:center;font-weight:700;font-size:24px}
+.g5 b{display:block;margin-bottom:6px}
+.done{margin-top:12px;font-weight:700;color:var(--pur);min-height:1.5em}
+/* termómetro y señales */
+.therm{display:grid;gap:10px}
+.therm input[type=range]{width:100%;accent-color:var(--pur);min-height:44px}
+.tval{font-size:15px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.alarm{margin-top:16px;padding:18px;border-radius:22px;background:var(--field);border:1.5px dashed var(--line)}
+/* matrix */
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;border:2px solid var(--line);margin-top:14px}
+.q{padding:18px;background:var(--field);display:flex;flex-direction:column;gap:8px}
+.q:nth-child(1){border-right:2px solid var(--pur);border-bottom:2px solid var(--pur)}.q:nth-child(2){border-bottom:2px solid var(--pur)}.q:nth-child(3){border-right:2px solid var(--pur)}
+.q b{font-size:15px;letter-spacing:.04em;color:var(--pur)}.q small{color:var(--soft);font-size:13px}
+.q textarea{min-height:120px;background:var(--card)}
+.axis{display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:var(--soft);margin-top:10px;gap:8px;flex-wrap:wrap}
+.ex{margin-top:16px;padding:18px;border-radius:22px;background:var(--field);border:1.5px dashed var(--line)}
+.ex ul{margin:.2em 0 .6em;padding-left:1.2em}.exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+/* plan */
+.phase{padding:18px;border-radius:24px;background:var(--field);border:1.5px solid var(--line);display:grid;gap:12px;align-content:start}
+.phase h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:28px}
+/* tarjeta */
+.card{max-width:420px;margin:18px auto 0;background:var(--night);color:#F5F3EE;border-radius:28px;padding:28px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:40px 40px;opacity:.25}
+.card>*{position:relative}
+.card h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;margin:0 0 10px;color:var(--moon)}
+.card ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.card .mine{margin-top:14px;padding-top:12px;border-top:1px solid rgba(232,223,210,.3);font-size:15px;color:#E8DFD2;white-space:pre-line}
+.help a{color:var(--moon)}
+@media(max-width:700px){.breath{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.num{position:static;display:block;margin-bottom:8px}.mx{grid-template-columns:minmax(0,1fr)}.q{border:0!important;border-bottom:2px solid var(--pur)!important}.q:last-child{border-bottom:0!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="sky">
+ <div class="moon" aria-hidden="true"></div>
+ <div class="in">
+  <a class="brand" href="index.html">psico<span>.monde</span></a>
+  <h1>Fiestas con <i>calma</i></h1>
+  <p>Un cuadernillo para cuando la ansiedad aparece justo en las fiestas. Tiene herramientas para usar en el momento y un plan para llegar a la reunión más tranquila. Lo que escribís queda guardado solo en este celular.</p>
+  <nav class="toc" aria-label="Fichas">
+   <a href="#respirar">1 · Respirá</a><a href="#tierra">2 · Bajá a tierra</a><a href="#pasa">3 · Qué me pasa</a><a href="#matrix">4 · La Matrix</a><a href="#plan">5 · Mi plan</a><a href="#tarjeta">6 · Tarjeta</a><a href="#ayuda">7 · Ayuda</a>
+  </nav>
+  <div class="saved" id="saved">Tus respuestas se guardan solas.</div>
+ </div>
+</header>
+
+<section class="page" id="respirar"><div class="sheet"><span class="num">Ficha 1</span>
+ <h2>Respirá más lento</h2>
+ <div class="breath">
+  <div>
+   <p>Cuando la exhalación es <span class="hl">más larga</span> que la inhalación, tu cuerpo recibe la señal de que <b>no hay peligro</b>. Seguí el círculo: crece cuando inhalás y se achica cuando soltás.</p>
+   <div class="grid2" style="margin-top:12px">
+    <label class="f">Inhalo (segundos)<input type="text" inputmode="numeric" id="bin" value="4"></label>
+    <label class="f">Exhalo (segundos)<input type="text" inputmode="numeric" id="bex" value="6"></label>
+   </div>
+   <div class="row" style="margin-top:14px"><button class="btn fill" id="bgo">Empezar</button><span>Respiraciones: <b class="big" id="bcount">0</b></span></div>
+   <p class="note">Con 6 a 10 respiraciones suele alcanzar. Si te mareás, volvé a respirar normal.</p>
+  </div>
+  <div class="circ" aria-hidden="true"><div class="ring"></div><div class="ball" id="ball"></div><span class="lbl" id="blbl">Lista</span></div>
+ </div>
+ <p class="note" id="blive" aria-live="polite" style="position:absolute;left:-9999px"></p>
+</div></section>
+
+<section class="page" id="tierra"><div class="sheet"><span class="num">Ficha 2</span>
+ <h2>Bajá a tierra: 5-4-3-2-1</h2>
+ <p>Si podés, decilo en voz baja. Si estás rodeada de gente, en tu cabeza alcanza. Anotar es opcional.</p>
+ <div class="g5" id="g5"></div>
+ <div class="done" id="g5m" aria-live="polite"></div>
+ <div class="row"><button class="btn" id="g5r">Empezar de nuevo</button></div>
+</div></section>
+
+<section class="page" id="pasa"><div class="sheet"><span class="num">Ficha 3</span>
+ <h2>¿Qué me está pasando?</h2>
+ <div class="grid2">
+  <div class="therm">
+   <label class="f" for="term">Mi ansiedad ahora, del 0 al 10</label>
+   <input type="range" id="term" min="0" max="10" step="1" value="0" data-k="term">
+   <div class="tval" id="tval" aria-live="polite"></div>
+  </div>
+  <div>
+   <b>¿Qué notás en el cuerpo?</b>
+   <div class="chips" id="signs" style="margin-top:8px"></div>
+  </div>
+ </div>
+ <div class="alarm">
+  <b>Tranqui: no estás exagerando.</b>
+  <p>La ansiedad es una <b>alarma que se activa de más</b>. Hace que el corazón se acelere y que la respiración se acorte, como si hubiera un peligro. En las fiestas se juntan muchas cosas: ruido, comentarios, cansancio, historias familiares. Respirar y bajar a tierra le muestran al cuerpo que, en este momento, estás a salvo.</p>
+ </div>
+ <label class="f" style="margin-top:16px">¿Qué la encendió? (una situación, un comentario, un pensamiento)<textarea data-k="disparador" placeholder="Ej.: cuando preguntaron de nuevo por mi trabajo…"></textarea></label>
+</div></section>
+
+<section class="page" id="matrix"><div class="sheet"><span class="num">Ficha 4</span>
+ <h2>La Matrix de las fiestas</h2>
+ <p>Cuatro preguntas para ver qué te aleja y qué te acerca a lo que te importa. No busca que la ansiedad desaparezca: busca que <b>no maneje tus decisiones</b>. Empezá abajo a la derecha y terminá arriba a la derecha.</p>
+ <div class="axis" aria-hidden="true"><span>← Me alejo</span><span>Me acerco →</span></div>
+ <div class="mx">
+  <div class="q"><b>ME ALEJA</b><small>¿Qué hago para escaparle a lo que siento?</small><textarea data-k="mx-aleja" aria-label="Lo que hago para escaparle" placeholder="Ej.: no ir, encerrarme en el baño, tomar de más…"></textarea></div>
+  <div class="q"><b>ME ACERCA</b><small>¿Qué podría hacer en su lugar, aunque sea chiquito?</small><textarea data-k="mx-acerca" aria-label="Lo que podría hacer en su lugar" placeholder="Ej.: ir un rato, sentarme cerca de quien me hace bien…"></textarea></div>
+  <div class="q"><b>ADENTRO MÍO</b><small>¿Qué siento y pienso que me incomoda?</small><textarea data-k="mx-adentro" aria-label="Lo que siento y pienso" placeholder="Ej.: «me van a juzgar», nudo en la panza…"></textarea></div>
+  <div class="q"><b>LO QUE ME IMPORTA</b><small>¿Quién y qué es importante para mí en estas fechas?</small><textarea data-k="mx-importa" aria-label="Lo que me importa" placeholder="Ej.: compartir con mi familia, estar presente, cuidarme…"></textarea></div>
+ </div>
+ <div class="axis" aria-hidden="true"><span>Arriba: lo que hago</span><span>Abajo: lo que pasa adentro</span></div>
+ <div class="row" style="margin-top:14px"><button class="btn" id="exBtn" aria-expanded="false" aria-controls="ex">Ver un ejemplo</button><button class="btn" data-clear="mx-">Borrar la matriz</button></div>
+ <div class="ex" id="ex" hidden>
+  <p class="note">Ejemplo: la cena de Nochebuena en la casa de la familia.</p>
+  <div class="exg">
+   <div><b>Me aleja</b><ul><li>Decir que no puedo ir</li><li>Llegar tarde e irme apenas termina la comida</li><li>Quedarme con el celular toda la noche</li></ul></div>
+   <div><b>Me acerca</b><ul><li>Ir con un horario de salida pensado</li><li>Ayudar en la cocina, que me calma</li><li>Brindar y decir algo lindo</li></ul></div>
+   <div><b>Adentro mío</b><ul><li>«Me van a preguntar por qué sigo sola»</li><li>Bronca, cansancio, nudo en la panza</li></ul></div>
+   <div><b>Lo que me importa</b><ul><li>Mi abuela, que está grande</li><li>Que mis hijos vean a sus primos</li><li>Estar tranquila conmigo</li></ul></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="page" id="plan"><div class="sheet"><span class="num">Ficha 5</span>
+ <h2>Mi plan para la reunión</h2>
+ <p>Llegar con un plan no es exagerar: es cuidarte. Completá lo que te sirva.</p>
+ <div class="grid2">
+  <div class="phase"><h3>Antes</h3>
+   <label class="f">¿Qué es lo que más me preocupa?<textarea data-k="p-preocupa"></textarea></label>
+   <label class="f">¿Con quién cuento ahí? (y nuestra seña para "necesito aire")<input type="text" data-k="p-aliade" placeholder="Ej.: mi prima Sofi, nos tocamos el hombro"></label>
+  </div>
+  <div class="phase"><h3>Durante</h3>
+   <label class="f">Mi lugar para tomar aire<input type="text" data-k="p-lugar" placeholder="Ej.: el balcón, el patio, el baño"></label>
+   <b style="font-size:15px">Mi frase para cortar un tema incómodo</b>
+   <div class="chips" id="frases"></div>
+   <input type="text" data-k="p-frase" aria-label="Mi frase" placeholder="O escribí la tuya">
+   <label class="f">Me voy, como tarde, a las…<input type="text" data-k="p-hora" placeholder="Ej.: 1:30"></label>
+  </div>
+  <div class="phase"><h3>Después</h3>
+   <label class="f">¿Cómo me voy a cuidar al llegar a casa?<textarea data-k="p-despues" placeholder="Ej.: ducha, té, escribirle a alguien, dormir"></textarea></label>
+  </div>
+ </div>
+ <div class="row" style="margin-top:16px"><button class="btn fill" id="copyPlan">Copiar mi plan</button><button class="btn" data-clear="p-">Borrar el plan</button></div>
+</div></section>
+
+<section class="page" id="tarjeta"><div class="sheet"><span class="num">Ficha 6</span>
+ <h2>Tu tarjeta de bolsillo</h2>
+ <p>Si la ansiedad vuelve, <b>está bien</b>: no significa que hiciste algo mal. Sacale una captura a esta tarjeta y tenela a mano en la reunión.</p>
+ <div class="card" id="card">
+  <h3>Si me agarra la ansiedad</h3>
+  <ol>
+   <li>Respiro: inhalo en <span id="cIn">4</span>, suelto en <span id="cEx">6</span>.</li>
+   <li>Nombro 5 cosas que veo, 4 que toco, 3 que escucho, 2 que huelo, 1 que saboreo.</li>
+   <li>Me digo: «es una alarma, no un peligro».</li>
+   <li>Si lo necesito, voy a mi lugar para tomar aire.</li>
+  </ol>
+  <div class="mine" id="cMine"></div>
+ </div>
+</div></section>
+
+<section class="page" id="ayuda"><div class="sheet help" style="background:var(--night);color:#F5F3EE;border:0"><span class="num" style="color:var(--moon)">Ficha 7</span>
+ <h2>Si la ansiedad no baja</h2>
+ <p style="color:#E8DFD2">Estas herramientas ayudan, pero no reemplazan un espacio de terapia. Si la ansiedad te desborda seguido, no tenés que resolverlo sola: escribime y lo vemos juntas.</p>
+ <a class="btn fill" style="background:var(--moon);border-color:var(--moon);color:#2B211C" href="https://wa.me/5491164492603?text=Hola!%20Vengo%20del%20cuadernillo%20de%20las%20fiestas%20y%20quiero%20coordinar%20una%20entrevista" target="_blank" rel="noopener">Quiero una entrevista</a>
+ <h3 style="margin-top:28px">Si es una urgencia</h3>
+ <div class="grid2">
+  <div><b class="big" style="color:var(--moon);font-size:30px">0800-999-0091</b><p style="color:#E8DFD2">Línea nacional de orientación y apoyo en la urgencia de salud mental. Gratuita, las 24 horas, en todo el país.</p></div>
+  <div><b class="big" style="color:var(--moon);font-size:30px">0800-333-1665</b><p style="color:#E8DFD2">Salud Mental Responde, Ciudad de Buenos Aires. Las 24 horas.</p></div>
+  <div><b class="big" style="color:var(--moon);font-size:30px">107 · 911</b><p style="color:#E8DFD2">Emergencias médicas y de seguridad.</p></div>
+ </div>
+ <div class="row" style="margin-top:16px"><button class="btn" style="border-color:#F5F3EE;color:#F5F3EE" id="wipe">Borrar todo lo que escribí</button></div>
+</div></section>
+<p style="text-align:center;font-size:13px;color:var(--soft);padding:0 16px 40px"><a href="index.html" style="color:inherit">psico.monde</a> · Lic. Melina Viscovich</p>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='pm-fiestas';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+S.f=S.f||{};S.signs=S.signs||[];S.g=S.g||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$('#saved').textContent='Guardado '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}catch(e){$('#saved').textContent='Este navegador no permite guardar: copiá lo que escribas.'}};
+function confirmBtn(btn,fn){if(btn.dataset.arm){fn();delete btn.dataset.arm;btn.textContent=btn.dataset.o;return}btn.dataset.o=btn.textContent;btn.dataset.arm=1;btn.textContent='¿Segura? Tocá de nuevo';setTimeout(()=>{if(btn.dataset.arm){delete btn.dataset.arm;btn.textContent=btn.dataset.o}},3000)}
+
+/* campos */
+function bindFields(){$$('[data-k]').forEach(el=>{if(S.f[el.dataset.k]!=null)el.value=S.f[el.dataset.k];el.oninput=()=>{S.f[el.dataset.k]=el.value;save();refresh()}})}
+
+/* 1 · respiración */
+let bt=null,bc=0;const ball=$('#ball'),bl=$('#blbl');
+const secs=id=>{const v=parseInt($(id).value,10);return v>=2&&v<=12?v:(id==='#bin'?4:6)};
+function bstop(){clearTimeout(bt);bt=null;ball.style.transform='scale(1)';bl.textContent='Lista';$('#bgo').textContent='Empezar'}
+function bcycle(){const i=secs('#bin'),x=secs('#bex');ball.style.transitionDuration=i+'s';ball.style.transform='scale(2.2)';bl.textContent='Inhalá';$('#blive').textContent='Inhalá';
+ bt=setTimeout(()=>{ball.style.transitionDuration=x+'s';ball.style.transform='scale(1)';bl.textContent='Soltá';$('#blive').textContent='Soltá';bt=setTimeout(()=>{bc++;$('#bcount').textContent=bc;bcycle()},x*1000)},i*1000)}
+$('#bgo').onclick=()=>{if(bt){bstop();return}bc=0;$('#bcount').textContent=0;$('#bgo').textContent='Pausar';bcycle()};
+['#bin','#bex'].forEach(id=>$(id).addEventListener('change',refresh));
+
+/* 2 · 5-4-3-2-1 */
+const G=[[5,'cosas que ves'],[4,'cosas que podés tocar'],[3,'sonidos que escuchás'],[2,'olores'],[1,'sabor (o un sorbo de agua)']];
+function g5(){$('#g5').innerHTML=G.map((g,i)=>'<div class="it'+(S.g[i]?' ok':'')+'"><span class="n">'+g[0]+'</span><div><b>'+g[0]+' '+g[1]+'</b><input type="text" data-k="g5-'+i+'" aria-label="'+g[0]+' '+g[1]+'" placeholder="Opcional: anotalas"><div class="row" style="margin-top:8px"><button class="btn" data-g="'+i+'" aria-pressed="'+(S.g[i]?'true':'false')+'">'+(S.g[i]?'Listo ✓':'Hecho')+'</button></div></div></div>').join('');
+ $('#g5m').textContent=G.every((_,i)=>S.g[i])?'Acá estás. Volviste al presente.':'';bindFields()}
+$('#g5').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const i=b.dataset.g;S.g[i]=!S.g[i];save();g5()});
+$('#g5r').onclick=()=>{S.g={};G.forEach((_,i)=>delete S.f['g5-'+i]);save();g5()};
+
+/* 3 · termómetro y señales */
+const T=['Tranquila','Tranquila','Un poco inquieta','Un poco inquieta','Incómoda','Incómoda','Bastante ansiosa: probá la ficha 1','Bastante ansiosa: probá la ficha 1','Muy alta: respirá y buscá tu lugar para tomar aire','Muy alta: respirá y buscá tu lugar para tomar aire','Desbordada: mirá la ficha 7'];
+const SG=['Corazón acelerado','Respiración corta','Nudo en la panza','Tensión en los hombros','Calor o sudor','Ganas de irme','Ganas de llorar','Mente a mil','Irritabilidad'];
+function signs(){$('#signs').innerHTML=SG.map(s=>'<button class="chip" aria-pressed="'+(S.signs.includes(s))+'">'+s+'</button>').join('')}
+$('#signs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const s=b.textContent;S.signs=S.signs.includes(s)?S.signs.filter(x=>x!==s):[...S.signs,s];save();signs()});
+
+/* 4 · matrix */
+$('#exBtn').onclick=e=>{const x=$('#ex');x.hidden=!x.hidden;e.target.setAttribute('aria-expanded',!x.hidden);e.target.textContent=x.hidden?'Ver un ejemplo':'Ocultar ejemplo'};
+
+/* 5 · plan */
+const FR=['Prefiero no hablar de eso hoy','Buen tema para otro momento','Ya vengo, voy a tomar aire','Gracias, pero eso lo decido yo'];
+function frases(){$('#frases').innerHTML=FR.map(f=>'<button class="chip" aria-pressed="'+(S.f['p-frase']===f)+'">'+f+'</button>').join('')}
+$('#frases').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.f['p-frase']=b.textContent;$('[data-k="p-frase"]').value=b.textContent;save();frases();refresh()});
+function planText(){const f=S.f,L=[];
+ if(f['p-preocupa'])L.push('Me preocupa: '+f['p-preocupa']);
+ if(f['p-aliade'])L.push('Cuento con: '+f['p-aliade']);
+ if(f['p-lugar'])L.push('Mi lugar para tomar aire: '+f['p-lugar']);
+ if(f['p-frase'])L.push('Mi frase: «'+f['p-frase']+'»');
+ if(f['p-hora'])L.push('Me voy a las: '+f['p-hora']);
+ if(f['p-despues'])L.push('Después me cuido así: '+f['p-despues']);
+ return L}
+$('#copyPlan').onclick=e=>{const b=e.target,o=b.textContent,L=planText();if(!L.length){b.textContent='Primero completá algo';setTimeout(()=>b.textContent=o,1600);return}
+ navigator.clipboard.writeText('Mi plan para la reunión\n\n'+L.join('\n')+'\n\npsico.monde').then(()=>{b.textContent='¡Copiado!'},()=>{b.textContent='No se pudo copiar'}).finally(()=>setTimeout(()=>b.textContent=o,1600))};
+
+/* 6 · tarjeta */
+function refresh(){$('#cIn').textContent=secs('#bin');$('#cEx').textContent=secs('#bex');
+ const f=S.f,M=[];if(f['p-lugar'])M.push('Mi lugar: '+f['p-lugar']);if(f['p-frase'])M.push('Mi frase: «'+f['p-frase']+'»');if(f['p-aliade'])M.push('Cuento con: '+f['p-aliade']);if(f['mx-importa'])M.push('Lo que me importa: '+f['mx-importa']);
+ $('#cMine').textContent=M.join('\n');$('#cMine').hidden=!M.length;
+ const t=+(f.term||0);$('#tval').textContent=t+' · '+T[t]}
+
+/* borrar */
+$$('[data-clear]').forEach(b=>b.onclick=()=>confirmBtn(b,()=>{Object.keys(S.f).filter(k=>k.startsWith(b.dataset.clear)).forEach(k=>delete S.f[k]);$$('[data-k^="'+b.dataset.clear+'"]').forEach(el=>el.value='');save();frases();refresh()}));
+$('#wipe').onclick=e=>confirmBtn(e.target,()=>{S={f:{},signs:[],g:{}};try{localStorage.removeItem(KEY)}catch(x){}$$('[data-k]').forEach(el=>el.value=el.type==='range'?0:'');g5();signs();frases();refresh();$('#saved').textContent='Borraste todo.'});
+
+g5();signs();frases();bindFields();refresh();
+}
+</script>
+</body>
+</html>
