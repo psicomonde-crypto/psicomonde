@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mientras la visa llega · psico.monde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#fbf3e8; --paper:#fffaf3; --ink:#2b2335; --soft:#6b5f73; --line:#eadcc9;
+    --terracotta:#e0694a; --ocean:#1f8a8a; --hibiscus:#d9467a; --mango:#f2a93b; --lavender:#8a6fd1; --leaf:#5a9a4e;
+    --accent:var(--terracotta);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--sand);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;font-size:17px;line-height:1.6}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+  a{color:inherit}
+
+  /* Portada */
+  .hero{position:relative;overflow:hidden;padding:72px 24px 64px;text-align:center;
+    background:radial-gradient(circle at 15% 20%,#ffd9b8 0,transparent 45%),radial-gradient(circle at 85% 30%,#bfe6e0 0,transparent 45%),radial-gradient(circle at 50% 100%,#f7c6d6 0,transparent 55%),var(--sand)}
+  .hero .tag{display:inline-block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ocean);font-weight:700;margin-bottom:14px}
+  .hero h1{font-size:clamp(42px,8vw,76px);color:var(--ink)}
+  .hero h1 em{font-style:italic;color:var(--terracotta)}
+  .hero p{max-width:560px;margin:18px auto 0;color:var(--soft);font-size:18px}
+  .sun{position:absolute;width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,var(--mango),var(--terracotta));opacity:.18;top:-40px;right:-30px}
+  .wave{position:absolute;left:0;right:0;bottom:0;height:40px;opacity:.35}
+
+  /* Navegación */
+  nav{position:sticky;top:0;z-index:20;background:rgba(251,243,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .inner{max-width:880px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+  nav .inner::-webkit-scrollbar{display:none}
+  nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--soft);display:flex;align-items:center;gap:6px}
+  nav a .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+  nav a.done .dot{background:var(--leaf)}
+  nav a:hover{color:var(--ink)}
+
+  main{max-width:880px;margin:0 auto;padding:28px 16px 80px}
+  section.card{--accent:var(--terracotta);background:var(--paper);border-radius:22px;padding:30px 26px;margin:22px 0;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(43,35,53,.25);border-top:6px solid var(--accent);scroll-margin-top:70px}
+  .kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+  section h2{font-size:clamp(30px,5vw,40px);margin:4px 0 14px}
+  section h3{font-size:24px;margin:26px 0 8px;color:var(--ink)}
+  section p{margin:10px 0}
+  .txt{margin:12px 0}
+  .txt ul{padding-left:22px;margin:8px 0}
+  .lead{font-size:18px}
+  blockquote{margin:22px 0;padding:16px 20px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,white);border-radius:0 14px 14px 0;font-family:"Cormorant Garamond",serif;font-size:23px;font-style:italic}
+  .note{font-size:15px;color:var(--soft)}
+
+  /* Campos */
+  label.q{display:block;font-weight:600;margin:18px 0 6px}
+  textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;resize:vertical;min-height:48px;transition:border-color .15s, box-shadow .15s}
+  textarea{min-height:76px}
+  textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .print-val{display:none}
+
+  .grid{display:grid;gap:10px;margin:12px 0}
+  .grid .row{display:grid;gap:10px;align-items:start;padding:12px;border-radius:16px;background:color-mix(in srgb,var(--accent) 5%,white);border:1px solid color-mix(in srgb,var(--accent) 14%,white)}
+  .grid .rlabel{font-weight:700;font-size:15px}
+  .grid .colname{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+  .grid .example{font-size:14px;color:var(--soft);font-style:italic}
+  @media(min-width:720px){
+    .grid .row{grid-template-columns:var(--cols)}
+  }
+
+  /* Rueda */
+  .wheel-wrap{display:grid;gap:22px;align-items:center}
+  @media(min-width:760px){.wheel-wrap{grid-template-columns:330px 1fr;align-items:start}.wheel-wrap svg{position:sticky;top:80px}}
+  .wheel-wrap svg{width:100%;max-width:330px;margin:0 auto;display:block}
+  .area{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .area-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600}
+  .area-top output{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:700;color:var(--accent);min-width:28px;text-align:right}
+  input[type=range]{width:100%;accent-color:var(--accent);margin:6px 0}
+  .area input[type=text]{margin-top:6px;min-height:40px;padding:8px 12px;font-size:15px}
+
+  /* Valores */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .chip{font:inherit;font-size:15px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);transition:all .15s}
+  .chip:hover{border-color:var(--accent)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip.star{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip.star::before{content:"★ ";color:var(--mango)}
+  .counter{font-weight:700;color:var(--accent)}
+
+  /* Respiración */
+  .breath{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 10px;margin:14px 0;border-radius:20px;background:linear-gradient(160deg,#e3f4f1,#fdeee4)}
+  .bubble{width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;
+    background:radial-gradient(circle at 35% 35%,#fff,color-mix(in srgb,var(--ocean) 45%,white));box-shadow:0 0 0 12px color-mix(in srgb,var(--ocean) 12%,transparent);transform:scale(.62);transition-property:transform;transition-timing-function:ease-in-out}
+  .bubble span{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:700;color:var(--ink)}
+  .btn{font:inherit;font-weight:700;font-size:15px;padding:11px 20px;border-radius:999px;border:none;cursor:pointer;background:var(--accent);color:#fff;transition:transform .1s, opacity .15s}
+  .btn:hover{opacity:.9}.btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+
+  /* Seguimiento */
+  .tracker{width:100%;border-collapse:separate;border-spacing:0 6px;margin:12px 0;font-size:15px}
+  .tracker th{font-size:13px;color:var(--soft);font-weight:700}
+  .tracker td:first-child{font-weight:600;padding-right:8px}
+  .tracker td{text-align:center}
+  .tracker td:first-child{text-align:left}
+  .tracker input{width:22px;height:22px;accent-color:var(--leaf);cursor:pointer}
+
+  /* Pestañas bitácora */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .tab{font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--soft)}
+  .tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .week{display:none}.week.on{display:block}
+
+  /* Barra de herramientas */
+  .toolbar{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .toolbar .btn{box-shadow:0 8px 20px -8px rgba(43,35,53,.45)}
+  .saved{position:fixed;left:50%;transform:translateX(-50%);top:62px;z-index:30;font-size:13px;font-weight:700;color:var(--leaf);background:var(--paper);padding:6px 12px;border-radius:999px;border:1px solid var(--line);opacity:0;transition:opacity .3s}
+  .saved.show{opacity:1}
+
+  @media(max-width:600px){.toolbar{left:12px;right:12px;bottom:12px;justify-content:center}.toolbar .btn{font-size:13px;padding:9px 14px}}
+  .name-box{max-width:420px;margin:26px auto 0}
+  .name-box input{text-align:center;font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600}
+  .alert{background:#fff;border:1.5px solid var(--hibiscus);border-radius:16px;padding:14px 18px;margin-top:18px}
+
+  footer{text-align:center;color:var(--soft);font-size:14px;padding:30px 16px 110px}
+  footer strong{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--ink);display:block}
+
+  @media print{
+    nav,.toolbar,.saved,.btn,.breath,.tabs,.no-print{display:none!important}
+    body{background:#fff;font-size:12pt}
+    .hero{padding:20px;background:none}
+    section.card{box-shadow:none;break-inside:auto;border:1px solid #ddd;border-top:4px solid var(--accent);margin:12px 0}
+    textarea,input[type=text]{display:none!important}
+    .print-val{display:block;white-space:pre-wrap;border-bottom:1px solid #ccc;min-height:1.6em;padding:4px 2px;font-size:11pt}
+    .week{display:block!important;break-before:page}
+    .chip:not(.on):not(.star){display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="sun"></div>
+  <span class="tag">psico.monde · cuadernillo personal</span>
+  <h1>Mientras la visa <em>llega</em></h1>
+  <p>Un espacio para habitar la espera con un poco más de aire.</p>
+  <div class="name-box no-print">
+    <input type="text" id="nombre" data-key="nombre" data-label="Mi nombre" placeholder="Escribe aquí tu nombre" aria-label="Tu nombre">
+  </div>
+</header>
+
+<nav><div class="inner" id="nav"></div></nav>
+
+<main id="main"></main>
+
+<footer>
+  <strong>Lic. Melina Viscovich</strong>
+  Psicóloga · <a href="https://psicomonde.ar">psicomonde.ar</a>
+</footer>
+
+<div class="saved" id="saved">✓ Guardado en este dispositivo</div>
+<div class="toolbar">
+  <button class="btn ghost" id="btnTxt" style="background:var(--paper)">Descargar mis respuestas</button>
+  <button class="btn" id="btnPdf" style="background:var(--ink)">Guardar en PDF</button>
+</div>
+
+<script>
+(function(){
+  /* ---------- Almacenamiento seguro ---------- */
+  var PREFIX = "psicomonde-visa-v1:";
+  var mem = {};
+  function load(k){ try{ var v = localStorage.getItem(PREFIX+k); return v===null ? (mem[k]||"") : v; }catch(e){ return mem[k]||""; } }
+  var savedEl, savedT;
+  function save(k,v){
+    mem[k]=v;
+    try{ localStorage.setItem(PREFIX+k,v); }catch(e){}
+    savedEl = savedEl || document.getElementById("saved");
+    savedEl.classList.add("show"); clearTimeout(savedT);
+    savedT = setTimeout(function(){ savedEl.classList.remove("show"); },1400);
+    updateProgress();
+  }
+
+  /* ---------- Contenido ---------- */
+  var ex = function(t){ return {example:t}; };
+  var S = [
+  { id:"bienvenida", nav:"Bienvenida", kicker:"Para empezar", title:"Bienvenida", color:"--terracotta", blocks:[
+    {p:'<span class="lead">Este cuadernillo es para acompañarte mientras tu vida está en pausa esperando una respuesta. No viene a resolver la visa: viene a ayudarte a habitar la espera con un poco más de aire.</span>'},
+    {p:"En tu mensaje dijiste algo muy importante: que necesitabas reconocer que esto no ha sido fácil. Este cuadernillo empieza exactamente ahí. Sostuviste trabajo, estudiantes, objetivos y compromiso mientras por dentro todo estaba en suspenso. Eso merece un espacio propio, no solo para seguir rindiendo."},
+    {h:"Cómo usarlo"},
+    {p:"<ul><li>Hay 9 estaciones. Te propongo hacer una o dos por semana, sin apuro y en el orden que quieras.</li><li>Escribe directamente aquí: tus respuestas se guardan solas en este dispositivo. No hay respuestas correctas ni incorrectas.</li><li>Al final hay una bitácora semanal.</li><li>Si una pregunta te mueve demasiado, déjala. No hace falta atravesar nada en soledad.</li><li>Las prácticas de la Estación 8 puedes usarlas todos los días, desde hoy.</li><li>Cuando quieras, usa <b>Guardar en PDF</b> o <b>Descargar mis respuestas</b> para tener una copia.</li></ul>"},
+    {p:'<div class="alert"><b>Si en algún momento la angustia se vuelve muy intensa</b> o sientes que no puedes sostenerte, escríbeme.</div>'}
+  ]},
+  { id:"e1", nav:"1 · Hoy", kicker:"Estación 1", title:"Dónde estoy hoy", color:"--ocean", blocks:[
+    {p:"Antes de cambiar nada, miremos el mapa. Mueve cada barra del 1 (muy mal) al 10 (muy bien), pensando en cómo estás <b>hoy</b>, no en cómo deberías estar. La rueda se dibuja sola."},
+    {wheel:["Salud física y descanso","Salud emocional","Dinero y estabilidad","El lugar donde vivo (Bali, hoy)","Trabajo","Disfrute y diversión","Familia","Amistades y red de apoyo","Amor y vínculos afectivos","Sentido y propósito"]},
+    {h:"Mirando tu rueda"},
+    {qs:["¿Qué área te sorprendió?","¿Qué área quedó tapada por la espera de la visa, aunque no dependa de ella?","Si una sola área mejorara un punto, ¿cuál movería a las demás?"]},
+    {h:"Termómetro de la ansiedad"},
+    {p:"Del 0 al 10, ¿cuánta ansiedad sentiste esta semana? ¿Qué estaba pasando en ese momento?"},
+    {thermo:["Un día típico","Mi peor momento de la semana","Mi mejor momento de la semana"]}
+  ]},
+  { id:"e2", nav:"2 · Lo que depende de mí", kicker:"Estación 2", title:"Lo que depende de mí y lo que no", color:"--mango", blocks:[
+    {p:"La resolución de la visa no está en tus manos. Muchas otras cosas sí. La ansiedad crece cuando ponemos toda la energía en lo primero y nos olvidamos de lo segundo."},
+    {h:"Paso 1"},
+    {p:"Escribe en cada columna todo lo que se te ocurra sobre tu situación actual."},
+    {table:{cols:["No depende de mí","Depende en parte de mí","Depende de mí"], examples:["Ej.: los tiempos de la oficina de migraciones","Ej.: tener la documentación al día","Ej.: cómo cuido mi descanso"], rows:4}},
+    {h:"Paso 2"},
+    {qs:["Completa la frase: «Para poder estar mejor, necesito…»"]},
+    {h:"Paso 3"},
+    {qs:["Ahora léela de nuevo: con la visa siendo exactamente como es hoy, ¿qué movimientos sí dependen de mí?"]},
+    {h:"Paso 4"},
+    {p:"Elige uno y divídelo en pasos tan pequeños que el primero te lleve menos de dos minutos. Agéndalo."},
+    {table:{cols:["Mi movimiento","Primer paso (menos de 2 minutos)","¿Cuándo lo hago?"], rows:1}},
+    {quote:"Soltar lo que no depende de ti no es resignarte. Es dejar de gastar energía en una puerta que hoy no puedes abrir, para usarla en las que sí."}
+  ]},
+  { id:"e3", nav:"3 · El cuerpo", kicker:"Estación 3", title:"La ansiedad en el cuerpo", color:"--hibiscus", blocks:[
+    {p:"La ansiedad no vive solo en la cabeza: avisa en el cuerpo antes de que la mente la nombre. Aprender a leer esas señales te da tiempo para cuidarte."},
+    {p:"<b>Cierra los ojos unos segundos, respira profundo y piensa en la última vez que la ansiedad apareció fuerte.</b> Si quieres, dibuja también una silueta en un papel y marca con un color distinto cada cosa."},
+    {table:{label:"", cols:["Lo que noto"], rows:["La emoción (¿es ansiedad, miedo, angustia, cansancio, rabia…?)","Dónde la siento en el cuerpo","Sensaciones físicas que aparecen antes, como aviso","Sensaciones durante y después","Pensamientos que la acompañan"]}},
+    {h:"Ahora dale voz a tu ansiedad"},
+    {p:"Imagina que pudiera hablarte. Completa las frases como si fuera ella la que escribe, sin corregir nada."},
+    {table:{label:"La ansiedad dice…", cols:["Respuesta"], rows:["Aparezco en tu vida cuando…","Aparezco para que…","Cuando no me escuchas, hago esto…","Cuando sí me escuchas, pasa esto…"]}},
+    {h:"Dos listas rápidas, sin pensar demasiado"},
+    {table:{cols:["Cuando aparece, me cuesta o me paraliza hacer…","…y eso me protege de…"], rows:3}},
+    {quote:"Tu jugada de la semana: elige de la primera lista una sola acción, la más sencilla, y hazla. Solo una."},
+    {qs:["¿Qué jugada elegí y cómo me fue?"]}
+  ]},
+  { id:"e4", nav:"4 · Mi Controlador", kicker:"Estación 4", title:"Conocer a mi Controlador", color:"--lavender", blocks:[
+    {p:"Todos tenemos una voz interna que intenta mantenernos a salvo anticipando lo que puede salir mal. Llamémosla el <b>Controlador</b>. Con tantos planes suspendidos, es muy probable que esté trabajando horas extra."},
+    {p:"El Controlador no es tu enemigo. Aparece cuando la incertidumbre se vivió como peligrosa, o cuando aprendiste que anticiparte era la forma de sentirte seguro. Su lado luminoso es la capacidad de planificar y organizarte. Su lado sombra es querer tener todo bajo control y no poder descansar hasta saber."},
+    {h:"Entrevista a tu Controlador"},
+    {p:"Puedes escribirla aquí, o grabarte en audio haciéndole las preguntas y respondiendo como si fueras él."},
+    {table:{label:"Pregunta", cols:["Lo que responde mi Controlador"], rows:["¿Cuándo apareces con más fuerza?","¿Qué me haces hacer? (revisar el mail, buscar en foros, imaginar escenarios…)","¿De qué intentas protegerme?","¿Qué temes que pase si dejas de controlar?","¿Desde cuándo me acompañas?","¿Qué necesitarías para descansar un poco?"]}},
+    {h:"Las reglas de la espera"},
+    {p:"Sin darnos cuenta, nos ponemos reglas sobre cómo debería ser este momento. Por ejemplo: «no puedo disfrutar hasta tener la visa» o «tengo que estar bien para el trabajo siempre». Escribe las tuyas y, al lado, una regla nueva que te cuide más."},
+    {table:{cols:["Regla que vengo siguiendo","¿De dónde viene?","Mi nueva regla"], rows:3}},
+    {quote:"La incertidumbre es parte del camino, no un problema que tengas que resolver hoy."}
+  ]},
+  { id:"e5", nav:"5 · Lo recorrido", kicker:"Estación 5", title:"Reconocer lo recorrido", color:"--leaf", blocks:[
+    {p:"Te preguntaste de dónde sacaste la entereza para seguir. Esta estación es para responder esa pregunta, y para que lo que hiciste quede registrado en ti, no solo en los resultados del trabajo."},
+    {p:"Hay una voz, la <b>Exigente</b>, que siempre mira lo que falta. Hoy la invitación es frenarla un momento y mirar lo que ya está hecho."},
+    {h:"Paso 1 · Lo que sostuve estos meses"},
+    {p:"Escribe todo, grande y pequeño: estudiantes que acompañaste, matrículas que cerraste, días difíciles que igual atravesaste, decisiones que tomaste, cosas que aprendiste de ti."},
+    {table:{cols:["Lo que logré o sostuve","Lo que me costó por dentro"], rows:5}},
+    {h:"Paso 2 · ¿De dónde saqué la entereza?"},
+    {qs:["¿Qué recursos tuyos aparecieron? (personas, prácticas, creencias, rasgos de tu carácter, tu historia)"]},
+    {h:"Paso 3 · Pequeño ritual de reconocimiento"},
+    {p:"Elige un lugar de Bali que te guste: el mar, un templo, un rincón tranquilo. Lleva tu lista y léela en voz alta, una por una. Al terminar puedes decir con tus palabras algo como:"},
+    {quote:'Yo, <span class="nm">____</span>, reconozco todo lo que sostuve. No fue fácil, y lo hice. Lo valoro como parte de mi camino.'},
+    {p:"Después pon una canción que te guste y muévete, camina o báilala. Es una forma de que el cuerpo también registre el logro."},
+    {h:"Paso 4"},
+    {qs:["¿Qué sentiste al leer tu lista sin quitarle valor a nada?"]}
+  ]},
+  { id:"e6", nav:"6 · La buena cara", kicker:"Estación 6", title:"La buena cara y lo que hay detrás", color:"--terracotta", blocks:[
+    {p:"Contaste que muchas veces tuviste que separar lo que vivías por dentro de tu responsabilidad profesional, poner buena cara y seguir. Esa capacidad te sostuvo. También cansa, porque lo que no se muestra no desaparece: se acumula."},
+    {h:"Dos columnas"},
+    {p:"Piensa en un día de trabajo reciente."},
+    {table:{cols:["Lo que mostré (cómo me veían los demás)","Lo que pasaba por dentro"], rows:3}},
+    {h:"Preguntas para ti"},
+    {qs:["¿Cuánta energía te lleva sostener esa separación en un día común? (0–10)","¿Dónde o con quién puedes dejar de «poner buena cara», aunque sea un rato?","Escribirme fue una forma de mostrar lo que hay detrás. ¿Qué sentiste después de hacerlo?","¿Qué necesitarías para pedir ayuda o mostrarte un poco más, sin sentir que fallas en tu trabajo?"]},
+    {h:"Válvulas de descarga"},
+    {p:"Elige al menos dos momentos fijos en la semana donde lo de adentro pueda salir sin filtro: escribir, llorar si aparece, moverte, hablar con alguien de confianza, gritar en el mar."},
+    {table:{cols:["Mi válvula","¿Cuándo?"], rows:2}}
+  ]},
+  { id:"e7", nav:"7 · Valores", kicker:"Estación 7", title:"Mis valores como brújula mientras el plan espera", color:"--ocean", blocks:[
+    {p:"Las metas (la visa, Australia, los próximos meses) hoy están en pausa. Los valores no: dicen cómo quieres vivir mientras tanto, y se pueden practicar hoy, desde Bali."},
+    {h:"Paso 1 · Elige tus valores"},
+    {p:'Toca los 10 valores que más te representan. Después vuelve a tocar 1 o 2 de ellos para marcarlos con ★: esos son tus valores para esta etapa. <span class="counter" id="valCount"></span>'},
+    {values:["Aceptación","Amabilidad","Amor","Apertura","Aprendizaje","Aventura","Autenticidad","Autocuidado","Autonomía","Belleza","Cercanía","Coherencia","Colaboración","Compromiso","Conexión","Confiabilidad","Contribución","Cooperación","Coraje","Creatividad","Cuidado","Curiosidad","Delicadeza","Determinación","Dignidad","Disciplina","Disponibilidad","Diversión","Disfrute","Equidad","Espiritualidad","Espontaneidad","Ética","Flexibilidad","Firmeza","Fortaleza","Generosidad","Gratitud","Honestidad","Hospitalidad","Humanidad","Humor","Humildad","Integridad","Intimidad","Justicia","Lealtad","Libertad","Paciencia","Participación","Perseverancia","Presencia","Reciprocidad","Respeto","Responsabilidad","Sensibilidad","Sencillez","Servicio","Soberanía","Solidaridad","Ternura","Valentía","Verdad","Vitalidad"]},
+    {h:"Paso 2 · Preguntas de verdad"},
+    {qs:["¿Qué pasa en mi vida cuando actúo desde este valor? ¿Y cuando me alejo de él?","¿Qué vengo postergando, aunque sé que sería coherente con este valor?","¿Qué voz interna toma el mando cuando actuar desde este valor se vuelve difícil? (¿el Controlador, la Exigente?)"]},
+    {h:"Paso 3 · Tres jugadas"},
+    {p:"Diseña una acción que exprese tu valor en tres versiones."},
+    {table:{label:"Jugada", cols:["Qué voy a hacer","¿Cuándo?"], rows:["Mínima: la que puedo hacer incluso en un día difícil","Intermedia: posible y satisfactoria","Completa: para cuando tengo más energía"]}},
+    {h:"Paso 4 · Anclarla a un hábito"},
+    {table:{cols:["Después de…","…voy a"], examples:["Ej.: mi primer café","Ej.: escribir tres líneas en este cuadernillo"], rows:1}}
+  ]},
+  { id:"e8", nav:"8 · Presente", kicker:"Estación 8", title:"Habitar Bali, habitar el presente", color:"--mango", blocks:[
+    {p:"Me contaste que en Bali tienes mucho tiempo para pensar, y que eso hace más evidentes las emociones. Estas prácticas son para que ese tiempo también sea de descanso, no solo de rumiación. Úsalas a diario, desde hoy."},
+    {h:"1 · Respiración larga (2 minutos)"},
+    {p:"Inhala por la nariz contando 4, exhala por la boca contando 6. Repite 8 veces. Exhalar más largo de lo que inhalas le indica al cuerpo que puede bajar la guardia. Úsala antes de revisar el mail o al despertar con la cabeza acelerada."},
+    {breath:true},
+    {h:"2 · Anclaje 5-4-3-2-1"},
+    {p:"Cuando la mente se va al futuro, nombra en voz baja: 5 cosas que ves, 4 que puedes tocar, 3 que escuchas, 2 que hueles y 1 que saboreas. Bali es un lugar privilegiado para esto: el mar, el arroz, el incienso, la fruta."},
+    {h:"3 · Ventana de preocupación (15 minutos al día)"},
+    {p:"Elige un horario fijo, siempre el mismo y lejos de la hora de dormir, para preocuparte a propósito: escribir todos los miedos, revisar el estado del trámite, imaginar escenarios. Si la preocupación aparece en otro momento, anótala en una palabra y dile: «te atiendo a las 6»."},
+    {qs:["Mi horario de la ventana de preocupación:"], short:true},
+    {h:"4 · Una sola revisión del trámite al día"},
+    {p:"Revisar el mail o el portal migratorio muchas veces alivia unos segundos y aumenta la ansiedad después. Pon esa revisión dentro de tu ventana de preocupación."},
+    {h:"5 · Un momento de disfrute sin culpa"},
+    {p:"Cada día, algo que hagas solo porque te gusta, sin que tenga que ser productivo. Que el disfrute no espere a que «todo esté resuelto»."},
+    {h:"Mi semana de prácticas"},
+    {tracker:["Respiración larga","Anclaje 5-4-3-2-1","Ventana de preocupación","Una sola revisión del trámite","Momento de disfrute"]}
+  ]},
+  { id:"e9", nav:"9 · Escenarios", kicker:"Estación 9", title:"Mirar los escenarios sin catastrofizar", color:"--hibiscus", blocks:[
+    {p:"La mente ansiosa suele imaginar solo el peor escenario y quedarse ahí, sin plan. Mirar todos los escenarios con calma, de frente, le quita poder al miedo."},
+    {table:{label:"", cols:["Si la visa sale pronto","Si la respuesta se demora más","Si la respuesta no es la que espero"], rows:["¿Qué siento al imaginarlo?","¿Qué haría la primera semana?","¿Qué recursos tengo para enfrentarlo? (personas, ahorros, experiencia, habilidades)","¿Qué de mi vida y de mí seguiría intacto?"]}},
+    {h:"Después de completarla"},
+    {qs:["¿Qué escenario me da más miedo? Del 0 al 10, ¿qué tan probable lo veo hoy, con datos y no con miedo?","¿Qué parte de mi esfuerzo de estos meses tiene continuidad en cualquiera de los escenarios? (lo aprendido, la experiencia de trabajo, las relaciones, lo que descubrí de mí)"]},
+    {quote:"Lo que construiste no depende de un sello en el pasaporte. Viaja contigo."}
+  ]},
+  { id:"bitacora", nav:"Bitácora", kicker:"Cada semana", title:"Bitácora semanal", color:"--lavender", blocks:[
+    {p:"Complétala una vez por semana, por ejemplo el domingo. No hace falta responder todo: mejor tres respuestas sinceras que diez por obligación."},
+    {bitacora:{weeks:4, qs:[
+      ["¿Qué pasó de importante o diferente?"],
+      ["¿Qué emociones aparecieron y cómo me vinculé con ellas?"],
+      ["¿Qué sentí en el cuerpo? (tensión, cansancio, sueño, dolores)"],
+      ["Ansiedad promedio de la semana","range"],
+      ["Nivel de energía","range"],
+      ["¿Cómo descansé y dormí?"],
+      ["¿Qué hice con mi cuerpo? (moverme, caminar, nadar)"],
+      ["¿Cómo practiqué la presencia?"],
+      ["¿Con quién me mostré tal como estaba?"],
+      ["¿Qué hice esta semana alineado con mis valores?"],
+      ["Sueños, recuerdos, ideas o descubrimientos"],
+      ["Algo que quiero recordar de esta semana"]
+    ]}}
+  ]},
+  { id:"cierre", nav:"Cierre", kicker:"Para cerrar", title:"Carta a mí, el día de la respuesta", color:"--terracotta", blocks:[
+    {p:'Algún día va a llegar la respuesta. Escríbele una carta a ese <span class="nm">tú</span> que abre el mail y por fin sabe. Cuéntale cómo fue esta espera, qué aprendiste de ti, qué no quieres olvidar de este tiempo en Bali y qué te gustaría que siga cuidando, sea cual sea la noticia.'},
+    {letter:true},
+    {h:"Preguntas para cerrar esta etapa"},
+    {p:'<span class="note">Para cuando termines el cuadernillo.</span>'},
+    {qs:["Si tuvieras que describir este proceso en una frase o una palabra, ¿cuál sería?","¿Qué descubriste de ti?","¿Qué hábitos o prácticas quieres seguir sosteniendo, en Bali o en Australia?","Si pudieras darle un consejo a quien empezó este cuadernillo, ¿qué le dirías?"]}
+  ]}
+  ];
+
+  /* ---------- Utilidades de render ---------- */
+  function el(tag, attrs, html){
+    var e = document.createElement(tag);
+    if(attrs) for(var k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); }
+    if(html!==undefined) e.innerHTML = html;
+    return e;
+  }
+  function field(key, label, opts){
+    opts = opts||{};
+    var w = el("div");
+    var t = opts.short ? el("input",{type:"text"}) : el("textarea",{rows:opts.rows||3});
+    t.dataset.key = key; t.dataset.label = label;
+    t.setAttribute("aria-label", label);
+    if(opts.placeholder) t.placeholder = opts.placeholder;
+    t.value = load(key);
+    var pv = el("div",{class:"print-val"});
+    t.addEventListener("input", function(){ save(key,t.value); });
+    w.appendChild(t); w.appendChild(pv);
+    return w;
+  }
+
+  var main = document.getElementById("main");
+  var nav = document.getElementById("nav");
+
+  S.forEach(function(sec){
+    var card = el("section",{class:"card",id:sec.id});
+    card.style.setProperty("--accent","var("+sec.color+")");
+    card.appendChild(el("div",{class:"kicker"},sec.kicker));
+    card.appendChild(el("h2",null,sec.title));
+    var a = el("a",{href:"#"+sec.id},'<span class="dot"></span>'+sec.nav);
+    a.dataset.sec = sec.id; nav.appendChild(a);
+
+    sec.blocks.forEach(function(b,bi){
+      var base = sec.id+"."+bi;
+      if(b.p!==undefined){ card.appendChild(el("div",{class:"txt"},b.p)); }
+      else if(b.h){ card.appendChild(el("h3",null,b.h)); }
+      else if(b.quote){ card.appendChild(el("blockquote",null,b.quote)); }
+      else if(b.qs){
+        b.qs.forEach(function(q,qi){
+          card.appendChild(el("label",{class:"q"},q));
+          card.appendChild(field(base+"."+qi, sec.kicker+" · "+q, {short:b.short}));
+        });
+      }
+      else if(b.table){
+        var T=b.table, g=el("div",{class:"grid"});
+        var labeled = Array.isArray(T.rows);
+        var nrows = labeled ? T.rows.length : T.rows;
+        var colsTpl = (labeled ? "minmax(160px,0.9fr) " : "") + T.cols.map(function(){return "1fr";}).join(" ");
+        for(var r=0;r<nrows;r++){
+          var row = el("div",{class:"row"}); row.style.setProperty("--cols",colsTpl);
+          var rl = labeled ? T.rows[r] : null;
+          if(labeled) row.appendChild(el("div",{class:"rlabel"},rl));
+          T.cols.forEach(function(c,ci){
+            var cell = el("div");
+            if(!(labeled && T.cols.length===1)) cell.appendChild(el("span",{class:"colname"},c));
+            if(T.examples && r===0) cell.appendChild(el("div",{class:"example"},T.examples[ci]));
+            var lab = sec.kicker+" · "+(rl? rl+" · ":"")+c+(labeled?"":" ("+(r+1)+")");
+            cell.appendChild(field(base+"."+r+"."+ci, lab, {rows:2}));
+            row.appendChild(cell);
+          });
+          g.appendChild(row);
+        }
+        card.appendChild(g);
+      }
+      else if(b.wheel){ card.appendChild(renderWheel(base,b.wheel,sec)); }
+      else if(b.thermo){
+        b.thermo.forEach(function(t,ti){
+          var k=base+"."+ti, box=el("div",{class:"area"});
+          var v = load(k+".v")||"5";
+          box.innerHTML='<div class="area-top"><span>'+t+'</span><output>'+v+'</output></div>';
+          var rg=el("input",{type:"range",min:"0",max:"10",step:"1"}); rg.value=v;
+          rg.dataset.key=k+".v"; rg.dataset.label=sec.kicker+" · Ansiedad (0–10) · "+t;
+          rg.addEventListener("input",function(){ box.querySelector("output").textContent=rg.value; save(k+".v",rg.value); });
+          box.appendChild(rg);
+          box.appendChild(field(k+".t", sec.kicker+" · "+t+" · ¿Qué estaba pasando?", {short:true, placeholder:"¿Qué estaba pasando?"}));
+          card.appendChild(box);
+        });
+      }
+      else if(b.values){ card.appendChild(renderValues(base,b.values)); }
+      else if(b.breath){ card.appendChild(renderBreath()); }
+      else if(b.tracker){ card.appendChild(renderTracker(base,b.tracker)); }
+      else if(b.bitacora){ card.appendChild(renderBitacora(base,b.bitacora)); }
+      else if(b.letter){
+        card.appendChild(el("blockquote",null,'Querido/a <span class="nm">____</span>:'));
+        card.appendChild(field(base, "Carta del día de la respuesta", {rows:10}));
+      }
+    });
+    main.appendChild(card);
+  });
+
+  /* ---------- Rueda de la vida ---------- */
+  function renderWheel(base, areas, sec){
+    var wrap=el("div",{class:"wheel-wrap"});
+    var NS="http://www.w3.org/2000/svg", R=120, C=160;
+    var svg=document.createElementNS(NS,"svg"); svg.setAttribute("viewBox","0 0 320 320");
+    var n=areas.length;
+    function pt(i,r){ var a=-Math.PI/2+i*2*Math.PI/n; return [C+r*Math.cos(a), C+r*Math.sin(a)]; }
+    for(var ring=2; ring<=10; ring+=2){
+      var c=document.createElementNS(NS,"circle"); c.setAttribute("cx",C); c.setAttribute("cy",C); c.setAttribute("r",R*ring/10);
+      c.setAttribute("fill","none"); c.setAttribute("stroke","#eadcc9"); c.setAttribute("stroke-width", ring===10?"1.5":"1"); svg.appendChild(c);
+    }
+    var palette=["#e0694a","#1f8a8a","#f2a93b","#d9467a","#8a6fd1","#5a9a4e","#e0694a","#1f8a8a","#f2a93b","#d9467a"];
+    for(var i=0;i<n;i++){
+      var p=pt(i,R), l=document.createElementNS(NS,"line");
+      l.setAttribute("x1",C); l.setAttribute("y1",C); l.setAttribute("x2",p[0]); l.setAttribute("y2",p[1]);
+      l.setAttribute("stroke","#eadcc9"); svg.appendChild(l);
+      var lp=pt(i,R+22), tx=document.createElementNS(NS,"text");
+      tx.setAttribute("x",lp[0]); tx.setAttribute("y",lp[1]+4); tx.setAttribute("text-anchor","middle");
+      tx.setAttribute("font-size","13"); tx.setAttribute("font-weight","700"); tx.setAttribute("fill",palette[i]);
+      tx.textContent=(i+1); svg.appendChild(tx);
+    }
+    var poly=document.createElementNS(NS,"polygon");
+    poly.setAttribute("fill","rgba(31,138,138,.22)"); poly.setAttribute("stroke","#1f8a8a"); poly.setAttribute("stroke-width","2.5"); poly.setAttribute("stroke-linejoin","round");
+    svg.appendChild(poly);
+    var dots=[]; for(i=0;i<n;i++){ var d=document.createElementNS(NS,"circle"); d.setAttribute("r","5"); d.setAttribute("fill",palette[i]); d.setAttribute("stroke","#fff"); d.setAttribute("stroke-width","2"); svg.appendChild(d); dots.push(d); }
+    var vals=[];
+    function draw(){
+      var pts=vals.map(function(v,i){ return pt(i,R*v/10); });
+      poly.setAttribute("points",pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" "));
+      pts.forEach(function(p,i){ dots[i].setAttribute("cx",p[0]); dots[i].setAttribute("cy",p[1]); });
+    }
+    var list=el("div");
+    areas.forEach(function(a,ai){
+      var k=base+"."+ai, v=load(k+".v")||"5"; vals[ai]=+v;
+      var box=el("div",{class:"area"});
+      box.innerHTML='<div class="area-top"><span><b style="color:'+palette[ai]+'">'+(ai+1)+'.</b> '+a+'</span><output>'+v+'</output></div>';
+      var rg=el("input",{type:"range",min:"1",max:"10",step:"1"}); rg.value=v; rg.style.accentColor=palette[ai];
+      rg.dataset.key=k+".v"; rg.dataset.label=sec.kicker+" · "+a+" · Puntaje (1–10)";
+      rg.addEventListener("input",function(){ vals[ai]=+rg.value; box.querySelector("output").textContent=rg.value; draw(); save(k+".v",rg.value); });
+      box.appendChild(rg);
+      box.appendChild(field(k+".t", sec.kicker+" · "+a+" · Cómo está", {short:true, placeholder:"Una frase sobre cómo está"}));
+      list.appendChild(box);
+    });
+    draw();
+    wrap.appendChild(svg); wrap.appendChild(list);
+    return wrap;
+  }
+
+  /* ---------- Valores ---------- */
+  var valState = {};
+  function renderValues(base, values){
+    try{ valState = JSON.parse(load(base)||"{}"); }catch(e){ valState={}; }
+    var box=el("div",{class:"chips"});
+    var hidden = el("input",{type:"hidden"}); hidden.dataset.key=base; hidden.dataset.label="Estación 7 · Valores";
+    function refresh(){
+      var on=0, star=0;
+      Object.keys(valState).forEach(function(k){ if(valState[k]>=1) on++; if(valState[k]===2) star++; });
+      var cnt=document.getElementById("valCount");
+      if(cnt) cnt.textContent = "Elegidos: "+on+" de 10 · ★ "+star+" de 2";
+    }
+    values.forEach(function(v){
+      var b=el("button",{class:"chip",type:"button"},v);
+      function paint(){ b.className="chip"+(valState[v]===1?" on":valState[v]===2?" star":""); }
+      paint();
+      b.addEventListener("click",function(){
+        var s=valState[v]||0, on=0, star=0;
+        Object.keys(valState).forEach(function(k){ if(valState[k]>=1) on++; if(valState[k]===2) star++; });
+        if(s===0){ if(on>=10) return; valState[v]=1; }
+        else if(s===1){ if(star>=2){ delete valState[v]; } else valState[v]=2; }
+        else { delete valState[v]; }
+        paint(); refresh(); save(base, JSON.stringify(valState));
+      });
+      box.appendChild(b);
+    });
+    setTimeout(refresh,0);
+    var w=el("div"); w.appendChild(box); w.appendChild(hidden);
+    w.appendChild(el("p",{class:"note"},"Toca una vez para elegir, otra vez para marcar ★ y una tercera para quitarlo."));
+    return w;
+  }
+
+  /* ---------- Respiración ---------- */
+  function renderBreath(){
+    var w=el("div",{class:"breath"});
+    var bub=el("div",{class:"bubble"},"<span>Listo</span>");
+    var btn=el("button",{class:"btn",type:"button"},"Empezar a respirar");
+    btn.style.background="var(--ocean)";
+    var info=el("div",{class:"note"},"8 respiraciones · 4 segundos inhalando, 6 exhalando");
+    w.appendChild(bub); w.appendChild(btn); w.appendChild(info);
+    var timer=null, running=false;
+    function stop(msg){
+      clearTimeout(timer); running=false; btn.textContent="Empezar a respirar";
+      bub.style.transitionDuration="1.5s"; bub.style.transform="scale(.62)";
+      bub.innerHTML="<span>"+(msg||"Listo")+"</span>";
+    }
+    btn.addEventListener("click",function(){
+      if(running){ stop(); return; }
+      running=true; btn.textContent="Detener";
+      var cycle=0;
+      function phase(name,secs,scale,next){
+        bub.style.transitionDuration=secs+"s"; bub.style.transform="scale("+scale+")";
+        var left=secs;
+        (function tick(){
+          if(!running) return;
+          bub.innerHTML="<span>"+name+"<br>"+left+"</span>";
+          info.textContent="Respiración "+(cycle+1)+" de 8";
+          left--;
+          timer=setTimeout(function(){ if(left>0) tick(); else next(); },1000);
+        })();
+      }
+      function inhale(){ phase("Inhala",4,1,exhale); }
+      function exhale(){ phase("Exhala",6,.62,function(){ cycle++; if(cycle<8) inhale(); else { stop("Bien hecho"); info.textContent="8 respiraciones · 4 segundos inhalando, 6 exhalando"; } }); }
+      inhale();
+    });
+    return w;
+  }
+
+  /* ---------- Seguimiento semanal ---------- */
+  function renderTracker(base, items){
+    var days=["L","M","X","J","V","S","D"];
+    var t=el("table",{class:"tracker"});
+    var h="<tr><th></th>"+days.map(function(d){return "<th>"+d+"</th>";}).join("")+"</tr>";
+    t.innerHTML=h;
+    items.forEach(function(it,ii){
+      var tr=el("tr"); tr.appendChild(el("td",null,it));
+      days.forEach(function(d,di){
+        var td=el("td"), k=base+"."+ii+"."+di;
+        var cb=el("input",{type:"checkbox","aria-label":it+" "+d});
+        cb.checked = load(k)==="1";
+        cb.dataset.key=k; cb.dataset.label="Estación 8 · "+it+" · "+d;
+        cb.addEventListener("change",function(){ save(k, cb.checked?"1":""); });
+        td.appendChild(cb); tr.appendChild(td);
+      });
+      t.appendChild(tr);
+    });
+    var w=el("div"); w.appendChild(t);
+    var reset=el("button",{class:"btn ghost no-print",type:"button"},"Empezar una semana nueva");
+    reset.addEventListener("click",function(){
+      t.querySelectorAll("input[type=checkbox]").forEach(function(cb){ cb.checked=false; save(cb.dataset.key,""); });
+    });
+    w.appendChild(reset);
+    return w;
+  }
+
+  /* ---------- Bitácora ---------- */
+  function renderBitacora(base, cfg){
+    var w=el("div"), tabs=el("div",{class:"tabs"}), weeks=[];
+    for(var wk=0; wk<cfg.weeks; wk++){
+      (function(wk){
+        var tb=el("button",{class:"tab"+(wk===0?" on":""),type:"button"},"Semana "+(wk+1));
+        tabs.appendChild(tb);
+        var pane=el("div",{class:"week"+(wk===0?" on":"")});
+        pane.appendChild(el("h3",null,"Semana "+(wk+1)));
+        cfg.qs.forEach(function(q,qi){
+          var k=base+"."+wk+"."+qi;
+          if(q[1]==="range"){
+            var box=el("div",{class:"area"}), v=load(k)||"5";
+            box.innerHTML='<div class="area-top"><span>'+q[0]+' (0–10)</span><output>'+v+'</output></div>';
+            var rg=el("input",{type:"range",min:"0",max:"10",step:"1"}); rg.value=v;
+            rg.dataset.key=k; rg.dataset.label="Bitácora · Semana "+(wk+1)+" · "+q[0]+" (0–10)";
+            rg.addEventListener("input",function(){ box.querySelector("output").textContent=rg.value; save(k,rg.value); });
+            box.appendChild(rg); pane.appendChild(box);
+          } else {
+            pane.appendChild(el("label",{class:"q"},q[0]));
+            pane.appendChild(field(k,"Bitácora · Semana "+(wk+1)+" · "+q[0],{rows:2}));
+          }
+        });
+        weeks.push(pane);
+        tb.addEventListener("click",function(){
+          tabs.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});
+          weeks.forEach(function(x){x.classList.remove("on");});
+          tb.classList.add("on"); pane.classList.add("on");
+        });
+      })(wk);
+    }
+    w.appendChild(tabs); weeks.forEach(function(p){ w.appendChild(p); });
+    return w;
+  }
+
+  /* ---------- Nombre ---------- */
+  var nameInput=document.getElementById("nombre");
+  nameInput.value=load("nombre");
+  function paintName(){
+    var n=nameInput.value.trim();
+    document.querySelectorAll(".nm").forEach(function(s){
+      if(s.textContent==="tú"||s.dataset.def==="tú"){ s.dataset.def="tú"; s.textContent = n||"tú"; }
+      else s.textContent = n||"____";
+    });
+  }
+  nameInput.addEventListener("input",function(){ save("nombre",nameInput.value); paintName(); });
+  paintName();
+
+  /* ---------- Progreso ---------- */
+  function updateProgress(){
+    S.forEach(function(sec){
+      var card=document.getElementById(sec.id);
+      if(!card) return;
+      var filled=false;
+      card.querySelectorAll("textarea,input[type=text]").forEach(function(t){ if(t.value.trim()) filled=true; });
+      card.querySelectorAll("input[type=checkbox]").forEach(function(c){ if(c.checked) filled=true; });
+      var a=nav.querySelector('a[data-sec="'+sec.id+'"]');
+      if(a) a.classList.toggle("done",filled);
+    });
+  }
+  updateProgress();
+
+  /* ---------- Exportar ---------- */
+  function syncPrint(){
+    document.querySelectorAll("textarea,input[type=text]").forEach(function(t){
+      var pv=t.nextElementSibling;
+      if(pv && pv.classList.contains("print-val")) pv.textContent=t.value;
+    });
+  }
+  window.addEventListener("beforeprint",syncPrint);
+  document.getElementById("btnPdf").addEventListener("click",function(){ syncPrint(); window.print(); });
+
+  document.getElementById("btnTxt").addEventListener("click",function(){
+    var out=["MIENTRAS LA VISA LLEGA · Mis respuestas", (nameInput.value? "Nombre: "+nameInput.value : ""), "Descargado el "+new Date().toLocaleDateString("es"), ""];
+    var lastSec="";
+    document.querySelectorAll("section.card").forEach(function(card){
+      var lines=[];
+      card.querySelectorAll("[data-key]").forEach(function(f){
+        var v;
+        if(f.type==="checkbox") v=f.checked?"✓":"";
+        else if(f.type==="hidden"){
+          var st={}; try{ st=JSON.parse(load(f.dataset.key)||"{}"); }catch(e){}
+          var all=Object.keys(st), stars=all.filter(function(k){return st[k]===2;});
+          v = all.length ? "Elegidos: "+all.join(", ")+(stars.length?"\nPara esta etapa (★): "+stars.join(", "):"") : "";
+        }
+        else v=f.value.trim();
+        if(v) lines.push("• "+f.dataset.label.replace(/^[^·]*· /,"")+":\n  "+v.replace(/\n/g,"\n  "));
+      });
+      if(lines.length){
+        var title=card.querySelector(".kicker").textContent+" — "+card.querySelector("h2").textContent;
+        out.push("", "=== "+title+" ===", ""); out=out.concat(lines);
+      }
+    });
+    var blob=new Blob([out.join("\n")],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="mis-respuestas-mientras-la-visa-llega.txt";
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+  });
+})();
+</script>
+</body>
+</html>
